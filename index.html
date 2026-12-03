@@ -36,6 +36,9 @@
   --sec-head: #2b303d;
   --sec-body: #20232c;
   --card:     #14161c;
+  --orange:  #f09640;
+  --teal:    #20c8b4;
+  --peach:   #f07850;
   --mono:    'Geist Mono', monospace;
   --sans:    'Geist', sans-serif;
 }
@@ -691,9 +694,12 @@ textarea.inp { resize: none; }
 .home-card { background: var(--card); border: 1px solid var(--border2); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; cursor: pointer; }
 .home-card:active { background: var(--s2); }
 .home-card-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text2); }
+.home-strip { margin-bottom: 10px; }
+#homeCards .home-card { margin-bottom: 0; }
+.hb-list { max-height: 30vh; overflow-y: auto; overscroll-behavior: contain; }
 .home-card-hdr span:last-child { letter-spacing: 0; text-transform: none; color: var(--sub); }
 .hb-row { display: grid; grid-template-columns: 50px minmax(0,1fr) 84px 72px; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--border); font-size: 13px; }
-.hb-row:first-of-type { border-top: none; }
+.hb-row:first-child { border-top: none; }
 .hb-row.done { opacity: 0.4; }
 .hb-row.done .hb-name { text-decoration: line-through; text-decoration-color: var(--sub2); }
 .hb-date { font-family: var(--mono); font-size: 11px; color: var(--sub); }
@@ -766,6 +772,125 @@ textarea.inp { resize: none; }
 .cat-name { font-size: 13px; font-weight: 500; flex: 1; }
 .cat-ess  { font-family: var(--mono); font-size: 12px; width: 72px; text-align: right; color: var(--green); }
 .cat-non  { font-family: var(--mono); font-size: 12px; width: 72px; text-align: right; color: var(--sub); }
+
+/* ── LIGHT MODE: extra contrast ── */
+html.light .nav { background: rgba(255,255,255,0.97); border-top-color: var(--border2); }
+html.light .ni-lbl { color: var(--sub); }
+html.light .st-meta-val.in  { color: var(--green); }
+html.light .st-meta-val.out { color: var(--red); }
+html.light .st.g { border-color: color-mix(in srgb, var(--green) 50%, transparent); }
+html.light .st.y { border-color: color-mix(in srgb, var(--yellow) 50%, transparent); }
+html.light .st.r { border-color: color-mix(in srgb, var(--red) 50%, transparent); }
+html.light .st.b { border-color: color-mix(in srgb, var(--blue) 50%, transparent); }
+html.light .st, html.light .ctbl, html.light .home-tile, html.light .home-card, html.light .sum-panel { box-shadow: 0 1px 2px rgba(15,20,35,0.06); }
+html.light .ctbl-row::before { opacity: 0.75; width: 3px; }
+html.light .ctbl-rows .ctbl-row:nth-child(even) { background: #f2f4f8; }
+html.light .ctbl-cat { color: color-mix(in srgb, var(--cat) 55%, #0d1017); background: color-mix(in srgb, var(--cat) 14%, transparent); border-color: color-mix(in srgb, var(--cat) 45%, transparent); }
+html.light .ctbl-row.past > * { opacity: 0.6; }
+html.light .ctbl-row.paid > *:not(.ctbl-chk) { opacity: 0.5; }
+html.light .proj-off .po { opacity: 0.55; }
+html.light .proj-done > *:not(:last-child):not(.sav-cell) { opacity: 0.6; }
+html.light .hb-row.done { opacity: 0.55; }
+html.light .expense-sticky, html.light .sec-head-sticky, html.light .budget-sec-sticky { box-shadow: 0 3px 12px rgba(15,20,35,0.12); }
+html.light input[type=date].inp { color-scheme: light; }
+html.light .goal-row.cat-blue, html.light .goal-cat-card { border-width: 1.5px; }
+html.light .sav-dot { border-color: var(--sub); }
+html.light .prog-fill, html.light .home-prog > div { opacity: 0.85; }
+html.light .tag { font-weight: 500; }
+html.light .fab { color: #fff; }
+
+/* ── HIDE NUMBERS ── */
+html.hide-nums input[type=number], html.hide-nums .budget-row-val input { -webkit-text-security: disc; text-security: disc; }
+
+/* ── TEXT THAT DOESN'T FIT: swipe it sideways in place (layout unchanged) ── */
+.ctbl-name, .ctbl-co, .goal-r .goal-text, .ctbl-cat, .proj-sub, .hb-name, .rc-tip, .xs {
+  overflow-x: auto !important; overflow-y: hidden; text-overflow: clip !important;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+}
+.ctbl-name::-webkit-scrollbar, .ctbl-co::-webkit-scrollbar, .goal-text::-webkit-scrollbar, .ctbl-cat::-webkit-scrollbar,
+.proj-sub::-webkit-scrollbar, .hb-name::-webkit-scrollbar, .rc-tip::-webkit-scrollbar, .xs::-webkit-scrollbar { display: none; }
+.ovf { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent); }
+
+/* ── GOAL INFO TOOLTIP ── */
+.goal-ibtn { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--border2); background: var(--s2); color: var(--sub);
+  font-family: var(--mono); font-size: 11px; display: flex; align-items: center; justify-content: center; cursor: pointer; justify-self: center; }
+.goal-r.open .goal-ibtn { color: var(--blue); border-color: var(--blue); }
+.goal-r.reorder-mode .goal-ibtn { display: none; }
+
+/* ── PAY PLAN (Paycheck Schedule top pane) ── */
+.pay-plan { background: var(--s2); border: 1px solid var(--border2); border-radius: 12px; padding: 10px 12px 8px; cursor: pointer; }
+.pay-plan:active { opacity: 0.85; }
+.pp-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sub); }
+.pp-edit { color: var(--blue); letter-spacing: 0; text-transform: none; font-size: 11px; }
+.pp-tiles { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 6px; }
+.pp-tile { background: var(--s1); border: 1px solid var(--border); border-radius: 9px; padding: 7px 8px; min-width: 0; border-top: 2px solid var(--pc); }
+.pp-tile.p1, .pp-tile.p2 { --pc: var(--blue); }
+.pp-tile.p3 { --pc: var(--teal); background: color-mix(in srgb, var(--teal) 8%, var(--s1)); }
+.pp-l { font-family: var(--mono); font-size: 9px; color: var(--sub); white-space: nowrap; }
+.pp-v { font-family: var(--mono); font-size: 15px; font-weight: 500; color: var(--green); margin: 2px 0 1px; }
+.pp-s { font-family: var(--mono); font-size: 8.5px; color: var(--sub2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pp-line { display: grid; grid-template-columns: 66px minmax(0,1fr); gap: 8px; padding: 5px 0 2px; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 10px; color: var(--text2); }
+.pp-line > span:first-child { color: var(--sub); }
+.pe-sec { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text2); margin: 4px 2px 8px; }
+.pe-sec span { text-transform: none; letter-spacing: 0; color: var(--sub2); margin-left: 4px; }
+.pe-sec:not(:first-child) { margin-top: 16px; }
+.pe-row { display: grid; grid-template-columns: minmax(0,1fr) 110px; gap: 10px; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.pe-row:last-child { border-bottom: none; }
+.pe-row .inp { padding: 9px 10px; font-family: var(--mono); font-size: 14px; text-align: right; }
+.pe-l { font-size: 13px; font-weight: 600; }
+.pe-h { font-family: var(--mono); font-size: 9.5px; color: var(--sub); line-height: 1.5; margin-top: 2px; }
+#sheetPayEdit .setup-grid .inp, #sheetPayEdit .setup-card .inp { padding: 8px 9px; font-size: 13px; }
+
+/* ── PAY OVERRIDES ── */
+.pay-slot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.pay-slot-grid .inp { padding: 9px 11px; font-family: var(--mono); font-size: 14px; }
+.pay-src { font-family: var(--mono); font-size: 8.5px; padding: 1px 4px; border-radius: 4px; margin-left: 5px; vertical-align: 1px; }
+.pay-src.p1, .pay-src.p2 { color: var(--blue); background: var(--bdim); }
+.pay-src.p3 { color: var(--teal); background: color-mix(in srgb, var(--teal) 16%, transparent); font-weight: 600; }
+.pay-src.rule { color: var(--yellow); background: var(--ydim); }
+
+/* ── SETUP CALLOUTS ── */
+.setup-note { border-left: 3px solid var(--blue); background: var(--bdim); border-radius: 0 10px 10px 0; padding: 10px 12px; margin: 0 0 14px; font-size: 12px; line-height: 1.6; color: var(--text2); }
+.setup-note b { color: var(--text); }
+.setup-fx { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; margin-top: -2px; font-family: var(--mono); font-size: 10px; color: var(--sub); line-height: 1.4; }
+.setup-fx span { flex: 1; min-width: 0; }
+.setup-fx button { flex-shrink: 0; font-family: var(--mono); font-size: 10px; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--border2); background: var(--s2); color: var(--blue); cursor: pointer; }
+.setup-bill-row.wb { grid-template-columns: minmax(0,1fr) 82px 82px 54px; }
+
+/* ── INVESTMENTS ── */
+.inv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.inv-card { background: var(--card); border: 1px solid color-mix(in srgb, var(--fc) 45%, var(--border)); border-radius: 12px; overflow: hidden; cursor: pointer; min-width: 0; }
+.inv-card:active { opacity: 0.85; }
+.inv-card-h { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 7px 10px; font-size: 12px; font-weight: 600;
+  background: color-mix(in srgb, var(--fc) 22%, var(--card)); color: color-mix(in srgb, var(--fc) 55%, var(--text)); }
+.inv-card-h span:last-child { font-family: var(--mono); font-size: 9px; font-weight: 400; color: var(--sub); }
+.inv-cur { padding: 8px 10px 0; font-family: var(--mono); font-size: 17px; font-weight: 500; letter-spacing: -0.4px; }
+.inv-contrib { padding: 2px 10px 6px; font-family: var(--mono); font-size: 9.5px; color: var(--sub); border-bottom: 1px solid var(--border); }
+.inv-l { display: grid; grid-template-columns: 30px minmax(0,1fr) 44px; gap: 4px; padding: 4px 10px; font-family: var(--mono); font-size: 11px; align-items: center; }
+.inv-l:last-child { padding-bottom: 8px; }
+.inv-l > span:first-child { font-size: 9px; color: var(--sub); letter-spacing: 0.05em; }
+.inv-l > span:not(:first-child) { text-align: right; white-space: nowrap; }
+.inv-gscroll { max-height: 64vh; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.inv-gscroll .ctbl-head { position: sticky; top: 0; z-index: 3; }
+.inv-gscroll .inv-ghead { position: sticky; top: 0; z-index: 4; }
+.inv-gscroll .inv-ghead + .ctbl-head { top: 26px; }
+.inv-ghead { display: grid; grid-template-columns: var(--cols); column-gap: 8px; padding: 0 12px; height: 26px; align-items: center; background: var(--s3);
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text2); border-bottom: 1px solid var(--border2); }
+.inv-ghead > div { text-align: left; border-radius: 5px; padding: 3px 8px; white-space: nowrap; }
+.inv-ghead > div > span { position: sticky; left: 128px; }
+.inv-ghead .dstick { background: var(--s3); margin: 0 0 0 -12px; padding: 0 8px 0 12px; height: 26px; }
+.inv-pct { font-family: var(--mono); font-size: 11px; text-align: right; border-radius: 4px; padding: 2px 4px; white-space: nowrap; }
+.inv-fund-chip { --fc: var(--sub); }
+.inv-fund-chip.sp { background: color-mix(in srgb, var(--fc) 18%, transparent) !important; border-color: color-mix(in srgb, var(--fc) 60%, transparent) !important; color: color-mix(in srgb, var(--fc) 55%, var(--text)) !important; }
+
+/* ── HOW TO ── */
+.todo-row { display: grid; grid-template-columns: 22px minmax(0,1fr) auto; gap: 10px; align-items: center; padding: 11px 12px; border-bottom: 1px solid var(--border); cursor: pointer; }
+.todo-row.open { border-bottom: none; }
+.todo-row.open .goal-ibtn { color: var(--blue); border-color: var(--blue); }
+.setup-card > .todo-row:nth-last-child(2):not(.open), .setup-card > .rc-pop:last-child { border-bottom: none; }
+.todo-t { font-size: 13px; font-weight: 500; }
+.todo-s { font-size: 11px; color: var(--sub); margin-top: 2px; line-height: 1.45; }
+.todo-go { font-family: var(--mono); font-size: 10px; color: var(--blue); padding: 4px 8px; border: 1px solid var(--border2); border-radius: 6px; background: var(--s2); white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -807,10 +932,10 @@ textarea.inp { resize: none; }
           </div>
         </div>
         <div style="background:rgba(240,150,60,0.08);border:1px solid rgba(240,150,60,0.2);border-radius:8px;padding:8px 10px;">
-          <div style="font-family:var(--mono);font-size:8px;color:#f09640;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.06em;">Saving</div>
-          <div style="font-family:var(--mono);font-size:13px;color:#f09640;" id="outlook-saving">$0</div>
+          <div style="font-family:var(--mono);font-size:8px;color:var(--orange);margin-bottom:4px;text-transform:uppercase;letter-spacing:0.06em;">Saving</div>
+          <div style="font-family:var(--mono);font-size:13px;color:var(--orange);" id="outlook-saving">$0</div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;">
-            <div style="font-family:var(--mono);font-size:9px;color:#f09640;font-weight:600;" id="pct-saving">0%</div>
+            <div style="font-family:var(--mono);font-size:9px;color:var(--orange);font-weight:600;" id="pct-saving">0%</div>
             <div style="font-family:var(--mono);font-size:8px;color:var(--sub);">rec 20%</div>
           </div>
         </div>
@@ -841,18 +966,18 @@ textarea.inp { resize: none; }
   </div>
 
   <!-- SAVING & INVESTING -->
-  <div class="section" style="background:color-mix(in srgb, #f09640 8%, var(--sec-body));border:1.5px solid color-mix(in srgb, #f09640 50%, transparent);border-radius:14px;margin:12px 10px;">
-    <div class="sec-head budget-sec-sticky" style="background:color-mix(in srgb, #f09640 12%, var(--sec-head));border-bottom:1px solid rgba(240,150,60,0.3);">
-      <div class="sec-head-left"><div class="sec-dot" style="background:#f09640"></div><span class="sec-label" style="color:#f09640;">Saving & Investing</span></div>
-      <span class="sec-right" style="color:#f09640;" id="total-saving">$0</span>
+  <div class="section" style="background:color-mix(in srgb, var(--orange) 8%, var(--sec-body));border:1.5px solid color-mix(in srgb, var(--orange) 50%, transparent);border-radius:14px;margin:12px 10px;">
+    <div class="sec-head budget-sec-sticky" style="background:color-mix(in srgb, var(--orange) 12%, var(--sec-head));border-bottom:1px solid rgba(240,150,60,0.3);">
+      <div class="sec-head-left"><div class="sec-dot" style="background:var(--orange)"></div><span class="sec-label" style="color:var(--orange);">Saving & Investing</span></div>
+      <span class="sec-right" style="color:var(--orange);" id="total-saving">$0</span>
     </div>
     <div class="sec-body" id="budget-saving-body"></div>
   </div>
 
   <!-- UPCOMING/SAVINGS FUNDS -->
-  <div class="section" style="background:color-mix(in srgb, #20c8b4 8%, var(--sec-body));border:1.5px solid color-mix(in srgb, #20c8b4 50%, transparent);border-radius:14px;margin:12px 10px;">
-    <div class="sec-head budget-sec-sticky" style="background:color-mix(in srgb, #20c8b4 12%, var(--sec-head));border-bottom:1px solid rgba(32,200,180,0.3);">
-      <div class="sec-head-left"><div class="sec-dot" style="background:#20c8b4"></div><span class="sec-label" style="color:#20c8b4;">Upcoming / Savings Funds</span></div>
+  <div class="section" style="background:color-mix(in srgb, var(--teal) 8%, var(--sec-body));border:1.5px solid color-mix(in srgb, var(--teal) 50%, transparent);border-radius:14px;margin:12px 10px;">
+    <div class="sec-head budget-sec-sticky" style="background:color-mix(in srgb, var(--teal) 12%, var(--sec-head));border-bottom:1px solid rgba(32,200,180,0.3);">
+      <div class="sec-head-left"><div class="sec-dot" style="background:var(--teal)"></div><span class="sec-label" style="color:var(--teal);">Upcoming / Savings Funds</span></div>
     </div>
     <div class="sec-body" id="budget-funds-body"></div>
   </div>
@@ -873,7 +998,6 @@ textarea.inp { resize: none; }
         <div class="hdr-left">
           <h1>Expense Planning</h1>
           <div class="period" id="periodLabel">May 15 – May 28, 2026</div>
-        <div style="font-family:var(--mono);font-size:9px;color:var(--sub2);" id="appVersion">v62</div>
         </div>
         <div style="display:flex;align-items:center;gap:8px;">
         <div class="day-badge" id="dayBadge">Day 1</div>
@@ -1026,7 +1150,7 @@ textarea.inp { resize: none; }
   <!-- CATEGORY OVERVIEW -->
   <div class="hdr">
     <div class="hdr-row">
-      <div class="hdr-left"><h1>Goals</h1><div class="period">Tap to cycle status · Long press to reorder</div></div>
+      <div class="hdr-left"><h1>Goals</h1><div class="period">Tap to cycle status · ⓘ for details · long press to reorder</div></div>
       <div style="font-size:22px;cursor:pointer;padding-top:4px;" onclick="navTo(prevPage||'expense')">←</div>
     </div>
   </div>
@@ -1049,7 +1173,7 @@ textarea.inp { resize: none; }
           <div class="goal-cat-items">Loan Reduction · Debt On Time · Mortgage+</div>
         </div>
         <div class="goal-cat-card" style="background:rgba(240,120,80,0.1);border-color:rgba(240,120,80,0.25);">
-          <div class="goal-cat-title" style="color:#f07850;">Post-Core Goals</div>
+          <div class="goal-cat-title" style="color:var(--peach);">Post-Core Goals</div>
           <div class="goal-cat-items">HSA · 401k · Vacation · Future Expenses</div>
         </div>
       </div>
@@ -1123,7 +1247,7 @@ textarea.inp { resize: none; }
   </div>
   <div class="section">
     <div class="sec-head">
-      <div class="sec-head-left"><div class="sec-dot" style="background:#20c8b4"></div><span class="sec-label">By Month</span></div>
+      <div class="sec-head-left"><div class="sec-dot" style="background:var(--teal)"></div><span class="sec-label">By Month</span></div>
       
     </div>
     <div class="sec-body" id="projMonthBody"></div>
@@ -1148,6 +1272,10 @@ textarea.inp { resize: none; }
     <div class="field-lbl">Goal</div>
     <input class="inp" id="goalText" type="text" placeholder="e.g. Pay off car loan" autocomplete="off">
   </div>
+  <div class="field">
+    <div class="field-lbl">Details (shown when you tap ⓘ)</div>
+    <textarea class="inp" id="goalDetails" rows="3" placeholder="What's in this goal — amounts, accounts, how you'll know it's done"></textarea>
+  </div>
   <div style="padding:0 18px;margin-bottom:14px;">
     <div class="field-lbl" style="font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--sub);margin-bottom:8px;">Tier</div>
     <div style="display:flex;gap:6px;margin-bottom:12px;">
@@ -1160,7 +1288,7 @@ textarea.inp { resize: none; }
       <button class="goal-cat-btn" id="gc-blue"   onclick="setGoalCat('blue')"  style="border-color:rgba(106,163,245,0.3);color:var(--blue);">Short-Term Safety</button>
       <button class="goal-cat-btn" id="gc-green"  onclick="setGoalCat('green')" style="border-color:rgba(45,221,130,0.3);color:var(--green);">Long-Term Goals</button>
       <button class="goal-cat-btn" id="gc-yellow" onclick="setGoalCat('yellow')"style="border-color:rgba(245,200,74,0.3);color:var(--yellow);">Mid-Range Flexibility</button>
-      <button class="goal-cat-btn" id="gc-peach"  onclick="setGoalCat('peach')" style="border-color:rgba(240,120,80,0.3);color:#f07850;">Post-Core Goals</button>
+      <button class="goal-cat-btn" id="gc-peach"  onclick="setGoalCat('peach')" style="border-color:rgba(240,120,80,0.3);color:var(--peach);">Post-Core Goals</button>
     </div>
   </div>
   <button class="save-btn sg" id="goalSaveBtn" onclick="saveGoal()">Add Goal</button>
@@ -1171,27 +1299,16 @@ textarea.inp { resize: none; }
 ══════════════════════════════════════ -->
 <div class="page" id="page-schedule">
   <div class="pay-hdr" style="position:sticky;top:0;z-index:70;background:var(--bg);box-shadow:0 4px 24px rgba(0,0,0,0.3);">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
       <div>
         <h1>Paycheck Schedule</h1>
-        <div class="pay-sub" id="schedSubtitle">$2,714.20 · every 2 weeks</div>
+        <div class="pay-sub" id="schedSubtitle">Every 2 weeks · tap a paycheck to change just that one</div>
       </div>
       <div style="font-size:22px;cursor:pointer;padding-top:4px;" onclick="goBack()">←</div>
     </div>
 
-    <!-- APPLY TO ALL -->
-    <div style="background:var(--s2);border:1px solid var(--border2);border-radius:12px;padding:14px;">
-      <div style="font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--sub);margin-bottom:10px;">Default Paycheck Amount</div>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <input id="defaultPayInput" type="number" inputmode="decimal" placeholder="2714.20" min="0" step="0.01"
-          style="flex:1;background:var(--s1);border:1px solid var(--border2);border-radius:10px;padding:10px 12px;font-family:var(--mono);font-size:16px;color:var(--text);outline:none;">
-        <button onclick="applyDefaultPay()"
-          style="background:var(--green);color:#0a0a0a;border:none;border-radius:10px;padding:10px 16px;font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;">
-          Apply All
-        </button>
-      </div>
-      <div style="font-family:var(--mono);font-size:10px;color:var(--sub2);margin-top:8px;">Tap a row to override · 🔒 to protect from Apply All</div>
-    </div>
+    <!-- PAY PLAN: tap to edit everything in one place -->
+    <div class="pay-plan" id="payPlan" onclick="openPayEditor()"></div>
   </div>
 
   <!-- COLUMN HEADERS -->
@@ -1220,6 +1337,14 @@ textarea.inp { resize: none; }
     <button class="sign-btn" id="lockBtn" onclick="togglePeriodLock()" style="flex:1;">🔓 Unlocked</button>
   </div>
   <button class="save-btn sg" onclick="savePeriodOverride()">Save Override</button>
+</div>
+
+<!-- PAY PLAN EDITOR -->
+<div class="sheet" id="sheetPayEdit">
+  <div class="handle"></div>
+  <div class="sheet-hdr"><div class="sheet-title">Edit Pay</div></div>
+  <div style="padding:0 18px 14px;" id="payEditBody"></div>
+  <button class="save-btn sg" onclick="savePayEditor()">Save Pay Plan</button>
 </div>
 
 <!-- ══════════════════════════════════════
@@ -1343,6 +1468,122 @@ textarea.inp { resize: none; }
 </div>
 
 <!-- ══════════════════════════════════════
+     PAGE: INVESTMENTS
+══════════════════════════════════════ -->
+<div class="page" id="page-investments">
+  <div class="expense-sticky">
+    <div class="hdr" style="border-bottom:none;padding-bottom:12px;">
+      <div class="hdr-row"><div class="hdr-left"><h1>Investments</h1><div class="period" id="invAsOf">Balances</div></div></div>
+    </div>
+    <div class="standings-wrap" style="border-bottom:none;">
+      <div class="standings">
+        <div class="st b">
+          <div class="st-lbl">Current</div>
+          <div class="st-val" id="invCur">$0</div>
+          <div class="st-meta"><div class="st-meta-row"><span class="st-meta-lbl">in</span><span class="st-meta-val" id="invContrib" style="color:var(--text2);">—</span></div></div>
+        </div>
+        <div class="st g" id="invItdCard">
+          <div class="st-lbl">ITD Gain</div>
+          <div class="st-val" id="invItd">$0</div>
+          <div class="st-meta"><div class="st-meta-row"><span class="st-meta-lbl">return</span><span class="st-meta-val" id="invItdPct" style="color:var(--text2);">—</span></div></div>
+        </div>
+        <div class="st g" id="invYtdCard">
+          <div class="st-lbl">YTD</div>
+          <div class="st-val" id="invYtd">$0</div>
+          <div class="st-meta">
+            <div class="st-meta-row"><span class="st-meta-lbl">ytd</span><span class="st-meta-val" id="invYtdPct" style="color:var(--text2);">—</span></div>
+            <div class="st-meta-row"><span class="st-meta-lbl">l12m</span><span class="st-meta-val" id="invL12" style="color:var(--text2);">—</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="height:2px;background:var(--gap);"></div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-head-left"><div class="sec-dot" style="background:var(--blue)"></div><span class="sec-label">Accounts</span></div>
+      <span class="sec-action" onclick="openFundSheet(null)">+ Account</span>
+    </div>
+    <div class="sec-body" id="invSummaryBody"></div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-head-left"><div class="sec-dot" style="background:var(--green)"></div><span class="sec-label">Contributions</span></div>
+      <span class="sec-action" onclick="openContribSheet(null)">+ Add</span>
+    </div>
+    <div class="sec-body" id="invContribBody"></div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-head-left"><div class="sec-dot" style="background:var(--yellow)"></div><span class="sec-label">Growth Table</span></div>
+      <span class="sec-action" onclick="openCheckinSheet(null)">+ Check-In</span>
+    </div>
+    <div class="sec-body" id="invGrowthBody"></div>
+  </div>
+</div>
+
+<!-- FUND SHEET -->
+<div class="sheet" id="sheetFund">
+  <div class="handle"></div>
+  <div class="sheet-hdr">
+    <div class="sheet-title" id="fundSheetTitle">Add Account</div>
+    <div class="sheet-delete" id="fundDeleteBtn" onclick="deleteFund()">Delete</div>
+  </div>
+  <div class="field"><div class="field-lbl">Account name</div><input class="inp" id="fundName" type="text" placeholder="e.g. Roth IRA, Brokerage" autocomplete="off"></div>
+  <div style="padding:0 18px;margin-bottom:16px;"><button class="sign-btn" id="fundRetireBtn" onclick="toggleFundRetire()" style="width:100%;">Retirement: No</button></div>
+  <div style="font-family:var(--mono);font-size:9px;color:var(--sub2);padding:0 18px;margin-bottom:12px;line-height:1.6;">Retirement accounts roll up into the Retirement Funds card. Balances are logged as check-ins in the Growth Table.</div>
+  <button class="save-btn sg" onclick="saveFund()">Save Account</button>
+</div>
+
+<!-- CONTRIBUTION SHEET -->
+<div class="sheet" id="sheetContrib">
+  <div class="handle"></div>
+  <div class="sheet-hdr">
+    <div class="sheet-title" id="contribSheetTitle">Add Contribution</div>
+    <div class="sheet-delete" id="contribDeleteBtn" onclick="deleteContrib()">Delete</div>
+  </div>
+  <div class="field"><div class="field-lbl">Account</div><div class="chip-grid" id="contribFundChips"></div></div>
+  <div class="sign-row">
+    <button class="sign-btn sp" id="contribPos" onclick="setContribSign(1)">+ Contribution</button>
+    <button class="sign-btn"    id="contribNeg" onclick="setContribSign(-1)">− Withdrawal</button>
+  </div>
+  <div style="display:flex;gap:10px;padding:0 18px;margin-bottom:14px;">
+    <div style="flex:1.1;"><div class="field-lbl">Date</div><input class="inp" id="contribDate" type="date"></div>
+    <div style="flex:1;"><div class="field-lbl">Notes</div><input class="inp" id="contribNotes" type="text" placeholder="e.g. 2026 Tax Year" autocomplete="off"></div>
+  </div>
+  <input class="amt-inp" id="contribAmt" type="number" inputmode="decimal" placeholder="0.00" min="0" step="0.01">
+  <button class="save-btn sg" onclick="saveContrib()">Save Contribution</button>
+</div>
+
+<!-- CHECK-IN SHEET -->
+<div class="sheet" id="sheetCheckin">
+  <div class="handle"></div>
+  <div class="sheet-hdr">
+    <div class="sheet-title" id="checkinSheetTitle">Add Check-In</div>
+    <div class="sheet-delete" id="checkinDeleteBtn" onclick="deleteCheckin()">Delete</div>
+  </div>
+  <div style="padding:0 18px;margin-bottom:12px;font-family:var(--mono);font-size:11px;color:var(--sub);line-height:1.6;">Log each account's balance today. Market $ (growth) fills itself in as balance − contributions to date; type over it only if your statement says otherwise.</div>
+  <div class="field"><div class="field-lbl">Check-in date</div><input class="inp" id="checkinDate" type="date" onchange="refreshCheckinAuto()"></div>
+  <div id="checkinFields" style="padding:0 18px;margin-bottom:14px;"></div>
+  <button class="save-btn sy" onclick="saveCheckin()">Save Check-In</button>
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: HOW TO USE THIS
+══════════════════════════════════════ -->
+<div class="page" id="page-howto">
+  <div class="hdr">
+    <div class="hdr-row">
+      <div class="hdr-left"><h1>How To Use This</h1><div class="period">Your routine · tap a to-do to read more</div></div>
+    </div>
+  </div>
+  <div id="howtoBody"></div>
+</div>
+
+<!-- ══════════════════════════════════════
      PAGE: SETUP QUESTIONNAIRE
 ══════════════════════════════════════ -->
 <div class="page" id="page-setup">
@@ -1366,12 +1607,19 @@ textarea.inp { resize: none; }
      PAGE: HOME
 ══════════════════════════════════════ -->
 <div class="page active" id="page-home">
-  <div class="hdr" style="padding-bottom:20px;">
-    <div class="hdr-row"><div class="hdr-left"><h1 id="homeHello">Hello</h1><div class="period" id="homeDate"></div></div></div>
+  <!-- stays put: greeting, pay period, bills this week -->
+  <div class="expense-sticky" id="homeTop">
+    <div class="hdr" style="padding-bottom:14px;border-bottom:none;">
+      <div class="hdr-row"><div class="hdr-left"><h1 id="homeHello">Hello</h1><div class="period" id="homeDate"></div></div></div>
+    </div>
+    <div style="padding:0 12px 12px;background:var(--bg);">
+      <div class="home-strip" id="homeStrip"></div>
+      <div id="homeCards"></div>
+    </div>
+    <div style="height:2px;background:var(--gap);"></div>
   </div>
-  <div style="padding:14px 12px 20px;">
-    <div class="home-strip" id="homeStrip"></div>
-    <div id="homeCards"></div>
+  <!-- scrolls underneath -->
+  <div style="padding:12px 12px 20px;">
     <div class="home-grid" id="homeGrid"></div>
   </div>
 </div>
@@ -1475,12 +1723,29 @@ textarea.inp { resize: none; }
         </div>
       </div>
 
+      <!-- Privacy -->
+      <div style="margin-bottom:14px;">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--sub);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Privacy</div>
+        <button class="sign-btn" id="hideNumsBtn" onclick="toggleHideNums()" style="width:100%;">👁 Hide Numbers: Off</button>
+        <div style="font-family:var(--mono);font-size:9.5px;color:var(--sub2);line-height:1.6;margin-top:6px;">Blanks out every dollar amount and percentage across the app — handy in public or when passing your phone to someone. Stays on until you turn it off here.</div>
+      </div>
+
+      <!-- Household -->
+      <div style="margin-bottom:14px;">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--sub);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Who's in this budget</div>
+        <div style="display:flex;gap:8px;">
+          <button class="sign-btn" id="hhOffBtn" onclick="setHousehold(false)" style="flex:1;">👤 Just me</button>
+          <button class="sign-btn" id="hhOnBtn"  onclick="setHousehold(true)"  style="flex:1;">👥 Household</button>
+        </div>
+        <div style="font-family:var(--mono);font-size:9.5px;color:var(--sub2);line-height:1.6;margin-top:6px;" id="hhNote">Household adds other income — a partner's pay, a second job — each on its own schedule. Set it up in Paycheck Schedule › Pay Plan.</div>
+      </div>
+
       <!-- Text Size -->
       <div>
         <div style="font-family:var(--mono);font-size:10px;color:var(--sub);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Text Size</div>
         <div style="display:flex;gap:8px;align-items:center;">
           <button class="sign-btn" onclick="adjustZoom(-0.05)" style="flex:1;font-size:18px;">A−</button>
-          <div style="font-family:var(--mono);font-size:12px;color:var(--text2);width:50px;text-align:center;" id="zoomLabel">100%</div>
+          <div style="font-family:var(--mono);font-size:12px;color:var(--text2);width:50px;text-align:center;" id="zoomLabel" data-nomask>100%</div>
           <button class="sign-btn" onclick="adjustZoom(0.05)"  style="flex:1;font-size:18px;">A+</button>
         </div>
       </div>
@@ -1525,8 +1790,8 @@ textarea.inp { resize: none; }
       <div class="about-card">
         <div class="about-icon">🏠</div>
         <div class="about-info">
-          <div class="about-title">Costs</div>
-          <div class="about-desc">Your master bill register. Every bill lives here — name, company, due date, amount, pay method, autopay, and essential status. Edits here automatically update Expense Planning. Includes a summary breakdown by pay method, priority, and week.</div>
+          <div class="about-title">Costs (More menu)</div>
+          <div class="about-desc">Your fixed costs — the exact bills. Every bill lives here — name, company, due date, amount, pay method, autopay, and essential status. Edits here automatically update Expense Planning. Includes a summary breakdown by pay method, priority, and week.</div>
         </div>
       </div>
       <div class="about-card">
@@ -1540,14 +1805,28 @@ textarea.inp { resize: none; }
         <div class="about-icon">🎯</div>
         <div class="about-info">
           <div class="about-title">Goals</div>
-          <div class="about-desc">Track your financial goals across three tiers — Must-Do, Good to Have, and Nice to Have. Tap any goal to cycle its status (green/yellow/red). Long press to reorder. Add new goals and assign them a tier and category.</div>
+          <div class="about-desc">Track your financial goals across three tiers — Must-Do, Good to Have, and Nice to Have. Tap any goal to cycle its status (green/yellow/red); tap ⓘ to see what's in it. Long press to reorder. Add new goals with a tier, category and details.</div>
         </div>
       </div>
       <div class="about-card">
         <div class="about-icon">📅</div>
         <div class="about-info">
           <div class="about-title">Paycheck Schedule</div>
-          <div class="about-desc">Your full biweekly pay calendar. Set a default paycheck amount and apply it to all future periods. Tap any row to override a specific period. Lock individual paychecks to protect them from the Apply All button.</div>
+          <div class="about-desc">Your full biweekly pay calendar. The Pay Plan at the top holds everything in one place: Paycheck 1 (covers bills due on the 1st), Paycheck 2 (covers mid-month bills), Paycheck 3 (an extra mid-month paycheck before Paycheck 1 comes around again, about twice a year, marked ★), and date rules for raises or stretches of different pay. Tap any paycheck in the list to change just that one. In Household mode (Settings) the Pay Plan also holds everyone else's income — each source on its own schedule, added to the pay period it lands in. Plan's standings use these amounts.</div>
+        </div>
+      </div>
+      <div class="about-card">
+        <div class="about-icon">📈</div>
+        <div class="about-info">
+          <div class="about-title">Investments</div>
+          <div class="about-desc">Every account's current balance, your contributions, and growth — ITD, YTD and last 12 months — with Total and Retirement Funds roll-ups. Log contributions as they happen and a check-in of balances about once a month; the Growth Table shows overall and market change between check-ins.</div>
+        </div>
+      </div>
+      <div class="about-card">
+        <div class="about-icon">📖</div>
+        <div class="about-info">
+          <div class="about-title">How To Use This</div>
+          <div class="about-desc">Your daily, weekly and monthly routine — tap any to-do for what it involves, or jump straight to its page — plus how Budget and Fixed Costs differ.</div>
         </div>
       </div>
       <div class="about-card">
@@ -1779,6 +2058,10 @@ textarea.inp { resize: none; }
       <input class="inp" id="billDueDay" type="number" inputmode="numeric" placeholder="1-28" min="1" max="28">
     </div>
   </div>
+  <div class="field">
+    <div class="field-lbl">Budgeted amount (optional)</div>
+    <input class="inp" id="billBudgeted" type="number" inputmode="decimal" placeholder="If you plan for a different amount than the exact bill" min="0" step="0.01">
+  </div>
 
   <div style="padding:0 18px;margin-bottom:6px;">
     <div class="field-lbl" style="font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--sub);margin-bottom:8px;">Pay Method</div>
@@ -1816,6 +2099,11 @@ textarea.inp { resize: none; }
 <div class="more-tray" id="moreTray">
   <div class="more-handle"></div>
   <div style="max-height:72vh;overflow-y:auto;">
+  <div class="more-item" onclick="goToCosts()">
+    <span class="more-icon">🏠</span>
+    <div class="more-info"><div class="more-label">Costs</div><div class="more-sub">Fixed costs — every bill, due date, amount</div></div>
+    <span class="more-arrow">›</span>
+  </div>
   <div class="more-item" onclick="goToGoals()">
     <span class="more-icon">🎯</span>
     <div class="more-info"><div class="more-label">Goals</div><div class="more-sub">Tiered financial goals</div></div>
@@ -1833,7 +2121,22 @@ textarea.inp { resize: none; }
   </div>
   <div class="more-item" onclick="goToSchedule()">
     <span class="more-icon">📅</span>
-    <div class="more-info"><div class="more-label">Paycheck Schedule</div><div class="more-sub">Pay dates, amounts, obligations</div></div>
+    <div class="more-info"><div class="more-label">Paycheck Schedule</div><div class="more-sub">Pay dates, Paycheck 1 / 2, date overrides</div></div>
+    <span class="more-arrow">›</span>
+  </div>
+  <div class="more-item" onclick="goToReport()">
+    <span class="more-icon">🧾</span>
+    <div class="more-info"><div class="more-label">Report Card</div><div class="more-sub">How your numbers grade out</div></div>
+    <span class="more-arrow">›</span>
+  </div>
+  <div class="more-item" onclick="goToSetup()">
+    <span class="more-icon">📝</span>
+    <div class="more-info"><div class="more-label">Setup Questionnaire</div><div class="more-sub">Start over or set this up for someone</div></div>
+    <span class="more-arrow">›</span>
+  </div>
+  <div class="more-item" onclick="goToHowTo()">
+    <span class="more-icon">📖</span>
+    <div class="more-info"><div class="more-label">How To Use This</div><div class="more-sub">Daily, weekly and monthly routine</div></div>
     <span class="more-arrow">›</span>
   </div>
   <div class="more-item" onclick="goToSettings()">
@@ -1844,16 +2147,6 @@ textarea.inp { resize: none; }
   <div class="more-item" onclick="goToBackup()">
     <span class="more-icon">💾</span>
     <div class="more-info"><div class="more-label">Backup & Transfer</div><div class="more-sub">Export, import, move to another device</div></div>
-    <span class="more-arrow">›</span>
-  </div>
-  <div class="more-item" onclick="goToSetup()">
-    <span class="more-icon">📝</span>
-    <div class="more-info"><div class="more-label">Setup Questionnaire</div><div class="more-sub">Start over or set this up for someone</div></div>
-    <span class="more-arrow">›</span>
-  </div>
-  <div class="more-item" onclick="goToReport()">
-    <span class="more-icon">🧾</span>
-    <div class="more-info"><div class="more-label">Report Card</div><div class="more-sub">How your numbers grade out</div></div>
     <span class="more-arrow">›</span>
   </div>
   </div>
@@ -1877,10 +2170,10 @@ textarea.inp { resize: none; }
 
 <!-- NAV -->
 <nav class="nav">
+  <div class="ni" id="nav-budget" onclick="navTo('budget')"><div class="ni-icon">📊</div><div class="ni-lbl">Budget</div></div>
   <div class="ni" id="nav-expense" onclick="navTo('expense')"><div class="ni-icon">📋</div><div class="ni-lbl">Plan</div></div>
   <div class="ni" id="nav-projects" onclick="navTo('projects')"><div class="ni-icon">🧩</div><div class="ni-lbl">Projects</div></div>
-  <div class="ni" id="nav-monthly" onclick="navTo('monthly')"><div class="ni-icon">🏠</div><div class="ni-lbl">Costs</div></div>
-  <div class="ni" id="nav-budget" onclick="navTo('budget')"><div class="ni-icon">📊</div><div class="ni-lbl">Budget</div></div>
+  <div class="ni" id="nav-investments" onclick="navTo('investments')"><div class="ni-icon">📈</div><div class="ni-lbl">Invest</div></div>
   <div class="ni" id="nav-more" onclick="openMore()"><div class="ni-icon">⋯</div><div class="ni-lbl">More</div></div>
 </nav>
 <div class="toast" id="toastEl"></div>
@@ -1948,7 +2241,107 @@ function esc(v) {
 }
 
 // Extra pay periods (marked with x)
-const EXTRA_PAY = ['2026-04-17','2026-10-16','2027-04-16'];
+
+// ══════════════════════════════════════
+// PAY AMOUNTS
+// Priority: single-paycheck override › date rule › Paycheck 1/2 of month › default
+// ══════════════════════════════════════
+function lsJSON(k, d) { try { const r = localStorage.getItem(k); return r ? JSON.parse(r) : d; } catch (e) { return d; } }
+function defaultPayAmt() { return parseFloat(localStorage.getItem('mww_default_pay')) || PAYCHECK; }
+function getPaySlots() { return lsJSON('mww_pay_slots', { p1: null, p2: null }); }
+function getPayRules() { return lsJSON('mww_pay_rules', []); }
+const numOrNull = v => (v === '' || v === null || v === undefined || isNaN(parseFloat(v))) ? null : parseFloat(v);
+// Which paycheck this is, by the bills it covers (not by calendar month):
+//   1 = the paycheck whose 2-week period includes the 1st — it pays the 1st-of-month bills
+//       (often lands at the end of the month before)
+//   2 = the next paycheck — it pays the mid-month bills
+//   3 = an extra paycheck before the next Paycheck 1 comes around (about twice a year)
+function coversFirst(d) {
+  const end = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 13, 12);
+  return d.getDate() === 1 || end.getMonth() !== d.getMonth();
+}
+function paySlotOf(date) {
+  for (let k = 0; k < 4; k++) {
+    const d = new Date(date.getFullYear(), date.getMonth(), date.getDate() - 14 * k, 12);
+    if (coversFirst(d)) return Math.min(k + 1, 3);
+  }
+  return 2;
+}
+function payInfo(date, ctx) {
+  ctx = ctx || { ov: lsJSON('mww_pay_overrides', {}), rules: getPayRules(), slots: getPaySlots(), def: defaultPayAmt() };
+  const key = ymd(date), slot = paySlotOf(date);
+  if (ctx.ov[key] !== undefined) return { amt: ctx.ov[key], src: 'override', slot };
+  const rule = ctx.rules.filter(r => r.from && key >= r.from && (!r.to || key <= r.to)).sort((a, b) => b.from.localeCompare(a.from))[0];
+  if (rule) {
+    const k = 'p' + Math.min(slot, 3);
+    const v = numOrNull(rule[k]) !== null ? numOrNull(rule[k]) : numOrNull(rule.all);
+    if (v !== null) return { amt: v, src: 'rule', slot, rule };
+  }
+  if (slot === 1 && numOrNull(ctx.slots.p1) !== null) return { amt: numOrNull(ctx.slots.p1), src: 'p1', slot };
+  if (slot === 2 && numOrNull(ctx.slots.p2) !== null) return { amt: numOrNull(ctx.slots.p2), src: 'p2', slot };
+  if (slot >= 3 && numOrNull(ctx.slots.p3) !== null) return { amt: numOrNull(ctx.slots.p3), src: 'p3', slot };
+  return { amt: ctx.def, src: 'default', slot };
+}
+function payFor(date) { return date ? payInfo(date).amt + hhIncome(date).total : PAYCHECK; }
+
+// ══════════════════════════════════════
+// HOUSEHOLD — other income sources (a partner, a second job…), each on its own schedule.
+// Off by default (one-person view). Your paychecks still set the pay periods; every other
+// payday is counted in the pay period it lands in.
+// ══════════════════════════════════════
+const HH_FREQ = {
+  weekly:      { lbl: 'Weekly',        perMo: 52 / 12 },
+  biweekly:    { lbl: 'Every 2 weeks', perMo: 26 / 12 },
+  semimonthly: { lbl: 'Twice a month', perMo: 2 },
+  monthly:     { lbl: 'Monthly',       perMo: 1 },
+};
+function getHousehold() {
+  const h = lsJSON('mww_household', null) || {};
+  return { on: !!h.on, me: h.me || '', sources: Array.isArray(h.sources) ? h.sources : [] };
+}
+function saveHousehold(h) { localStorage.setItem('mww_household', JSON.stringify(h)); }
+function hhActive() { const h = getHousehold(); return h.on ? h.sources.filter(s => s.active !== false && numOrNull(s.amt) !== null) : []; }
+function hhMeName() { const h = getHousehold(); return h.on && h.me ? h.me : 'You'; }
+// Paydays for one source in [start, endEx)
+function srcPaydays(src, start, endEx) {
+  const out = [], f = src.freq || 'biweekly';
+  if (f === 'weekly' || f === 'biweekly') {
+    if (!src.anchor) return out;
+    const step = f === 'weekly' ? 7 : 14, a = parseYmd(src.anchor);
+    let k = Math.floor((start - a) / 86400000 / step) - 1;
+    for (let guard = 0; guard < 60; guard++, k++) {
+      const d = new Date(a.getFullYear(), a.getMonth(), a.getDate() + k * step, 12);
+      if (d >= endEx) break;
+      if (d >= start) out.push(d);
+    }
+  } else {
+    const days = f === 'monthly' ? [parseInt(src.d1) || 1] : [parseInt(src.d1) || 1, parseInt(src.d2) || 15];
+    let m = new Date(start.getFullYear(), start.getMonth(), 1, 12);
+    while (m < endEx) {
+      const last = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+      days.forEach(dd => { const d = new Date(m.getFullYear(), m.getMonth(), Math.min(dd, last), 12); if (d >= start && d < endEx) out.push(d); });
+      m = new Date(m.getFullYear(), m.getMonth() + 1, 1, 12);
+    }
+  }
+  return out;
+}
+// Other household pay that lands in the pay period starting on `date`
+function hhIncome(date, active) {
+  active = active || hhActive();
+  if (!active.length) return { total: 0, items: [] };
+  const end = new Date(date.getFullYear(), date.getMonth(), date.getDate() + 14, 12);
+  const items = [];
+  active.forEach(s => srcPaydays(s, date, end).forEach(d => items.push({ s, d, amt: +s.amt })));
+  return { total: items.reduce((t, x) => t + x.amt, 0), items };
+}
+function hhMonthly(sources) { return (sources || hhActive()).reduce((t, s) => t + (parseFloat(s.amt) || 0) * (HH_FREQ[s.freq || 'biweekly'] || HH_FREQ.biweekly).perMo, 0); }
+function hhSchedText(s) {
+  const f = s.freq || 'biweekly';
+  if (f === 'semimonthly') return 'the ' + (parseInt(s.d1) || 1) + ordinal(parseInt(s.d1) || 1) + ' & ' + (parseInt(s.d2) || 15) + ordinal(parseInt(s.d2) || 15);
+  if (f === 'monthly') return 'the ' + (parseInt(s.d1) || 1) + ordinal(parseInt(s.d1) || 1);
+  return HH_FREQ[f].lbl.toLowerCase() + (s.anchor ? ' from ' + fmtShortDate(parseYmd(s.anchor)) : '');
+}
+
 
 // ══════════════════════════════════════
 // PAY PERIOD ENGINE
@@ -2171,13 +2564,16 @@ function renderExpensePage() {
   const unpaidAmt    = currentBills.filter(b => !billsPaid[b.id]).reduce((s,b) => s+b.amt, 0);
   const paidAmt      = currentBills.filter(b =>  billsPaid[b.id]).reduce((s,b) => s+b.amt, 0);
 
-  // Base for current — bank balance if set, otherwise paycheck
-  const base         = bankBalance !== null ? bankBalance : PAYCHECK;
+  // Paycheck amounts follow the Paycheck Schedule (overrides, date rules, Paycheck 1 / 2)
+  const pay0 = payFor(p0), pay1 = payFor(p1), pay2 = payFor(p2);
+
+  // Base for current — bank balance if set, otherwise this period's paycheck
+  const base         = bankBalance !== null ? bankBalance : pay0;
 
   // Current standing = base + adjustments - unpaid bills remaining this period
   const currentSt    = base + adj - unpaidAmt;
-  const shortSt      = currentSt + PAYCHECK - shortExp + shortAdjTotal();
-  const longSt       = shortSt   + PAYCHECK - longExp  + longAdjTotal();
+  const shortSt      = currentSt + pay1 - shortExp + shortAdjTotal();
+  const longSt       = shortSt   + pay2 - longExp  + longAdjTotal();
 
   // Subtotals for card display
   const currentIn    = base + Math.max(0, adj);   // base + any positive adjustments
@@ -2191,16 +2587,16 @@ function renderExpensePage() {
   document.getElementById('cardLong').className        = 'st ' + colorCls(longSt);
   document.getElementById('detCurrentIn').textContent  = fmt(currentIn);
   document.getElementById('detCurrentOut').textContent = fmt(currentOut);
-  document.getElementById('detShortIn').textContent    = fmt(PAYCHECK);
+  document.getElementById('detShortIn').textContent    = fmt(pay1);
   document.getElementById('detShortOut').textContent   = fmt(shortExp);
-  document.getElementById('detLongIn').textContent     = fmt(PAYCHECK);
+  document.getElementById('detLongIn').textContent     = fmt(pay2);
   document.getElementById('detLongOut').textContent    = fmt(longExp);
 
   // Balance badge
   const badge = document.getElementById('balanceBadge');
   if (bankBalance !== null) {
     badge.textContent = 'balance: ' + fmtD(bankBalance);
-    badge.style.color = 'rgba(45,221,130,0.5)';
+    badge.style.color = 'color-mix(in srgb, var(--green) 75%, var(--sub))';
   } else {
     badge.textContent = 'tap to set balance';
     badge.style.color = 'var(--sub2)';
@@ -2473,20 +2869,27 @@ function navTo(page) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.ni').forEach(n => n.classList.remove('on'));
   document.getElementById('page-'+page).classList.add('active');
-  const navEl = document.getElementById('nav-'+page);
+  const navEl = document.getElementById('nav-'+page) || (page !== 'home' ? document.getElementById('nav-more') : null);
   if (navEl) navEl.classList.add('on');
-  // FAB visible on expense and monthly pages
-  document.getElementById('fab').classList.toggle('hidden', !['expense','monthly','projects'].includes(page));
+  // FAB visible on Plan, Costs, Projects and Investments
+  document.getElementById('fab').classList.toggle('hidden', !['expense','monthly','projects','investments'].includes(page));
   // Update FAB action based on page
-  document.getElementById('fab').onclick = page === 'monthly'  ? () => openBillEdit(null)
-                                         : page === 'projects' ? () => openPaymentSheet(null)
+  document.getElementById('fab').onclick = page === 'monthly'     ? () => openBillEdit(null)
+                                         : page === 'projects'    ? () => openPaymentSheet(null)
+                                         : page === 'investments' ? () => openCheckinSheet(null)
                                          : () => openExtra(null);
   if (page === 'monthly') renderMonthlyPage();
+  if (page === 'investments') renderInvestPage();
+  if (page === 'expense') renderExpensePage();
+  if (page === 'howto') renderHowTo();
   if (page === 'budget') { loadBudget(); renderBudgetPage(); }
   if (page === 'projects') renderProjectsPage();
   prevPage = page;
   window.scrollTo(0,0);
 }
+
+function goToCosts() { closeMore(); navTo('monthly'); }
+function goToHowTo() { closeMore(); navTo('howto'); }
 
 function goToSchedule() {
   closeMore();
@@ -2520,12 +2923,12 @@ function renderSchedule() {
   body.innerHTML = '';
   const now = new Date();
 
-  const overrides  = JSON.parse(localStorage.getItem('mww_pay_overrides') || '{}');
-  const locks      = JSON.parse(localStorage.getItem('mww_pay_locks')     || '{}');
-  const defaultPay = parseFloat(localStorage.getItem('mww_default_pay') || PAYCHECK);
+  const ctx = { ov: lsJSON('mww_pay_overrides', {}), rules: getPayRules(), slots: getPaySlots(), def: defaultPayAmt() };
+  const locks      = lsJSON('mww_pay_locks', {});
+  const defaultPay = ctx.def;
 
-  document.getElementById('defaultPayInput').value = defaultPay;
-  document.getElementById('schedSubtitle').textContent = '$' + defaultPay.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' · every 2 weeks';
+  renderPayPlan(ctx);
+  const hhAct = hhActive();
 
   const opts = {month:'short', day:'numeric'};
   const M = 'font-family:var(--mono);font-size:12px;';
@@ -2549,35 +2952,204 @@ function renderSchedule() {
     const isPast    = now > end;
     const owed      = totalBills(getBillsForPeriod(date, next));
     const dateKey   = ymd(date);
-    const isExtra   = EXTRA_PAY.includes(dateKey);
-    const pay       = overrides[dateKey] !== undefined ? overrides[dateKey] : defaultPay;
+    const info      = payInfo(date, ctx);
+    const isExtra   = info.slot >= 3;
+    const hh        = hhIncome(date, hhAct);
+    const pay       = info.amt + hh.total;
     const standing  = pay - owed;
     const stColor   = standing > 500 ? 'var(--green)' : standing > 0 ? 'var(--yellow)' : 'var(--red)';
+    // Every row shows which paycheck of the month it is; P3 is the extra one (~2× a year)
+    const srcTag    = `<span class="pay-src p${Math.min(info.slot, 3)}">P${Math.min(info.slot, 3)}${isExtra ? ' ★' : ''}</span>`
+                    + (info.src === 'rule' ? '<span class="pay-src rule">RULE</span>' : '');
 
     const el = document.createElement('div');
     el.className = 'ctbl-row' + (isCurrent ? ' current' : '') + (isPast ? ' past' : '');
-    el.style.setProperty('--cat', isCurrent ? 'var(--green)' : 'transparent');
-    el.onclick = () => openPeriodOverride(dateKey, date, pay, defaultPay);
+    el.style.setProperty('--cat', isCurrent ? 'var(--green)' : isExtra ? 'var(--teal)' : 'transparent');
+    if (isExtra && !isCurrent) el.style.background = 'color-mix(in srgb, var(--teal) 7%, transparent)';
+    el.onclick = () => openPeriodOverride(dateKey, date, info.amt, info, hh);
     el.innerHTML = `
-      <div style="${M}white-space:nowrap;color:var(--text);">
-        ${date.toLocaleDateString('en-US', opts)}${isExtra ? ' 🌟' : ''}${isCurrent ? '<span class="pay-badge" style="margin-left:6px;">NOW</span>' : ''}${overrides[dateKey] !== undefined ? '<span style="font-size:9px;color:var(--yellow);margin-left:4px;">✎</span>' : ''}${locks[dateKey] ? '<span style="font-size:9px;margin-left:3px;">🔒</span>' : ''}
+      <div style="${M}white-space:nowrap;color:var(--text);overflow:hidden;">
+        ${date.toLocaleDateString('en-US', opts)}${isCurrent ? '<span class="pay-badge" style="margin-left:6px;">NOW</span>' : ''}${srcTag}${info.src === 'override' ? '<span style="font-size:9px;color:var(--yellow);margin-left:4px;">✎</span>' : ''}${locks[dateKey] ? '<span style="font-size:9px;margin-left:3px;">🔒</span>' : ''}
       </div>
-      <div class="r" style="${M}color:var(--green);">+${fmt(pay)}</div>
+      <div class="r" style="${M}color:var(--green);">+${fmt(pay)}${hh.total ? `<div style="font-size:8px;color:var(--sub);margin-top:2px;white-space:nowrap;" title="${esc(hh.items.map(x => (x.s.name || 'Income') + ' ' + fmtShortDate(x.d)).join(', '))}">+${fmt(hh.total)} other</div>` : ''}</div>
       <div class="r" style="${M}color:var(--red);">-${fmt(owed)}</div>
       <div class="r" style="${M}color:${isPast ? 'var(--sub)' : stColor};font-weight:500;">${isPast ? '—' : fmt(standing)}</div>`;
     rows.appendChild(el);
   });
 }
 
+// ── Pay Plan (top pane) + one-stop editor ──
+function payNextExtra(n) {
+  const now = new Date(), out = [];
+  for (const d of PAY_DATES) { if (d >= new Date(now.getFullYear(), now.getMonth(), now.getDate()) && paySlotOf(d) === 3) { out.push(d); if (out.length >= n) break; } }
+  return out;
+}
+const fmtMD = d => d.toLocaleDateString('en-US', { month:'short', day:'numeric' }) + (d.getFullYear() !== new Date().getFullYear() ? " '" + String(d.getFullYear()).slice(-2) : '');
+function slotAmt(ctx, k) { const v = numOrNull(ctx.slots[k]); return v !== null ? v : ctx.def; }
+function ruleSummary(r) {
+  const fd = k => fmtShortDate(parseYmd(k));
+  const when = r.to ? fd(r.from) + ' – ' + fd(r.to) : 'From ' + fd(r.from);
+  const amt = k => numOrNull(r[k]) !== null ? +r[k] : numOrNull(r.all);
+  const parts = [['P1', amt('p1')], ['P2', amt('p2')], ['P3', amt('p3')]].filter(([, v]) => v !== null).map(([l, v]) => l + ' ' + fmt(v));
+  return { when, amts: parts.join(' · ') || '—' };
+}
+function renderPayPlan(ctx) {
+  const box = document.getElementById('payPlan');
+  if (!box) return;
+  const ex = payNextExtra(2);
+  const tile = (k, lbl, sub, cls) => `<div class="pp-tile ${cls}"><div class="pp-l">${lbl}</div><div class="pp-v">${fmt(slotAmt(ctx, k))}</div><div class="pp-s">${sub}</div></div>`;
+  const today = ymd(new Date());
+  const rules = [...ctx.rules].filter(r => !r.to || r.to >= today).sort((a, b) => a.from.localeCompare(b.from));
+  const oneOffs = Object.keys(ctx.ov).filter(k => k >= today).length;
+  box.innerHTML = `
+    <div class="pp-head"><span>Pay Plan${getHousehold().on ? ' · ' + esc(hhMeName()) : ''}</span><span class="pp-edit">✎ Edit pay</span></div>
+    <div class="pp-tiles">
+      ${tile('p1', 'Paycheck 1', 'covers the 1st', 'p1')}
+      ${tile('p2', 'Paycheck 2', 'covers mid-month', 'p2')}
+      ${tile('p3', 'Paycheck 3 ★', ex.length ? 'next ' + fmtMD(ex[0]) : 'extra · 2×/yr', 'p3')}
+    </div>
+    <div class="pp-line"><span>Date rules</span><span class="xs" style="white-space:nowrap;">${rules.length ? rules.map(r => { const s = ruleSummary(r); return s.when + ': ' + s.amts; }).join(' | ') : 'None — raises or a stretch of different pay'}</span></div>
+    ${getHousehold().on ? (() => { const a = hhActive(); return `<div class="pp-line"><span>Household</span><span class="xs" style="white-space:nowrap;">${a.length ? a.map(x => esc(x.name || 'Income') + ' ' + fmt(+x.amt) + ' ' + esc(hhSchedText(x))).join(' | ') + ' · ≈ ' + fmt(hhMonthly(a)) + '/mo' : 'On — no income added yet'}</span></div>`; })() : ''}
+    ${oneOffs ? `<div class="pp-line"><span>One-offs</span><span>${oneOffs} upcoming paycheck${oneOffs > 1 ? 's' : ''} changed by hand ✎</span></div>` : ''}`;
+}
+
+let PAYED = null;  // working copy while the editor is open
+function openPayEditor() {
+  const ctx = { ov: lsJSON('mww_pay_overrides', {}), rules: getPayRules(), slots: getPaySlots(), def: defaultPayAmt() };
+  const v = x => x === null || x === undefined ? '' : String(x);
+  PAYED = {
+    p1: slotAmt(ctx, 'p1').toFixed(2), p2: slotAmt(ctx, 'p2').toFixed(2), p3: slotAmt(ctx, 'p3').toFixed(2),
+    rules: ctx.rules.map(r => ({ id: r.id, from: r.from, to: r.to || '',
+      p1: v(numOrNull(r.p1) !== null ? r.p1 : r.all), p2: v(numOrNull(r.p2) !== null ? r.p2 : r.all), p3: v(numOrNull(r.p3) !== null ? r.p3 : r.all) })),
+    hh: JSON.parse(JSON.stringify(getHousehold())),
+  };
+  renderPayEditor();
+  openSheetEl('sheetPayEdit');
+}
+function renderPayEditor() {
+  const ex = payNextExtra(2);
+  const ov = lsJSON('mww_pay_overrides', {}), locks = lsJSON('mww_pay_locks', {});
+  const today = ymd(new Date());
+  const future = Object.keys(ov).filter(k => k >= today);
+  const clearable = future.filter(k => !locks[k]).length;
+  const row = (k, lbl, hint) => `<div class="pe-row"><div style="min-width:0;"><div class="pe-l">${lbl}</div><div class="pe-h">${hint}</div></div>
+      <input class="inp" type="number" inputmode="decimal" step="0.01" min="0" value="${PAYED[k]}" oninput="PAYED.${k}=this.value"></div>`;
+  const amt = (i, k, lbl) => `<div><div class="field-lbl" style="font-size:9px;margin-bottom:4px;">${lbl}</div><input class="inp" type="number" inputmode="decimal" step="0.01" min="0" placeholder="same" value="${PAYED.rules[i][k]}" oninput="PAYED.rules[${i}].${k}=this.value"></div>`;
+  document.getElementById('payEditBody').innerHTML = `
+    <div class="pe-sec">${PAYED.hh.on ? esc(PAYED.hh.me || 'Your') + (PAYED.hh.me ? '\'s' : '') + ' regular pay' : 'Regular pay'}</div>
+    <div class="setup-card" style="padding:4px 12px;">
+      ${row('p1', 'Paycheck 1', 'Covers bills due on the 1st — the payday whose period includes the 1st (often the end of the month before)')}
+      ${row('p2', 'Paycheck 2', 'The next payday — covers the mid-month bills')}
+      ${row('p3', 'Paycheck 3 ★', 'An extra paycheck for the middle bills before Paycheck 1 comes around again — about twice a year' + (ex.length ? '. Next: ' + ex.map(fmtMD).join(' & ') : ''))}
+    </div>
+    <div class="pe-sec">Date rules <span>change pay from a date on, or between two dates</span></div>
+    ${PAYED.rules.map((r, i) => `<div class="setup-card">
+      <div class="setup-card-hdr"><span>Rule ${i + 1}</span><span class="setup-x" onclick="PAYED.rules.splice(${i},1);renderPayEditor();">Remove</span></div>
+      <div class="setup-grid" style="margin-bottom:10px;">
+        <div><div class="field-lbl" style="font-size:9px;margin-bottom:4px;">From</div><input class="inp" type="date" value="${r.from}" oninput="PAYED.rules[${i}].from=this.value" style="min-height:0;height:40px;"></div>
+        <div><div class="field-lbl" style="font-size:9px;margin-bottom:4px;">To · blank = on</div><input class="inp" type="date" value="${r.to}" oninput="PAYED.rules[${i}].to=this.value" style="min-height:0;height:40px;"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">${amt(i, 'p1', 'Paycheck 1')}${amt(i, 'p2', 'Paycheck 2')}${amt(i, 'p3', 'Paycheck 3')}</div>
+    </div>`).join('')}
+    <button class="add-btn" style="margin-bottom:4px;" onclick="PAYED.rules.push({id:'r'+Date.now(),from:ymd(new Date()),to:'',p1:'',p2:'',p3:''});renderPayEditor();">+ Add a date rule</button>
+    <div class="pe-h" style="margin:2px 2px 0;">Blank amounts in a rule keep that paycheck's regular pay.</div>
+    ${hhEditorHtml()}
+    <div class="pe-sec">One-off changes</div>
+    <div class="setup-card" style="font-size:12px;color:var(--text2);line-height:1.6;">
+      ${future.length ? `${future.length} upcoming paycheck${future.length > 1 ? 's have' : ' has'} its own amount${future.length - clearable ? ` (${future.length - clearable} locked 🔒)` : ''}.` : 'None yet.'}
+      To change just one paycheck, tap it in the schedule.
+      ${clearable ? `<button class="sign-btn" style="width:100%;margin-top:10px;" onclick="clearOneOffs()">Clear ${clearable} unlocked one-off${clearable > 1 ? 's' : ''}</button>` : ''}
+    </div>`;
+}
+function savePayEditor() {
+  const a = ['p1', 'p2', 'p3'].map(k => numOrNull(PAYED[k]));
+  if (a.some(x => x === null || x < 0)) { showToast('Enter all three paycheck amounts'); return; }
+  const rules = [];
+  for (const [i, r] of PAYED.rules.entries()) {
+    const p = ['p1', 'p2', 'p3'].map(k => numOrNull(r[k]));
+    if (!r.from) { showToast('Rule ' + (i + 1) + ': pick a From date'); return; }
+    if (r.to && r.to < r.from) { showToast('Rule ' + (i + 1) + ': To is before From'); return; }
+    if (p.every(x => x === null)) { showToast('Rule ' + (i + 1) + ': enter at least one amount'); return; }
+    rules.push({ id: r.id, from: r.from, to: r.to || '', p1: p[0], p2: p[1], p3: p[2] });
+  }
+  const hErr = hhValidate(PAYED.hh);
+  if (hErr) { showToast(hErr); return; }
+  saveHousehold({ on: PAYED.hh.on, me: (PAYED.hh.me || '').trim(), sources: PAYED.hh.sources.map(x => ({ ...x, name: (x.name || '').trim(), amt: numOrNull(x.amt) })) });
+  localStorage.setItem('mww_pay_slots', JSON.stringify({ p1: a[0], p2: a[1], p3: a[2] }));
+  localStorage.setItem('mww_default_pay', String(a[0]));
+  localStorage.setItem('mww_pay_rules', JSON.stringify(rules));
+  closeSheet(); renderSchedule(); renderExpensePage(); showToast('Pay plan saved');
+}
+// ── Household section of the Edit Pay sheet ──
+function hhEditorHtml() {
+  const H = PAYED.hh;
+  if (!H.on) return `
+    <div class="pe-sec">Household</div>
+    <div class="setup-card" style="font-size:12px;color:var(--text2);line-height:1.6;">
+      Just you right now. If someone else's pay — or a second job — goes into this budget, add it here and it's counted in each pay period automatically.
+      <button class="sign-btn" style="width:100%;margin-top:10px;" onclick="PAYED.hh.on=true;if(!PAYED.hh.sources.length)hhAddSource();renderPayEditor();">👥 Add household income</button>
+    </div>`;
+  const f = (i, k, lbl, type, ph) => `<div><div class="field-lbl" style="font-size:9px;margin-bottom:4px;">${lbl}</div><input class="inp" type="${type}" ${type === 'number' ? 'inputmode="decimal" step="0.01" min="0"' : ''} placeholder="${ph || ''}" value="${esc(H.sources[i][k] == null ? '' : H.sources[i][k])}" oninput="PAYED.hh.sources[${i}].${k}=this.value" ${type === 'date' ? 'style="min-height:0;height:40px;"' : ''}></div>`;
+  return `
+    <div class="pe-sec">Household income <span>other paychecks that go into this budget</span></div>
+    <div class="setup-card" style="padding:10px 12px;">
+      <div class="field-lbl" style="font-size:9px;margin-bottom:4px;">Your name (whose pay is above)</div>
+      <input class="inp" type="text" placeholder="e.g. Mycah" value="${esc(H.me)}" oninput="PAYED.hh.me=this.value" style="padding:8px 10px;">
+    </div>
+    ${H.sources.map((s, i) => {
+      const fr = s.freq || 'biweekly';
+      const when = fr === 'weekly' || fr === 'biweekly' ? f(i, 'anchor', 'A recent payday', 'date')
+        : fr === 'semimonthly' ? `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">${f(i, 'd1', 'Day', 'number', '1')}${f(i, 'd2', 'and day', 'number', '15')}</div>`
+        : f(i, 'd1', 'Day of month', 'number', '1');
+      return `<div class="setup-card"${s.active === false ? ' style="opacity:.6;"' : ''}>
+        <div class="setup-card-hdr"><span>Income ${i + 1}${s.name ? ' · ' + esc(s.name) : ''}</span><span class="setup-x" onclick="PAYED.hh.sources.splice(${i},1);renderPayEditor();">Remove</span></div>
+        <div class="setup-grid" style="margin-bottom:10px;">
+          ${f(i, 'name', 'Who / what', 'text', 'e.g. Alex — Hospital')}
+          ${f(i, 'amt', 'Take-home per paycheck', 'number', '0.00')}
+        </div>
+        <div class="field-lbl" style="font-size:9px;margin-bottom:4px;">How often</div>
+        <div class="setup-chips" style="margin-bottom:10px;">${Object.entries(HH_FREQ).map(([k, v]) =>
+          `<button class="sign-btn${fr === k ? ' sp' : ''}" onclick="PAYED.hh.sources[${i}].freq='${k}';renderPayEditor();">${v.lbl}</button>`).join('')}</div>
+        ${when}
+        <button class="sign-btn${s.active === false ? '' : ' sp'}" style="width:100%;margin-top:10px;font-size:11px;padding:7px 0;" onclick="PAYED.hh.sources[${i}].active=${s.active === false};renderPayEditor();">${s.active === false ? 'Paused — not counted' : 'Counted in the plan'}</button>
+      </div>`;
+    }).join('')}
+    <button class="add-btn" style="margin-bottom:4px;" onclick="hhAddSource();renderPayEditor();">+ Add income source</button>
+    <div class="pe-h" style="margin:2px 2px 0;">Your paychecks set the pay periods. Every other payday is added to the period it lands in, so Plan's standings and the schedule include it. Turn Household off in Settings to go back to just you.</div>`;
+}
+function hhAddSource() { PAYED.hh.sources.push({ id: 'i' + Date.now(), name: '', amt: '', freq: 'biweekly', anchor: '', d1: '', d2: '', active: true }); }
+function hhValidate(H) {
+  for (const [i, s] of H.sources.entries()) {
+    const nm = 'Income ' + (i + 1);
+    if (numOrNull(s.amt) === null) return nm + ': enter take-home per paycheck';
+    if ((s.freq === 'weekly' || s.freq === 'biweekly' || !s.freq) && !s.anchor) return nm + ': pick a recent payday';
+    const d = ['d1', 'd2'].map(k => parseInt(s[k]));
+    if ((s.freq === 'semimonthly' || s.freq === 'monthly') && d.slice(0, s.freq === 'monthly' ? 1 : 2).some(x => x && (x < 1 || x > 31))) return nm + ': days must be 1–31';
+  }
+  return null;
+}
+
+function clearOneOffs() {
+  const ov = lsJSON('mww_pay_overrides', {}), locks = lsJSON('mww_pay_locks', {}), today = ymd(new Date());
+  Object.keys(ov).forEach(k => { if (k >= today && !locks[k]) delete ov[k]; });
+  localStorage.setItem('mww_pay_overrides', JSON.stringify(ov));
+  renderPayEditor(); renderSchedule(); renderExpensePage(); showToast('One-offs cleared');
+}
+
 let overrideDateKey = null;
-function openPeriodOverride(dateKey, date, currentPay, defaultPay) {
+function openPeriodOverride(dateKey, date, currentPay, info, hh) {
   overrideDateKey = dateKey;
   const opts = {month:'short', day:'numeric', year:'numeric'};
-  document.getElementById('overrideSheetTitle').textContent = date.toLocaleDateString('en-US', opts);
-  document.getElementById('overrideSheetSub').textContent   = 'Default: $' + defaultPay.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' · Enter a custom amount to override.';
+  const SRC = { p1: 'Paycheck 1', p2: 'Paycheck 2', p3: 'Paycheck 3', rule: 'date rule', default: 'regular pay', override: 'override' };
+  document.getElementById('overrideSheetTitle').textContent = date.toLocaleDateString('en-US', opts) + ' · Paycheck ' + Math.min(info.slot, 3) + (info.slot >= 3 ? ' ★' : '');
+  // What this paycheck would be without a one-off override
+  const ctx = { ov: {}, rules: getPayRules(), slots: getPaySlots(), def: defaultPayAmt() };
+  const base = payInfo(date, ctx);
+  document.getElementById('overrideSheetSub').textContent = 'Scheduled: ' + fmtD(base.amt) + ' (' + SRC[base.src] + ') · Enter a custom amount for just this paycheck.'
+    + (hh && hh.total ? ' Other household income this period (' + fmtD(hh.total) + ': ' + hh.items.map(x => (x.s.name || 'Income') + ' ' + fmtShortDate(x.d)).join(', ') + ') is added on top.' : '');
   document.getElementById('overrideAmt').value = currentPay.toFixed(2);
-  const overrides = JSON.parse(localStorage.getItem('mww_pay_overrides') || '{}');
-  const locks     = JSON.parse(localStorage.getItem('mww_pay_locks')     || '{}');
+  const overrides = lsJSON('mww_pay_overrides', {});
+  const locks     = lsJSON('mww_pay_locks', {});
   const isLocked  = !!locks[dateKey];
   const lockBtn   = document.getElementById('lockBtn');
   lockBtn.textContent = isLocked ? '🔒 Locked' : '🔓 Unlocked';
@@ -2596,7 +3168,7 @@ function togglePeriodLock() {
   const lockBtn = document.getElementById('lockBtn');
   lockBtn.textContent = isNowLocked ? '🔒 Locked' : '🔓 Unlocked';
   lockBtn.className   = 'sign-btn' + (isNowLocked ? ' sp' : '');
-  showToast(isNowLocked ? '🔒 Locked from Apply All' : '🔓 Unlocked');
+  showToast(isNowLocked ? '🔒 Locked — kept when one-offs are cleared' : '🔓 Unlocked');
 }
 function savePeriodOverride() {
   const amt = parseFloat(document.getElementById('overrideAmt').value);
@@ -2605,7 +3177,7 @@ function savePeriodOverride() {
   overrides[overrideDateKey] = amt;
   localStorage.setItem('mww_pay_overrides', JSON.stringify(overrides));
   closeSheet();
-  renderSchedule();
+  renderSchedule(); renderExpensePage();
   showToast('Override saved');
 }
 function clearPeriodOverride() {
@@ -2613,33 +3185,9 @@ function clearPeriodOverride() {
   delete overrides[overrideDateKey];
   localStorage.setItem('mww_pay_overrides', JSON.stringify(overrides));
   closeSheet();
-  renderSchedule();
-  showToast('Reset to default');
+  renderSchedule(); renderExpensePage();
+  showToast('Reset to schedule');
 }
-function applyDefaultPay() {
-  const amt = parseFloat(document.getElementById('defaultPayInput').value);
-  if (isNaN(amt) || amt <= 0) { showToast('Enter a valid amount'); return; }
-  localStorage.setItem('mww_default_pay', amt.toString());
-  // Apply only to future, unlocked periods
-  const overrides = JSON.parse(localStorage.getItem('mww_pay_overrides') || '{}');
-  const locks     = JSON.parse(localStorage.getItem('mww_pay_locks')     || '{}');
-  const now = new Date();
-  PAY_DATES.forEach((date, i) => {
-    if (i >= PAY_DATES.length - 1) return;
-    const next = PAY_DATES[i+1];
-    const end  = new Date(next.getTime() - 86400000);
-    const isPast = now > end;
-    const dateKey = ymd(date);
-    if (!isPast && !locks[dateKey]) {
-      // Remove override so it falls back to default
-      delete overrides[dateKey];
-    }
-  });
-  localStorage.setItem('mww_pay_overrides', JSON.stringify(overrides));
-  renderSchedule();
-  showToast('Applied to future unlocked periods');
-}
-
 // ══════════════════════════════════════
 // MORE TRAY
 // ══════════════════════════════════════
@@ -2711,8 +3259,8 @@ function renderMonthlyPage() {
 }
 
 // Category colors — known categories fixed, anything new gets a stable color from the palette
-const CAT_PALETTE = ['#6aa3f5','#20c8b4','#f09640','#b48cf5','#2ddd82','#f07aa8','#f5c84a','#8fb3c9','#e0785a','#9ad35a'];
-const CAT_FIXED = { 'house':'#6aa3f5', 'utilities':'#20c8b4', 'car':'#f09640', 'student loans':'#b48cf5',
+const CAT_PALETTE = ['#6aa3f5','var(--teal)','var(--orange)','#b48cf5','#2ddd82','#f07aa8','#f5c84a','#8fb3c9','#e0785a','#9ad35a'];
+const CAT_FIXED = { 'house':'#6aa3f5', 'utilities':'var(--teal)', 'car':'var(--orange)', 'student loans':'#b48cf5',
                     'personal':'#2ddd82', 'pups':'#f07aa8', 'entertainment':'#f5c84a' };
 function catColor(cat) {
   const k = String(cat || '').trim().toLowerCase();
@@ -2723,7 +3271,7 @@ function catColor(cat) {
   return CAT_PALETTE[h % CAT_PALETTE.length];
 }
 
-const METHOD_COLORS = { SAV:'var(--blue)', CHK:'var(--yellow)', CC1:'var(--red)', CC2:'#f09640' };
+const METHOD_COLORS = { SAV:'var(--blue)', CHK:'var(--yellow)', CC1:'var(--red)', CC2:'var(--orange)' };
 const METHOD_LABELS = { SAV:'Savings', CHK:'Checking', CC1:'CC1', CC2:'CC2' };
 
 function renderBillGroup(bodyId, bills) {
@@ -2870,6 +3418,7 @@ function openBillEdit(id) {
   document.getElementById('billCategory').value= bill ? (bill.category||'') : '';
   document.getElementById('billAmt').value     = bill ? bill.amt.toFixed(2) : '';
   document.getElementById('billDueDay').value  = bill ? bill.dueDay : '';
+  document.getElementById('billBudgeted').value = bill && bill.budgeted ? bill.budgeted.toFixed(2) : '';
 
   billEditMethod    = bill ? bill.method    : 'SAV';
   billEditAutopay   = bill ? bill.autopay   : false;
@@ -2918,6 +3467,7 @@ function saveBillEdit() {
   const category= document.getElementById('billCategory').value.trim();
   const amt     = parseFloat(document.getElementById('billAmt').value);
   const dueDay  = parseInt(document.getElementById('billDueDay').value);
+  const budgeted = parseFloat(document.getElementById('billBudgeted').value) || 0;
 
   if (!name)            { showToast('Enter a name'); return; }
   if (!amt || amt <= 0) { showToast('Enter an amount'); return; }
@@ -2927,12 +3477,12 @@ function saveBillEdit() {
     // Edit existing
     const idx = ALL_BILLS.findIndex(b => b.id === editingBillId);
     if (idx > -1) {
-      ALL_BILLS[idx] = { ...ALL_BILLS[idx], name, company, category, amt, dueDay, method:billEditMethod, autopay:billEditAutopay, essential:billEditEssential };
+      ALL_BILLS[idx] = { ...ALL_BILLS[idx], name, company, category, amt, dueDay, method:billEditMethod, autopay:billEditAutopay, essential:billEditEssential, budgeted };
     }
   } else {
     // Add new
     const newId = 'b' + Date.now();
-    ALL_BILLS.push({ id:newId, name, company, category, amt, dueDay, method:billEditMethod, autopay:billEditAutopay, essential:billEditEssential });
+    ALL_BILLS.push({ id:newId, name, company, category, amt, dueDay, method:billEditMethod, autopay:billEditAutopay, essential:billEditEssential, budgeted });
   }
 
   saveBills(ALL_BILLS);
@@ -3301,7 +3851,7 @@ function renderBudgetPage() {
   });
 }
 
-const BUDGET_ACCENT = { essential:'#6aa3f5', disc:'#f5c84a', saving:'#f09640' };
+const BUDGET_ACCENT = { essential:'#6aa3f5', disc:'#f5c84a', saving:'var(--orange)' };
 
 function renderBudgetSection(bodyId, data, hasGroups, sectionKey) {
   const body = document.getElementById(bodyId);
@@ -3565,7 +4115,7 @@ function renderBudgetFunds() {
   const body = document.getElementById('budget-funds-body');
   if (!body) return;
   body.innerHTML = '';
-  const TEAL = '#20c8b4';
+  const TEAL = 'var(--teal)';
   const { tbl, rows } = makeTable('14px minmax(0,1fr) 74px 74px', [{t:'#'}, {t:'Fund'}, {t:'Planned', r:1}, {t:'Current', r:1}]);
 
   budgetFunds.forEach((fund, i) => {
@@ -3645,13 +4195,24 @@ function applySettingsUI() {
   document.getElementById('themeDark').className  = 'sign-btn' + (theme==='dark'  ? ' sp' : '');
   document.getElementById('zoomLabel').textContent = Math.round(zoom*100) + '%';
   applyZoom(zoom);
+  const hh = getHousehold();
+  document.getElementById('hhOffBtn').className = 'sign-btn' + (hh.on ? '' : ' sp');
+  document.getElementById('hhOnBtn').className  = 'sign-btn' + (hh.on ? ' sp' : '');
+  const hn = hhActive();
+  document.getElementById('hhNote').textContent = hh.on
+    ? (hn.length ? hn.length + ' other income source' + (hn.length > 1 ? 's' : '') + ' counted · ≈ ' + fmt(hhMonthly(hn)) + '/mo. Edit them in Paycheck Schedule › Pay Plan.' : 'No other income yet — add it in Paycheck Schedule › Pay Plan.')
+    : 'Household adds other income — a partner\'s pay, a second job — each on its own schedule. Your saved household income is kept while this is off.';
+  const hb = document.getElementById('hideNumsBtn');
+  hb.textContent = hideNums ? '🙈 Hide Numbers: On' : '👁 Hide Numbers: Off';
+  hb.className = 'sign-btn' + (hideNums ? ' sp' : '');
 }
 
 // ══════════════════════════════════════
 // BACKUP & TRANSFER
 // ══════════════════════════════════════
 const BACKUP_APP = 'mww-budget';
-const BACKUP_SKIP = ['mww_last_backup', 'mww_import_toast', 'mww_setup_showcur'];
+const APP_VERSION = 'v63'; // stored in backups only — not shown in the app
+const BACKUP_SKIP = ['mww_last_backup', 'mww_import_toast', 'mww_setup_showcur', 'mww_hide_nums'];
 
 function mwwKeys() {
   const keys = [];
@@ -3667,7 +4228,7 @@ function collectBackup() {
   mwwKeys().forEach(k => { data[k] = localStorage.getItem(k); });
   return {
     app: BACKUP_APP,
-    version: document.getElementById('appVersion').textContent,
+    version: APP_VERSION,
     exportedAt: new Date().toISOString(),
     data
   };
@@ -3773,24 +4334,32 @@ function setTheme(t) {
 function applyTheme(t) {
   const root = document.documentElement;
   if (t === 'light') {
-    root.style.setProperty('--bg',      '#f4f5f7');
-    root.style.setProperty('--bg2',     '#eaecf0');
+    // Higher-contrast light palette: darker text, borders and accents so nothing washes out on white
+    root.style.setProperty('--bg',      '#eef0f4');
+    root.style.setProperty('--bg2',     '#e2e5ec');
     root.style.setProperty('--s1',      '#ffffff');
-    root.style.setProperty('--s2',      '#f0f2f5');
-    root.style.setProperty('--s3',      '#e4e6ea');
-    root.style.setProperty('--border',  '#d0d3da');
-    root.style.setProperty('--border2', '#b8bcc8');
-    root.style.setProperty('--gap',     '#d4d6db');
-    root.style.setProperty('--text',    '#1a1d24');
-    root.style.setProperty('--text2',   '#3d4152');
-    root.style.setProperty('--sub',     '#6b7191');
-    root.style.setProperty('--sub2',    '#9a9fb5');
-    root.style.setProperty('--green',   '#00a854');
-    root.style.setProperty('--yellow',  '#d4960a');
-    root.style.setProperty('--red',     '#d63c3c');
-    root.style.setProperty('--blue',    '#2b6fd4');
-    root.style.setProperty('--sec-head','#e0e3ea');
-    root.style.setProperty('--sec-body','#eceef3');
+    root.style.setProperty('--s2',      '#e8ebf1');
+    root.style.setProperty('--s3',      '#d3d8e2');
+    root.style.setProperty('--border',  '#b4bac8');
+    root.style.setProperty('--border2', '#8d94a7');
+    root.style.setProperty('--gap',     '#c3c8d3');
+    root.style.setProperty('--text',    '#0d1017');
+    root.style.setProperty('--text2',   '#232835');
+    root.style.setProperty('--sub',     '#454c63');
+    root.style.setProperty('--sub2',    '#626a82');
+    root.style.setProperty('--green',   '#00803f');
+    root.style.setProperty('--yellow',  '#946200');
+    root.style.setProperty('--red',     '#c0262b');
+    root.style.setProperty('--blue',    '#1a56b8');
+    root.style.setProperty('--orange',  '#b35400');
+    root.style.setProperty('--teal',    '#00786b');
+    root.style.setProperty('--peach',   '#b8441c');
+    root.style.setProperty('--gdim',    'rgba(0,128,63,0.12)');
+    root.style.setProperty('--ydim',    'rgba(148,98,0,0.12)');
+    root.style.setProperty('--rdim',    'rgba(192,38,43,0.11)');
+    root.style.setProperty('--bdim',    'rgba(26,86,184,0.11)');
+    root.style.setProperty('--sec-head','#d9dde6');
+    root.style.setProperty('--sec-body','#e6e9ef');
     root.style.setProperty('--card',    '#ffffff');
   } else {
     root.style.setProperty('--bg',      '#0a0a0a');
@@ -3809,10 +4378,18 @@ function applyTheme(t) {
     root.style.setProperty('--yellow',  '#f5c84a');
     root.style.setProperty('--red',     '#f05f5f');
     root.style.setProperty('--blue',    '#6aa3f5');
+    root.style.setProperty('--orange',  '#f09640');
+    root.style.setProperty('--teal',    '#20c8b4');
+    root.style.setProperty('--peach',   '#f07850');
+    root.style.setProperty('--gdim',    'rgba(45,221,130,0.1)');
+    root.style.setProperty('--ydim',    'rgba(245,200,74,0.1)');
+    root.style.setProperty('--rdim',    'rgba(240,95,95,0.1)');
+    root.style.setProperty('--bdim',    'rgba(106,163,245,0.1)');
     root.style.setProperty('--sec-head','#2b303d');
     root.style.setProperty('--sec-body','#20232c');
     root.style.setProperty('--card',    '#14161c');
   }
+  root.classList.toggle('light', t === 'light');
 }
 
 function adjustZoom(delta) {
@@ -3845,7 +4422,7 @@ function initSettings() {
 // GOALS
 // ══════════════════════════════════════
 const GOAL_CYCLE = ['', 'green', 'yellow', 'red'];
-const CAT_COLORS = { blue:'var(--blue)', green:'var(--green)', yellow:'var(--yellow)', peach:'#f07850' };
+const CAT_COLORS = { blue:'var(--blue)', green:'var(--green)', yellow:'var(--yellow)', peach:'var(--peach)' };
 
 const DEFAULT_GOALS = [
   { id:'g1',  text:'No Credit Card Debt, Ever',                                          cat:'blue',   tier:1, status:'' },
@@ -3907,7 +4484,7 @@ function renderGoals() {
       <span style="font-family:var(--mono);font-size:9px;color:var(--sub);">${cfg.desc}</span>`;
     body.appendChild(hdr);
 
-    const { tbl, rows } = makeTable('14px 16px minmax(0,1fr) 28px', null);
+    const { tbl, rows } = makeTable('14px 16px minmax(0,1fr) 22px 28px', null);
     tierGoals.forEach(goal => {
       const i = goalsList.indexOf(goal);
       const cat = goal.cat || 'blue';
@@ -3922,6 +4499,7 @@ function renderGoals() {
           <div class="goal-text">${esc(goal.text)}</div>
           <div style="margin-top:5px;">${catPill(GOAL_CAT_NAMES[cat], CAT_COLORS[cat])}</div>
         </div>
+        <div class="goal-ibtn" onclick="event.stopPropagation();toggleGoalInfo(${i})" aria-label="Goal details">i</div>
         <div class="goal-edit" onclick="event.stopPropagation();openEditGoal(${i})">✎</div>`;
 
       if (!goalsReorderMode) {
@@ -3940,9 +4518,55 @@ function renderGoals() {
         el.addEventListener('drop',      e => { e.preventDefault(); if (dragSrcIdx !== i) { const moved = goalsList.splice(dragSrcIdx,1)[0]; goalsList.splice(i,0,moved); saveGoalsState(); renderGoals(); } });
       }
       rows.appendChild(el);
+      const pop = document.createElement('div');
+      pop.className = 'rc-pop';
+      pop.dataset.gi = i;
+      pop.innerHTML = goalInfoHtml(goal);
+      rows.appendChild(pop);
+      if (goalOpenId === goal.id && !goalsReorderMode) { pop.classList.add('open'); el.classList.add('open'); }
     });
     body.appendChild(tbl);
   });
+}
+
+// ── Goal info tooltip ──
+const GOAL_CAT_DESC = {
+  blue:   'Short-Term Safety — protection against surprises: no credit card debt, a 3–6 month emergency fund, and clearing short-term debt.',
+  green:  'Long-Term Goals — retirement and wealth building: maxing the Roth, brokerage accounts.',
+  yellow: 'Mid-Range Flexibility — steady progress on loans: paying on time, extra toward student loans and the mortgage.',
+  peach:  'Post-Core Goals — extras once the core is handled: HSA, 401k, vacation and future-expense funds. These only ever add to your Report Card.',
+};
+const DEFAULT_GOAL_DETAILS = {
+  g1:  'Pay every card in full each month — CC1 / CC2 on Plan should net to zero by the due date. No carried balance, no interest.',
+  g2:  'Every loan payment (car, mortgage, student loans) lands on or before its due day. Autopay on Costs helps; Debt shows each balance.',
+  g3:  'Keep 3–6 months of essential bills in the emergency fund. Essential & EF shows your coverage and the next milestone.',
+  g4:  'Contribute the full IRS Roth IRA limit each tax year. Track it under Investments › Contributions with the tax year in Notes.',
+  g5:  '0% promos, payment plans and anything that pays off within a year — clear them before they convert or drag on.',
+  g6:  'Send extra beyond the billed student-loan payment, ideally every month. Debt shows billed vs. what you pay.',
+  g7:  'Pay at least $150 a month beyond the scheduled mortgage payment, straight to principal.',
+  g8:  'Make HSA contributions every month for current and future medical costs.',
+  g9:  'Research taxable brokerage accounts — fees, funds, and how much to put in once retirement accounts are on track.',
+  g10: 'Contribute to the 401k beyond the match, ideally monthly.',
+  g11: 'Build a fund for trips and house projects — Projects and Budget › Upcoming / Savings Funds track progress.',
+  g12: 'Set money aside for big future costs (house, next car) so they don\'t become debt.',
+};
+const GOAL_STATUS_TXT = { green: 'On track', yellow: 'Partly there', red: 'Off track', '': 'Not set — tap the row to set a status' };
+let goalOpenId = null;
+function goalInfoHtml(goal) {
+  const cat = goal.cat || 'blue', tier = TIER_CFG[goal.tier || 1];
+  const details = (goal.details || '').trim() || DEFAULT_GOAL_DETAILS[goal.id] || '';
+  return `<div class="rc-pop-in">
+      <div class="rc-pop-t">Goal</div><div class="rc-pop-p" style="color:var(--text);">${esc(goal.text)}</div>
+      ${details ? `<div class="rc-pop-t">What's in it</div><div class="rc-pop-p">${esc(details)}</div>` : '<div class="rc-pop-t">What\'s in it</div><div class="rc-pop-p" style="color:var(--sub);">No details yet — tap ✎ to add some.</div>'}
+      <div class="rc-pop-t">Category</div><div class="rc-pop-p">${esc(GOAL_CAT_DESC[cat])}</div>
+      <div class="rc-pop-l"><span>Tier</span><span>${tier.label} · ${tier.desc}</span></div>
+      <div class="rc-pop-l"><span>Status</span><span style="color:${goal.status ? 'var(--' + goal.status + ')' : 'var(--sub)'};">${GOAL_STATUS_TXT[goal.status || '']}</span></div>
+    </div>`;
+}
+function toggleGoalInfo(i) {
+  const g = goalsList[i];
+  goalOpenId = goalOpenId === g.id ? null : g.id;
+  renderGoals();
 }
 
 function cycleGoalStatus(idx) {
@@ -3966,6 +4590,7 @@ function openAddGoal() {
   document.getElementById('goalSheetTitle').textContent = 'Add Goal';
   document.getElementById('goalDeleteBtn').classList.remove('vis');
   document.getElementById('goalText').value = '';
+  document.getElementById('goalDetails').value = '';
   setGoalTier(1);
   setGoalCat('blue');
   document.getElementById('goalSaveBtn').textContent = 'Add Goal';
@@ -3989,6 +4614,7 @@ function openEditGoal(i) {
   document.getElementById('goalSheetTitle').textContent = 'Edit Goal';
   document.getElementById('goalDeleteBtn').classList.add('vis');
   document.getElementById('goalText').value = g.text;
+  document.getElementById('goalDetails').value = (g.details || '').trim() || DEFAULT_GOAL_DETAILS[g.id] || '';
   setGoalTier(g.tier || 1);
   setGoalCat(g.cat || 'blue');
   document.getElementById('goalSaveBtn').textContent = 'Save Goal';
@@ -4015,13 +4641,15 @@ function setGoalCat(cat) {
 function saveGoal() {
   const text = document.getElementById('goalText').value.trim();
   if (!text) { showToast('Enter a goal'); return; }
+  const details = document.getElementById('goalDetails').value.trim();
   if (goalEditIdx !== null) {
     goalsList[goalEditIdx].text = text;
+    goalsList[goalEditIdx].details = details;
     goalsList[goalEditIdx].cat  = goalCat;
     goalsList[goalEditIdx].tier = goalTier;
     showToast('Goal updated');
   } else {
-    goalsList.push({ id:'g'+Date.now(), text, cat:goalCat, tier:goalTier, status:'' });
+    goalsList.push({ id:'g'+Date.now(), text, details, cat:goalCat, tier:goalTier, status:'' });
     showToast('Goal added');
   }
   saveGoalsState();
@@ -4464,6 +5092,345 @@ function deleteDebt() {
 }
 
 // ══════════════════════════════════════
+// INVESTMENTS
+// Accounts · contributions · check-ins (Growth Table)
+// Market $ = growth = balance − contributions to date (or the value typed on the check-in)
+// ══════════════════════════════════════
+const INV_SEED = {"dates":["2024-07-09","2024-08-05","2024-09-03","2024-10-02","2024-10-09","2024-11-11","2024-12-17","2024-12-23","2025-01-06","2025-02-06","2025-03-04","2025-04-02","2025-05-05","2025-06-03","2025-07-02","2025-08-15","2025-09-19","2025-10-06","2025-11-04","2025-12-02","2026-01-01","2026-02-02","2026-03-02","2026-04-02","2026-05-01","2026-06-01","2026-07-01","2026-08-03","2026-09-01","2026-10-01","2026-11-02","2026-12-01"],"bal":[[13572.41,15637.97,15703.02,17270.75,8770.75,8812.41,8843.28,8843.28,8876.33,8906.87,10936.07,10973.52,8507.37,6535.03,6557.86,6580.56,6601.81,6625.1,6647.03,6716.0,6937.66,7181.54,7200.22,7889.54,9013.8,9705.08,11535.47,13371.09,15062.53,2002.37,9169.16,15106.57],[10322.72,10078.84,10630.23,10735.03,10750.91,11105.39,11144.64,10824.62,10856.29,11158.96,10736.36,10393.92,10462.3,14054.93,14609.84,15123.76,15495.57,15598.14,15803.28,15781.3,15882.47,16236.29,16448.58,15628.67,16797.69,17448.88,17515.28,17468.31,17781.5,17485.18,17383.61,16938.28],[12294.12,12003.66,12660.35,12785.18,12804.08,13226.26,14747.86,15324.36,16067.97,17107.76,19634.06,19013.49,19138.57,24555.72,26119.31,27671.82,29079.65,29431.26,30207.72,30830.24,31615.22,32942.93,33610.41,34132.14,37303.98,39684.65,40321.87,40003.67,41316.97,41203.57,40729.24,39333.26]],"mkt":[[172.41,237.97,303.02,370.75,370.75,412.41,443.28,443.28,476.33,506.87,536.07,573.52,607.37,635.03,657.86,680.56,701.81,725.1,747.03,766.0,787.66,807.14,825.82,848.14,870.4,894.68,925.07,960.69,1002.13,1010.18,1126.97,1166.82],[348.81,104.93,656.32,761.12,777.0,1131.48,1170.73,850.71,882.38,1185.05,762.45,420.01,488.39,1040.0,1594.91,2108.83,2480.64,2583.21,2788.35,2766.37,2867.54,3221.36,3433.65,2613.74,3782.76,4433.95,4500.35,4453.38,4766.57,4470.25,4368.68,3923.35],[453.45,162.99,819.68,944.51,963.41,1385.59,1447.19,1023.69,1067.3,1527.09,793.39,172.82,297.9,1820.04,2223.63,3196.14,4023.97,4375.58,4572.04,4614.56,4819.54,5567.25,5654.73,4396.46,6918.3,8648.97,8636.19,7667.99,8331.29,8217.89,7743.56,6347.58]],"contribs":[["f1","2024-02-23",9000,""],["f1","2024-05-10",1400,""],["f1","2024-06-10",1000,""],["f1","2024-06-21",2000,""],["f1","2024-07-19",2000,""],["f1","2024-09-13",1000,""],["f1","2024-09-27",500,""],["f1","2024-10-09",-8500,""],["f1","2025-02-21",2000,""],["f1","2025-04-15",-1500,""],["f1","2025-05-02",-1000,""],["f1","2025-05-23",-1000,""],["f1","2025-06-02",-1000,""],["f1","2025-12-02",50,""],["f1","2025-12-28",200,""],["f1","2026-01-20",224.4,""],["f1","2026-03-13",345,""],["f1","2026-03-20",200,""],["f1","2026-03-30",122,""],["f1","2026-04-16",102,""],["f1","2026-04-27",1000,""],["f1","2026-05-05",117,""],["f1","2026-05-29",550,""],["f1","2026-06-16",900,""],["f1","2026-06-26",900,""],["f1","2026-07-10",900,""],["f1","2026-07-24",900,""],["f1","2026-08-07",900,""],["f1","2026-08-21",750,""],["f1","2026-09-09",-15068.21,""],["f1","2026-09-18",2000,""],["f1","2026-10-06",1700,""],["f1","2026-10-14",1200,""],["f1","2026-10-16",2100,""],["f1","2026-10-19",1500,""],["f1","2026-10-28",550,""],["f1","2026-11-03",1230,""],["f1","2026-11-10",1200,""],["f1","2026-11-13",2200,""],["f1","2026-11-17",1267.56,""],["f2","2024-06-01",5661.31,"UofL Rollover"],["f2","2024-06-01",4312.6,"JDFINL Rollover"],["f2","2025-05-20",3041.02,"Lids Rollover"],["f3","2024-04-15",3000,"2023 Tax Year"],["f3","2024-04-15",3500,"2023 Tax Year"],["f3","2024-06-01",5340.67,"JDFINL Rollover"],["f3","2025-03-04",7000,"2024 Tax Year"],["f3","2025-05-20",3895.01,"Lids Rollover"],["f3","2026-04-02",7000,"2025 Tax Year"],["f3","2026-09-01",3250,"2026 Tax Year"]]};
+const INV_COLORS = ['#6aa3f5', '#b48cf5', '#f07aa8', '#20c8b4', '#f09640', '#2ddd82', '#f5c84a', '#8fb3c9'];
+function defaultInvest() {
+  const S = INV_SEED, ids = ['f1', 'f2', 'f3'];
+  return {
+    funds: [
+      { id:'f1', name:'Money Market',    color:'#6aa3f5', retire:false },
+      { id:'f2', name:'Traditional IRA', color:'#b48cf5', retire:true  },
+      { id:'f3', name:'Roth IRA',        color:'#f07aa8', retire:true  },
+    ],
+    contribs: S.contribs.map(([fid, date, amt, notes], i) => ({ id: 'c' + (i + 1), fid, date, amt, notes })),
+    checkins: S.dates.map((date, i) => {
+      const bal = {}, mkt = {};
+      ids.forEach((f, k) => { bal[f] = S.bal[k][i]; mkt[f] = S.mkt[k][i]; });
+      return { id: 'k' + (i + 1), date, bal, mkt };
+    }),
+  };
+}
+let INV = null;
+function getInv() {
+  if (!INV) {
+    INV = lsJSON('mww_invest', null) || defaultInvest();
+    INV.funds = INV.funds || []; INV.contribs = INV.contribs || []; INV.checkins = INV.checkins || [];
+  }
+  return INV;
+}
+function saveInv() { localStorage.setItem('mww_invest', JSON.stringify(INV)); }
+const has = (o, k) => o && o[k] !== undefined && o[k] !== null && o[k] !== '';
+
+function invContribTo(fid, date) {
+  return getInv().contribs.filter(c => c.fid === fid && (!date || c.date <= date)).reduce((t, c) => t + (+c.amt || 0), 0);
+}
+function invMkt(ci, fid) {
+  if (!has(ci.bal, fid)) return null;
+  return has(ci.mkt, fid) ? +ci.mkt[fid] : +ci.bal[fid] - invContribTo(fid, ci.date);
+}
+function invSorted() { return [...getInv().checkins].sort((a, b) => a.date.localeCompare(b.date)); }
+// Check-in whose date is closest to the target (YTD → Jan 1, L12M → a year before the latest)
+function invNearest(list, fid, target) {
+  let best = null, bd = Infinity;
+  list.forEach(ci => { if (!has(ci.bal, fid)) return; const d = Math.abs(parseYmd(ci.date) - target); if (d < bd) { bd = d; best = ci; } });
+  return best;
+}
+function invFundStats(fid, cis) {
+  cis = cis || invSorted();
+  const mine = cis.filter(ci => has(ci.bal, fid));
+  const last = mine[mine.length - 1];
+  const contributed = invContribTo(fid);
+  if (!last) return { current: 0, contributed, itd: 0, ytd: null, l12: null, last: null };
+  const current = +last.bal[fid];
+  const itd = current - contributed;
+  const lastD = parseYmd(last.date);
+  const yb = invNearest(mine, fid, new Date(lastD.getFullYear(), 0, 1, 12));
+  const lb = invNearest(mine, fid, new Date(lastD.getFullYear() - 1, lastD.getMonth(), lastD.getDate(), 12));
+  return { current, contributed, itd, last,
+           ytd: yb && yb !== last ? itd - invMkt(yb, fid) : (mine.length > 1 ? 0 : null),
+           l12: lb && lb !== last ? itd - invMkt(lb, fid) : (mine.length > 1 ? 0 : null) };
+}
+function invGroup(fids, cis) {
+  const parts = fids.map(f => invFundStats(f, cis));
+  const s = k => parts.some(p => p[k] !== null) ? parts.reduce((t, p) => t + (p[k] || 0), 0) : null;
+  return { current: s('current'), contributed: s('contributed'), itd: s('itd'), ytd: s('ytd'), l12: s('l12') };
+}
+const invPct = (v, base) => v === null || !base ? '—' : (v / base * 100).toFixed(1) + '%';
+const invCol = v => v === null ? 'var(--sub2)' : v >= 0 ? 'var(--green)' : 'var(--red)';
+const invFC  = c => c || 'var(--sub)';
+
+function goToInvest() { closeMore(); navTo('investments'); }
+
+let invSelFund = null;
+function renderInvestPage() {
+  const I = getInv(), cis = invSorted();
+  const all = invGroup(I.funds.map(f => f.id), cis);
+  const latest = cis[cis.length - 1];
+  document.getElementById('invAsOf').textContent = latest ? 'As of ' + fmtShortDate(parseYmd(latest.date)) + ' · ' + cis.length + ' check-ins' : 'Add an account, then a check-in';
+  document.getElementById('invCur').textContent     = fmt(all.current || 0);
+  document.getElementById('invContrib').textContent = fmt(all.contributed || 0);
+  document.getElementById('invItd').textContent     = fmt(all.itd || 0);
+  document.getElementById('invItdPct').textContent  = invPct(all.itd, all.contributed);
+  document.getElementById('invYtd').textContent     = all.ytd === null ? '—' : fmt(all.ytd);
+  document.getElementById('invYtdPct').textContent  = invPct(all.ytd, all.contributed);
+  document.getElementById('invL12').textContent     = all.l12 === null ? '—' : fmt(all.l12) + ' · ' + invPct(all.l12, all.contributed);
+  document.getElementById('invItdCard').className = 'st ' + ((all.itd || 0) >= 0 ? 'g' : 'r');
+  document.getElementById('invYtdCard').className = 'st ' + ((all.ytd || 0) >= 0 ? 'g' : 'r');
+  renderInvSummary(cis);
+  renderInvContribs();
+  renderInvGrowth(cis);
+}
+
+function invCard(title, sub, st, color, onclick) {
+  const line = (lbl, v) => `<div class="inv-l"><span>${lbl}</span><span style="color:${invCol(v)};">${v === null ? '—' : fmtD(v)}</span><span style="color:${invCol(v)};">${invPct(v, st.contributed)}</span></div>`;
+  return `<div class="inv-card" style="--fc:${invFC(color)};" ${onclick ? `onclick="${onclick}"` : ''}>
+      <div class="inv-card-h"><span class="xs" style="white-space:nowrap;">${esc(title)}</span><span>${sub || ''}</span></div>
+      <div class="inv-cur">${fmtD(st.current || 0)}</div>
+      <div class="inv-contrib">My contributions ${fmtD(st.contributed || 0)}</div>
+      ${line('ITD', st.itd)}${line('YTD', st.ytd)}${line('L12M', st.l12)}
+    </div>`;
+}
+function renderInvSummary(cis) {
+  const I = getInv(), body = document.getElementById('invSummaryBody');
+  if (!I.funds.length) { body.innerHTML = '<div class="ctbl-empty">No accounts yet — tap + Account</div>'; return; }
+  const ret = I.funds.filter(f => f.retire);
+  let html = '<div class="inv-grid" style="margin-bottom:8px;">';
+  html += invCard('Total', I.funds.length + ' acct', invGroup(I.funds.map(f => f.id), cis), 'var(--text2)', '');
+  html += ret.length ? invCard('Retirement Funds', ret.length + ' acct', invGroup(ret.map(f => f.id), cis), 'var(--sub)', '') : '<div></div>';
+  html += '</div><div class="inv-grid">';
+  html += I.funds.map(f => invCard(f.name, f.retire ? 'retire' : '', invFundStats(f.id, cis), f.color, `openFundSheet('${f.id}')`)).join('');
+  html += '</div><div style="font-family:var(--mono);font-size:9px;color:var(--sub2);line-height:1.6;margin-top:10px;">ITD = current − my contributions. YTD and L12M = growth since the check-in closest to Jan 1 / a year before the latest. % is of my contributions. Tap an account to edit it.</div>';
+  body.innerHTML = html;
+}
+
+function renderInvContribs() {
+  const I = getInv(), body = document.getElementById('invContribBody');
+  if (!I.funds.length) { body.innerHTML = '<div class="ctbl-empty">Add an account first</div>'; return; }
+  if (!invSelFund || !I.funds.some(f => f.id === invSelFund)) invSelFund = I.funds[0].id;
+  const f = I.funds.find(x => x.id === invSelFund);
+  const list = I.contribs.filter(c => c.fid === f.id).sort((a, b) => a.date.localeCompare(b.date));
+  let html = `<div class="chip-grid" style="margin-bottom:10px;">${I.funds.map(x =>
+    `<button class="sign-btn inv-fund-chip${x.id === f.id ? ' sp' : ''}" style="--fc:${invFC(x.color)};" onclick="invSelFund='${x.id}';renderInvContribs();">${esc(x.name)}</button>`).join('')}</div>`;
+  body.innerHTML = html;
+  if (!list.length) { body.insertAdjacentHTML('beforeend', '<div class="ctbl-empty">No contributions for this account — tap + Add</div>'); return; }
+  const { tbl, rows } = makeTable('20px 62px 92px minmax(0,1fr)', [{t:'#'}, {t:'Date'}, {t:'Amount', r:1}, {t:'Notes'}]);
+  list.forEach((c, i) => {
+    const el = document.createElement('div');
+    el.className = 'ctbl-row';
+    el.style.setProperty('--cat', invFC(f.color));
+    el.onclick = () => openContribSheet(c.id);
+    el.innerHTML = `
+      <div class="ctbl-num">${i + 1}</div>
+      <div style="font-family:var(--mono);font-size:12px;color:var(--text2);">${fmtShortDate(parseYmd(c.date))}</div>
+      <div class="r ctbl-amt" style="color:${c.amt < 0 ? 'var(--red)' : 'var(--text)'};">${fmtD(+c.amt)}</div>
+      <div class="ctbl-co" style="margin:0;font-size:11px;">${esc(c.notes || '')}</div>`;
+    rows.appendChild(el);
+  });
+  tableFoot(tbl, `My contributions <span style="font-size:10px;color:var(--sub2);margin-left:6px;">${list.length} entries</span>`, fmtD(invContribTo(f.id)), 2);
+  body.appendChild(tbl);
+}
+
+// Growth Table — same blocks as the spreadsheet: Overall $, Market $, $ +/-, % +/-, Market $ +/-, Market % +/-
+function renderInvGrowth(cis) {
+  const I = getInv(), body = document.getElementById('invGrowthBody');
+  if (!I.funds.length || !cis.length) { body.innerHTML = '<div class="ctbl-empty">No check-ins yet — tap + Check-In to log balances</div>'; return; }
+  const F = I.funds, nF = F.length + 1; // + Total
+  const MONEY = 84, PCT = 60;
+  const cols = ['112px'];
+  const groups = [['Overall $', MONEY], ['Market $', MONEY], ['$ +/- to Previous', MONEY], ['% +/- to Previous', PCT], ['Market $ +/- to Prev', MONEY], ['Market % +/- to Prev', PCT]];
+  groups.forEach(([, w]) => { for (let k = 0; k < nF; k++) cols.push(w + 'px'); });
+  const COLS = cols.join(' ');
+  const short = n => n.replace(/Traditional/i, 'Trad').replace(/Money Market/i, 'Money Mkt');
+  const fundHead = [...F.map(f => `<div class="r" style="color:color-mix(in srgb, ${invFC(f.color)} 55%, var(--text));white-space:nowrap;overflow:hidden;">${esc(short(f.name))}</div>`), '<div class="r" style="color:var(--text);">Total</div>'].join('');
+  const gcol = (i) => ['var(--green)', 'var(--red)', 'var(--green)', 'var(--green)', 'var(--red)', 'var(--red)'][i];
+  const ghead = `<div class="inv-ghead" style="--cols:${COLS};"><div class="dstick"></div>${groups.map(([g], i) =>
+    `<div style="grid-column:span ${nF};background:color-mix(in srgb, ${gcol(i)} 16%, transparent);"><span>${g}</span></div>`).join('')}</div>`;
+  const head = `<div class="ctbl-head"><div class="dstick"># · Date</div>${groups.map(() => fundHead).join('')}</div>`;
+
+  const money = v => v === null ? '<div class="dcell" style="color:var(--sub2);">—</div>' : `<div class="dcell">${fmtD(v)}</div>`;
+  const diff  = v => v === null ? '<div class="dcell" style="color:var(--sub2);">—</div>' : `<div class="dcell" style="color:${v < 0 ? 'var(--red)' : 'var(--text)'};">${fmtD(v)}</div>`;
+  const pct   = (v, base) => {
+    if (v === null || base === null || !base) return '<div class="dcell" style="color:var(--sub2);">—</div>';
+    const p = v / Math.abs(base) * 100;
+    const a = Math.min(0.55, 0.1 + Math.abs(p) / 40 * 0.45);
+    return `<div class="inv-pct" style="background:color-mix(in srgb, ${p >= 0 ? 'var(--green)' : 'var(--red)'} ${Math.round(a * 100)}%, transparent);">${p.toFixed(1)}%</div>`;
+  };
+  const vals = cis.map(ci => {
+    const b = F.map(f => has(ci.bal, f.id) ? +ci.bal[f.id] : null);
+    const m = F.map(f => invMkt(ci, f.id));
+    const tot = arr => arr.some(x => x !== null) ? arr.reduce((t, x) => t + (x || 0), 0) : null;
+    return { ci, b: [...b, tot(b)], m: [...m, tot(m)] };
+  });
+  const rowsHtml = vals.map((v, i) => {
+    const p = vals[i - 1];
+    const d = (a, b) => (p && a !== null && b !== null) ? a - b : null;
+    const ob = v.b.map((x, k) => d(x, p ? p.b[k] : null));
+    const om = v.m.map((x, k) => d(x, p ? p.m[k] : null));
+    return `<div class="ctbl-row" data-id="${v.ci.id}" style="--cat:var(--yellow);">
+      <div class="dstick"><span class="ctbl-num">${i + 1}</span><span style="font-family:var(--mono);font-size:12px;color:var(--text);">${fmtShortDate(parseYmd(v.ci.date))}</span></div>
+      ${v.b.map(money).join('')}${v.m.map(money).join('')}
+      ${ob.map(diff).join('')}${ob.map((x, k) => pct(x, p ? p.b[k] : null)).join('')}
+      ${om.map(diff).join('')}${om.map((x, k) => pct(x, p ? p.m[k] : null)).join('')}
+    </div>`;
+  }).join('');
+
+  body.innerHTML = `
+    <div style="font-family:var(--mono);font-size:9.5px;color:var(--sub);line-height:1.6;margin:0 2px 8px;">Log a check-in (each account's balance) about once a month. Market $ is growth: balance − contributions to date.</div>
+    <div class="dhint">← swipe for all columns → · tap a row to edit</div>
+    <div class="ctbl dtbl"><div class="dscroll inv-gscroll" id="invGScroll"><div class="dinner" style="--cols:${COLS};">${ghead}${head}<div class="ctbl-rows">${rowsHtml}</div></div></div></div>`;
+  body.querySelectorAll('.ctbl-row').forEach(el => { el.onclick = () => openCheckinSheet(el.dataset.id); });
+  const sc = document.getElementById('invGScroll');
+  if (sc) requestAnimationFrame(() => { sc.scrollTop = sc.scrollHeight; });
+}
+
+// ── Account sheet ──
+let fundEditId = null, fundRetire = false, fundColor = INV_COLORS[0];
+function openFundSheet(id) {
+  const f = id ? getInv().funds.find(x => x.id === id) : null;
+  fundEditId = f ? f.id : null;
+  document.getElementById('fundSheetTitle').textContent = f ? 'Edit Account' : 'Add Account';
+  document.getElementById('fundDeleteBtn').classList.toggle('vis', !!f);
+  document.getElementById('fundName').value = f ? f.name : '';
+  fundRetire = f ? !!f.retire : false;
+  fundColor = f ? (f.color || INV_COLORS[0]) : INV_COLORS[getInv().funds.length % INV_COLORS.length];
+  renderFundSheetBits();
+  openSheetEl('sheetFund');
+}
+function renderFundSheetBits() {
+  const b = document.getElementById('fundRetireBtn');
+  b.textContent = 'Retirement: ' + (fundRetire ? 'Yes' : 'No');
+  b.className = 'sign-btn' + (fundRetire ? ' sp' : '');
+}
+function toggleFundRetire() { fundRetire = !fundRetire; renderFundSheetBits(); }
+function saveFund() {
+  const name = document.getElementById('fundName').value.trim();
+  if (!name) { showToast('Enter a name'); return; }
+  const I = getInv();
+  if (fundEditId) Object.assign(I.funds.find(x => x.id === fundEditId), { name, retire: fundRetire });
+  else { const id = 'f' + Date.now(); I.funds.push({ id, name, retire: fundRetire, color: fundColor }); invSelFund = id; }
+  saveInv(); renderInvestPage(); closeSheet();
+  showToast(fundEditId ? 'Account updated' : 'Account added');
+}
+function deleteFund() {
+  if (!fundEditId) return;
+  const I = getInv(), f = I.funds.find(x => x.id === fundEditId);
+  const n = I.contribs.filter(c => c.fid === f.id).length;
+  if (!confirm('Delete "' + f.name + '"' + (n ? ', its ' + n + ' contribution' + (n > 1 ? 's' : '') : '') + ' and its balances in every check-in?')) return;
+  I.funds = I.funds.filter(x => x.id !== f.id);
+  I.contribs = I.contribs.filter(c => c.fid !== f.id);
+  I.checkins.forEach(ci => { if (ci.bal) delete ci.bal[f.id]; if (ci.mkt) delete ci.mkt[f.id]; });
+  I.checkins = I.checkins.filter(ci => Object.keys(ci.bal || {}).length);
+  saveInv(); renderInvestPage(); closeSheet(); showToast('Account deleted');
+}
+
+// ── Contribution sheet ──
+let contribEditId = null, contribFund = null, contribSign = 1;
+function openContribSheet(id) {
+  const I = getInv();
+  if (!I.funds.length) { showToast('Add an account first'); return; }
+  const c = id ? I.contribs.find(x => x.id === id) : null;
+  contribEditId = c ? c.id : null;
+  contribFund = c ? c.fid : (invSelFund || I.funds[0].id);
+  document.getElementById('contribSheetTitle').textContent = c ? 'Edit Contribution' : 'Add Contribution';
+  document.getElementById('contribDeleteBtn').classList.toggle('vis', !!c);
+  document.getElementById('contribDate').value  = c ? c.date : ymd(new Date());
+  document.getElementById('contribAmt').value   = c ? Math.abs(c.amt).toFixed(2) : '';
+  document.getElementById('contribNotes').value = c ? (c.notes || '') : '';
+  setContribSign(c && c.amt < 0 ? -1 : 1);
+  renderContribChips();
+  openSheetEl('sheetContrib');
+}
+function renderContribChips() {
+  document.getElementById('contribFundChips').innerHTML = getInv().funds.map(f =>
+    `<button class="sign-btn inv-fund-chip${f.id === contribFund ? ' sp' : ''}" style="--fc:${invFC(f.color)};" onclick="contribFund='${f.id}';renderContribChips();">${esc(f.name)}</button>`).join('');
+}
+function setContribSign(s) {
+  contribSign = s;
+  document.getElementById('contribPos').className = 'sign-btn' + (s === 1 ? ' sp' : '');
+  document.getElementById('contribNeg').className = 'sign-btn' + (s === -1 ? ' sn' : '');
+}
+function saveContrib() {
+  const date = document.getElementById('contribDate').value;
+  const amt  = parseFloat(document.getElementById('contribAmt').value);
+  const notes = document.getElementById('contribNotes').value.trim();
+  if (!date) { showToast('Pick a date'); return; }
+  if (!amt || amt <= 0) { showToast('Enter an amount'); return; }
+  const I = getInv(), data = { fid: contribFund, date, amt: contribSign * amt, notes };
+  if (contribEditId) Object.assign(I.contribs.find(x => x.id === contribEditId), data);
+  else I.contribs.push({ id: 'c' + Date.now(), ...data });
+  invSelFund = contribFund;
+  saveInv(); renderInvestPage(); closeSheet();
+  showToast(contribEditId ? 'Contribution updated' : (contribSign > 0 ? 'Contribution added' : 'Withdrawal added'));
+}
+function deleteContrib() {
+  if (!contribEditId) return;
+  const I = getInv();
+  I.contribs = I.contribs.filter(x => x.id !== contribEditId);
+  saveInv(); renderInvestPage(); closeSheet(); showToast('Contribution deleted');
+}
+
+// ── Check-in sheet ──
+let checkinEditId = null;
+function openCheckinSheet(id) {
+  const I = getInv();
+  if (!I.funds.length) { showToast('Add an account first'); return; }
+  const ci = id ? I.checkins.find(x => x.id === id) : null;
+  checkinEditId = ci ? ci.id : null;
+  document.getElementById('checkinSheetTitle').textContent = ci ? 'Edit Check-In' : 'Add Check-In';
+  document.getElementById('checkinDeleteBtn').classList.toggle('vis', !!ci);
+  document.getElementById('checkinDate').value = ci ? ci.date : ymd(new Date());
+  const cis = invSorted();
+  document.getElementById('checkinFields').innerHTML = `
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) 104px 96px;gap:8px;align-items:center;">
+      <div class="field-lbl" style="margin:0;">Account</div><div class="field-lbl" style="margin:0;text-align:right;">Balance</div><div class="field-lbl" style="margin:0;text-align:right;">Market $</div>
+      ${I.funds.map(f => {
+        const last = [...cis].reverse().find(x => has(x.bal, f.id) && x !== ci);
+        const b = ci && has(ci.bal, f.id) ? ci.bal[f.id] : '';
+        const m = ci && has(ci.mkt, f.id) ? ci.mkt[f.id] : '';
+        return `<div style="font-size:13px;font-weight:500;color:color-mix(in srgb, ${invFC(f.color)} 55%, var(--text));white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(f.name)}${last ? `<div style="font-family:var(--mono);font-size:9px;color:var(--sub);font-weight:400;">last ${fmt(+last.bal[f.id])}</div>` : ''}</div>
+          <input class="inp" data-ci-bal="${f.id}" type="number" inputmode="decimal" step="0.01" placeholder="0.00" value="${b}" oninput="refreshCheckinAuto()" style="padding:9px 10px;font-family:var(--mono);font-size:13px;text-align:right;">
+          <input class="inp" data-ci-mkt="${f.id}" type="number" inputmode="decimal" step="0.01" placeholder="auto" value="${m}" style="padding:9px 10px;font-family:var(--mono);font-size:12px;text-align:right;">`;
+      }).join('')}
+    </div>`;
+  refreshCheckinAuto();
+  openSheetEl('sheetCheckin');
+}
+function refreshCheckinAuto() {
+  const date = document.getElementById('checkinDate').value || ymd(new Date());
+  document.querySelectorAll('#checkinFields [data-ci-bal]').forEach(inp => {
+    const fid = inp.dataset.ciBal, m = document.querySelector(`#checkinFields [data-ci-mkt="${fid}"]`);
+    const b = parseFloat(inp.value);
+    m.placeholder = isNaN(b) ? 'auto' : (b - invContribTo(fid, date)).toFixed(2);
+  });
+}
+function saveCheckin() {
+  const date = document.getElementById('checkinDate').value;
+  if (!date) { showToast('Pick a date'); return; }
+  const bal = {}, mkt = {};
+  document.querySelectorAll('#checkinFields [data-ci-bal]').forEach(inp => {
+    const fid = inp.dataset.ciBal, v = numOrNull(inp.value);
+    const mv = numOrNull(document.querySelector(`#checkinFields [data-ci-mkt="${fid}"]`).value);
+    if (v !== null) { bal[fid] = v; if (mv !== null) mkt[fid] = mv; }
+  });
+  if (!Object.keys(bal).length) { showToast('Enter at least one balance'); return; }
+  const I = getInv();
+  if (checkinEditId) Object.assign(I.checkins.find(x => x.id === checkinEditId), { date, bal, mkt });
+  else I.checkins.push({ id: 'k' + Date.now(), date, bal, mkt });
+  saveInv(); renderInvestPage(); closeSheet();
+  showToast(checkinEditId ? 'Check-in updated' : 'Check-in logged');
+}
+function deleteCheckin() {
+  if (!checkinEditId || !confirm('Delete this check-in?')) return;
+  const I = getInv();
+  I.checkins = I.checkins.filter(x => x.id !== checkinEditId);
+  saveInv(); renderInvestPage(); closeSheet(); showToast('Check-in deleted');
+}
+
+// ══════════════════════════════════════
 // SETUP QUESTIONNAIRE (draft only — never touches live data until Apply)
 // ══════════════════════════════════════
 // (steps are built by setupSteps())
@@ -4494,6 +5461,10 @@ function setupFill() {
   put('pay.amount', r2(PAYCHECK));
   put('pay.lastPayday', ymd(PAY_DATES[currentPeriodIdx]));
   if (bankBalance !== null) put('pay.balance', r2(bankBalance));
+  const slots = getPaySlots();
+  if (slots.p1 !== null && slots.p1 !== undefined) put('pay.p1', r2(slots.p1));
+  if (slots.p2 !== null && slots.p2 !== undefined) put('pay.p2', r2(slots.p2));
+  if (slots.p3 !== null && slots.p3 !== undefined) put('pay.p3', r2(slots.p3));
   put('budget.income', budgetIncome ? r2(budgetIncome) : '');
   SETUP.budget.essential.forEach((g, gi) => g.items.forEach((it, ii) => { const c = findBudgetItem(it.id); if (c) put(`budget.essential.${gi}.items.${ii}.val`, c.val ? r2(c.val) : ''); }));
   SETUP.budget.disc.forEach((it, ii)   => { const c = findBudgetItem(it.id); if (c) put(`budget.disc.${ii}.val`,   c.val ? r2(c.val) : ''); });
@@ -4511,7 +5482,15 @@ function setupFill() {
     });
     F['@' + path] = JSON.stringify(items);
   };
-  fillList('bills', ALL_BILLS.map(b => ({ name: b.name, company: b.company || '', category: b.category || '', amt: r2(b.amt), dueDay: String(b.dueDay), method: b.method, autopay: !!b.autopay, essential: !!b.essential })));
+  fillList('bills', ALL_BILLS.map(b => ({ name: b.name, company: b.company || '', category: b.category || '', amt: r2(b.amt), budgeted: b.budgeted ? r2(b.budgeted) : '', dueDay: String(b.dueDay), method: b.method, autopay: !!b.autopay, essential: !!b.essential })));
+  const hhCur = getHousehold();
+  if (hhCur.on && !SETUP.household.on && !SETUP.household.sources.length) { SETUP.household.on = true; F['@household.on'] = '1'; }
+  if (hhCur.me) put('household.me', hhCur.me);
+  fillList('household.sources', hhCur.sources.map(x => ({ key: 'k' + x.id, name: x.name || '', amt: x.amt != null ? r2(x.amt) : '', freq: x.freq || 'biweekly', anchor: x.anchor || '', d1: x.d1 ? String(x.d1) : '', d2: x.d2 ? String(x.d2) : '' })));
+  const inv = getInv();
+  fillList('invest.funds', inv.funds.map(f => { const st = invFundStats(f.id); return { key: 'k' + f.id, fid: f.id, name: f.name, retire: !!f.retire, balance: st.last ? r2(st.current) : '', contributed: st.contributed ? r2(st.contributed) : '' }; }));
+  if (SETUP.invest.funds.some(f => f.fid))
+    fillList('invest.contribs', [...inv.contribs].sort((a, b) => a.date.localeCompare(b.date)).map(c => ({ fund: 'k' + c.fid, date: c.date, amt: r2(c.amt), notes: c.notes || '' })));
   const debts = getDebts().debts;
   fillList('debts', debts.map(d => ({ name: d.name, current: r2(d.current), loan: d.loan ? r2(d.loan) : '', billed: d.billed ? r2(d.billed) : '', myPay: d.myPay ? r2(d.myPay) : '', rate: d.rate ? String(d.rate) : '', maturity: d.maturity || '' })));
   if (PROJ) {
@@ -4539,7 +5518,7 @@ function setupFill() {
     const defIds = DEFAULT_GOALS.map(g => g.id);
     SETUP.goals = {
       keep: goalsList.filter(g => defIds.includes(g.id)).map(g => g.id),
-      custom: goalsList.filter(g => !defIds.includes(g.id)).map(g => ({ text: g.text, tier: g.tier || 1, cat: g.cat || 'blue' })),
+      custom: goalsList.filter(g => !defIds.includes(g.id)).map(g => ({ text: g.text, tier: g.tier || 1, cat: g.cat || 'blue', details: g.details || '' })),
     };
     F['@goals'] = JSON.stringify(SETUP.goals);
     F['@goals:prev'] = blankGoals;
@@ -4549,7 +5528,7 @@ function setupFill() {
 function setupUnfill() {
   const F = SETUP.filled || {};
   // lists: remove only entries still exactly as filled
-  ['bills', 'debts', 'projects.payments', 'projects.list', 'accel', 'funds'].forEach(path => {
+  ['bills', 'debts', 'projects.payments', 'projects.list', 'accel', 'funds', 'invest.contribs', 'invest.funds', 'household.sources'].forEach(path => {
     if (!F['@' + path]) return;
     const orig = JSON.parse(F['@' + path]);
     const list = getPath(SETUP, path);
@@ -4557,11 +5536,12 @@ function setupUnfill() {
       if (i < orig.length && JSON.stringify(list[i]) === JSON.stringify(orig[i])) list.splice(i, 1);
     }
   });
+  if (F['@household.on'] && !SETUP.household.sources.length) SETUP.household.on = false;
   if (F['@funds:prev'] && !SETUP.funds.length) SETUP.funds = JSON.parse(F['@funds:prev']);
   if (F['@goals'] && JSON.stringify(SETUP.goals) === F['@goals']) SETUP.goals = JSON.parse(F['@goals:prev']);
   // single fields
   Object.keys(F).forEach(path => {
-    if (path[0] === '@' || /^(bills|debts|projects\.list|projects\.payments|accel|funds)\.\d/.test(path)) return;
+    if (path[0] === '@' || /^(bills|debts|projects\.list|projects\.payments|accel|funds|invest\.funds|invest\.contribs|household\.sources)\.\d/.test(path)) return;
     if (String(getPath(SETUP, path) ?? '') === F[path]) setPath(SETUP, path, '');
   });
   SETUP.filled = {};
@@ -4572,7 +5552,7 @@ function blankSetup() {
   const zero = items => items.map(i => ({ id: i.id, lbl: i.lbl, val: '' }));
   return {
     step: 0,
-    pay: { amount: '', lastPayday: '', balance: '' },
+    pay: { amount: '', lastPayday: '', balance: '', p1: '', p2: '', p3: '' },
     bills: [],
     budget: {
       income: '',
@@ -4585,6 +5565,8 @@ function blankSetup() {
     debts: [],
     projects: { surplus: '', otherIncome: '', list: [], payments: [] },
     accel: [],
+    invest: { funds: [], contribs: [] },
+    household: { on: false, me: '', sources: [] },
     goals: { keep: DEFAULT_GOALS.map(g => g.id), custom: [] },
   };
 }
@@ -4594,6 +5576,16 @@ function loadSetup() {
   SETUP.projects.payments = SETUP.projects.payments || [];
   if (SETUP.projects.otherIncome === undefined) SETUP.projects.otherIncome = '';
   SETUP.projects.list.forEach((pj, i) => { if (!pj.key) pj.key = 'k' + i + Date.now(); if (pj.notes === undefined) pj.notes = ''; });
+  // newer questions on older drafts
+  if (SETUP.pay.p1 === undefined) SETUP.pay.p1 = '';
+  if (SETUP.pay.p2 === undefined) SETUP.pay.p2 = '';
+  if (SETUP.pay.p3 === undefined) SETUP.pay.p3 = '';
+  SETUP.bills.forEach(b => { if (b.budgeted === undefined) b.budgeted = ''; });
+  SETUP.invest = SETUP.invest || { funds: [], contribs: [] };
+  SETUP.invest.funds = SETUP.invest.funds || []; SETUP.invest.contribs = SETUP.invest.contribs || [];
+  SETUP.goals.custom.forEach(g => { if (g.details === undefined) g.details = ''; });
+  SETUP.household = SETUP.household || { on: false, me: '', sources: [] };
+  SETUP.household.sources = SETUP.household.sources || [];
 }
 function saveSetup() { localStorage.setItem('mww_setup_draft', JSON.stringify(SETUP)); }
 function getPath(o, path) { return path.split('.').reduce((x, k) => x == null ? undefined : x[k], o); }
@@ -4660,8 +5652,40 @@ function setupToggleGoal(id) {
   saveSetup(); renderSetup();
 }
 function setupAddSuggestedBill(name, cat) {
-  SETUP.bills.push({ name, company:'', category:cat, amt:'', dueDay:'', method:'CHK', autopay:true, essential: cat !== 'Entertainment' && cat !== 'Personal' });
+  SETUP.bills.push({ name, company:'', category:cat, amt:'', budgeted:'', dueDay:'', method:'CHK', autopay:true, essential: cat !== 'Entertainment' && cat !== 'Personal' });
   saveSetup(); renderSetup();
+}
+
+// ── Budget vs Fixed Costs ──
+const NOTE_FIXED = `<div class="setup-note"><b>Fixed Costs are exact.</b> The real amount that leaves your account on its due day — Plan uses these for each paycheck's math. <b>The Budget (later) is overall planning</b>, so the two can differ on purpose. If you plan for a different amount than the bill, put it in Budgeted.</div>`;
+const NOTE_BUDGET = `<div class="setup-note"><b>The Budget is for overall planning</b> — monthly ballparks by category, including things that aren't bills. <b>Fixed Costs are exact</b> amounts on a due day. Where an item overlaps a fixed cost it's shown underneath; they can differ — e.g. a mortgage line that includes extra principal, or utilities as a year-round average.</div>`;
+// Which fixed costs overlap each budget line (by name / category)
+const BUDGET_BILL_MATCH = {
+  mortgage:   b => /mortgage|\brent\b/i.test(b.name),
+  homeins:    b => /(home|house|renter)[^]*insur/i.test(b.name),
+  utilities:  b => /utilit/i.test(b.category) && !/internet|wi-?fi|phone|cell/i.test(b.name),
+  internet:   b => /internet|wi-?fi/i.test(b.name),
+  healthins:  b => /health[^]*insur/i.test(b.name),
+  lifeins:    b => /life[^]*insur/i.test(b.name),
+  carpayment: b => /^car$|car payment|auto loan|vehicle/i.test(b.name) && !/insur/i.test(b.name),
+  autoins:    b => /(car|auto)[^]*insur/i.test(b.name),
+  studentloans: b => /student/i.test(b.name + ' ' + b.category),
+  cellphone:  b => /phone/i.test(b.name) && !/storage/i.test(b.name),
+  entsubscriptions: b => /entertain/i.test(b.category) || /netflix|stream|youtube|yttv|hulu|spotify|disney|athletic/i.test(b.name),
+  dogfood:    b => /pet|dog|pup|pp food/i.test(b.name + ' ' + b.category),
+  retirement: b => /roth|\bira\b|401|retire/i.test(b.name),
+};
+function setupBillHint(id, path) {
+  const m = BUDGET_BILL_MATCH[id];
+  if (!m) return '';
+  const bills = SETUP.bills.filter(b => b.name.trim() && parseFloat(b.amt) > 0 && m(b));
+  if (!bills.length) return '';
+  const exact = bills.reduce((t, b) => t + (parseFloat(b.amt) || 0), 0);
+  const budg  = bills.reduce((t, b) => t + (parseFloat(b.budgeted) || parseFloat(b.amt) || 0), 0);
+  const hasB  = bills.some(b => parseFloat(b.budgeted) > 0);
+  const use   = hasB ? budg : exact;
+  return `<div class="setup-fx"><span class="xs" style="white-space:nowrap;">Fixed: ${bills.map(b => esc(b.name)).join(', ')} · ${fmtD(exact)} exact${hasB ? ' · ' + fmtD(budg) + ' budgeted' : ''}</span>
+    <button onclick="setupSet('${path}', '${use.toFixed(2)}')">Use ${fmt(use)}</button></div>`;
 }
 
 // ── step screens ──
@@ -4670,7 +5694,7 @@ const SR = {
   billsPick() {
     const have = new Set(SETUP.bills.map(b => b.name));
     const sugg = SETUP_BILL_SUGGEST.filter(([n]) => !have.has(n));
-    return `<div class="setup-help">Tap the ones you pay every month. You'll add amounts on the next screen.</div>
+    return `${NOTE_FIXED}<div class="setup-help">Tap the ones you pay every month. You'll add amounts on the next screen.</div>
       ${sugg.length ? `<div class="setup-chips" style="margin-bottom:14px;">${sugg.map(([n, c]) => `<button class="sign-btn" onclick='setupAddSuggestedBill(${JSON.stringify(n)}, ${JSON.stringify(c)})'>+ ${esc(n)}</button>`).join('')}</div>` : ''}
       <div style="display:flex;gap:8px;margin-bottom:14px;">
         <input class="inp" id="setupNewBill" placeholder="Something else…" autocomplete="off" style="flex:1;padding:10px 11px;" onkeydown="if(event.key==='Enter')setupAddCustomBill()">
@@ -4682,15 +5706,17 @@ const SR = {
   billsAmt() {
     if (!SETUP.bills.length) return '<div class="setup-help">No bills yet — go back and pick some.</div>';
     const total = SETUP.bills.reduce((t, b) => t + (parseFloat(b.amt) || 0), 0);
-    return `<div class="setup-card" style="padding:4px 12px;">
-        <div class="setup-bill-row" style="border:none;padding-bottom:0;"><span class="field-lbl" style="margin:0;">Bill</span><span class="field-lbl" style="margin:0;text-align:right;">Amount</span><span class="field-lbl" style="margin:0;text-align:right;">Due day</span></div>
-        ${SETUP.bills.map((b, i) => `<div class="setup-bill-row">
-          <span style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(b.name)}</span>
+    const budTot = SETUP.bills.reduce((t, b) => t + (parseFloat(b.budgeted) || parseFloat(b.amt) || 0), 0);
+    return `${NOTE_FIXED}<div class="setup-card" style="padding:4px 12px;">
+        <div class="setup-bill-row wb" style="border:none;padding-bottom:0;"><span class="field-lbl" style="margin:0;">Bill</span><span class="field-lbl" style="margin:0;text-align:right;">Exact</span><span class="field-lbl" style="margin:0;text-align:right;">Budgeted</span><span class="field-lbl" style="margin:0;text-align:right;">Due</span></div>
+        ${SETUP.bills.map((b, i) => `<div class="setup-bill-row wb">
+          <span class="xs" style="font-size:13px;white-space:nowrap;">${esc(b.name)}</span>
           <input class="inp${isCurVal('bills.' + i + '.amt') ? ' is-cur' : ''}" data-path="bills.${i}.amt" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00" value="${esc(b.amt)}">
+          <input class="inp${isCurVal('bills.' + i + '.budgeted') ? ' is-cur' : ''}" data-path="bills.${i}.budgeted" type="number" inputmode="decimal" step="0.01" min="0" placeholder="same" value="${esc(b.budgeted == null ? '' : b.budgeted)}">
           <input class="inp${isCurVal('bills.' + i + '.dueDay') ? ' is-cur' : ''}" data-path="bills.${i}.dueDay" type="number" inputmode="numeric" min="1" max="28" placeholder="1–28" value="${esc(b.dueDay)}">
         </div>`).join('')}
       </div>
-      <div class="setup-help">Due day is the day of the month (1–28). Running total: ${fmtD(total)} / month.</div>`;
+      <div class="setup-help">Exact = what the bill really is. Budgeted is optional — the amount you'd rather plan around (leave blank if it's the same). Due day is the day of the month (1–28).<br>Exact total ${fmtD(total)} / month · budgeted ${fmtD(budTot)}.</div>`;
   },
   billsHow() {
     if (!SETUP.bills.length) return '<div class="setup-help">No bills yet — go back and pick some.</div>';
@@ -4711,24 +5737,25 @@ const SR = {
   },
   income() {
     const pay = parseFloat(SETUP.pay.amount) || 0;
-    const est = pay * 26 / 12;
-    return `<div class="setup-card"><div class="setup-grid">${sField('budget.income', 'Monthly take-home income', { type:'number', ph:'0.00', full:true })}</div></div>
-      ${pay ? `<div class="setup-help">Your paycheck × 26 ÷ 12 ≈ ${fmtD(est)}.</div>
+    const hhM = SETUP.household.on ? hhMonthly(SETUP.household.sources) : 0;
+    const est = pay * 26 / 12 + hhM;
+    return `${NOTE_BUDGET}<div class="setup-card"><div class="setup-grid">${sField('budget.income', SETUP.household.on ? 'Household monthly take-home' : 'Monthly take-home income', { type:'number', ph:'0.00', full:true })}</div></div>
+      ${pay || hhM ? `<div class="setup-help">${pay ? 'Your paycheck × 26 ÷ 12 ≈ ' + fmtD(pay * 26 / 12) : ''}${hhM ? (pay ? ' + ' : '') + 'other household income ≈ ' + fmtD(hhM) : ''} = ${fmtD(est)}.</div>
         <button class="sign-btn" style="width:100%;" onclick="setupSet('budget.income', '${est.toFixed(2)}')">Use ${fmt(est)}</button>` : ''}`;
   },
   essGroup(gi) {
     const g = SETUP.budget.essential[gi];
     const tot = g.items.reduce((t, i) => t + (parseFloat(i.val) || 0), 0);
-    return `<div class="setup-help">Essential / Fixed · ${gi + 1} of ${SETUP.budget.essential.length}. Monthly amounts — leave blank what doesn't apply.</div>
+    return `${gi === 0 ? NOTE_BUDGET : ''}<div class="setup-help">Budget · Essential · ${gi + 1} of ${SETUP.budget.essential.length}. Monthly planning amounts — leave blank what doesn't apply. Lines that overlap a fixed cost show it underneath; tap Use to copy it.</div>
       <div class="setup-card">${setupRows(g.items, `budget.essential.${gi}.items`)}</div>
       <div class="setup-help">${esc(g.group)} so far: ${fmtD(tot)} / month</div>`;
   },
   disc() {
-    return `<div class="setup-help">Discretionary / Variable — what a normal month looks like.</div>
+    return `<div class="setup-help">Budget · Discretionary / Variable — what a normal month looks like. Planning amounts, not exact bills.</div>
       <div class="setup-card">${setupRows(SETUP.budget.disc, 'budget.disc')}</div>`;
   },
   saving() {
-    return `<div class="setup-help">Saving & Investing each month.</div>
+    return `<div class="setup-help">Budget · Saving & Investing each month. If a contribution is also a fixed cost (like a Roth transfer) it's shown underneath.</div>
       <div class="setup-card">${setupRows(SETUP.budget.saving, 'budget.saving')}</div>`;
   },
   funds() {
@@ -4747,6 +5774,14 @@ const SR = {
   projPay()  { return SETUP_RENDER.projParts().pay; },
   projPlan() { return `<div class="setup-help">Same math as the Projects page, from your answers so far.</div>` + SETUP_RENDER.projParts().plan; },
 };
+function setupRemoveInvFund(i) {
+  const f = SETUP.invest.funds[i];
+  const n = SETUP.invest.contribs.filter(c => c.fund === f.key).length;
+  if (n && !confirm('Remove "' + (f.name || 'this account') + '" and its ' + n + ' contribution' + (n > 1 ? 's' : '') + '?')) return;
+  SETUP.invest.contribs = SETUP.invest.contribs.filter(c => c.fund !== f.key);
+  SETUP.invest.funds.splice(i, 1);
+  saveSetup(); renderSetup();
+}
 function setupAddCustomBill() {
   const el = document.getElementById('setupNewBill');
   const name = el.value.trim();
@@ -4758,16 +5793,19 @@ function setupSteps() {
   const st = [
     ['welcome', 'Welcome',        'Let’s set up your budget',              () => SETUP_RENDER.welcome()],
     ['pay',     'Paychecks',      'How do you get paid?',                   () => SETUP_RENDER.pay()],
-    ['billsPick','Bills',         'Which bills do you have?',               SR.billsPick],
-    ['billsAmt','Bills',          'How much is each, and when is it due?',  SR.billsAmt],
-    ['billsHow','Bills',          'How does each one get paid?',            SR.billsHow],
-    ['income',  'Budget',         'What’s your monthly take-home income?',  SR.income],
+    ...(SETUP.household.on ? [['household', 'Paychecks', 'Who else brings in income?', () => SETUP_RENDER.household()]] : []),
+    ['billsPick','Fixed Costs',   'Which bills do you have?',               SR.billsPick],
+    ['billsAmt','Fixed Costs',    'Exactly how much is each, and when?',    SR.billsAmt],
+    ['billsHow','Fixed Costs',    'How does each one get paid?',            SR.billsHow],
+    ['income',  'Budget',         'Budget: what’s your monthly take-home?', SR.income],
     ...SETUP.budget.essential.map((g, gi) => ['ess' + gi, 'Budget', g.group + ' — monthly costs', () => SR.essGroup(gi)]),
     ['disc',    'Budget',         'What do you spend on the fun stuff?',    SR.disc],
     ['saving',  'Budget',         'What do you put toward saving?',         SR.saving],
     ['funds',   'Budget',         'What are you saving up for?',            SR.funds],
     ['ef',      'Emergency Fund', 'How much is in your emergency fund?',    () => SETUP_RENDER.ef()],
     ['debts',   'Debt',           'What debt do you have?',                 () => SETUP_RENDER.debts()],
+    ['invFunds','Investments',    'What investment accounts do you have?',  () => SETUP_RENDER.invFunds()],
+    ['invContrib','Investments',  'Want to log your contribution history?', () => SETUP_RENDER.invContrib()],
     ['surplus', 'Projects',       'How much is left each paycheck?',        SR.surplus],
     ['projList','Projects',       'What are you saving toward?',            SR.projList],
     ['projPay', 'Projects',       'Already put money toward any?',          SR.projPay],
@@ -4784,19 +5822,54 @@ const SETUP_RENDER = {
     const started = JSON.stringify(SETUP) !== JSON.stringify({ ...blankSetup(), step: SETUP.step });
     return `
       <div class="setup-card" style="line-height:1.7;font-size:13px;color:var(--text2);">
-        This walks through every page of the app — paychecks, bills, budget, savings, debt, projects and goals — one step at a time.
+        This walks through every page of the app — paychecks (yours, or a whole household's), fixed costs, budget, savings, debt, investments, projects and goals — one step at a time.
+        <br><br><b style="color:var(--text);">Fixed Costs vs Budget:</b> fixed costs are your exact bills on their due days; the budget is overall monthly planning. They overlap, and they're allowed to differ.
         <br><br>Your answers save as you go as a <b style="color:var(--text);">separate draft</b>. Nothing in the app changes until the last step, where you can export a backup and then choose to <b style="color:var(--text);">Apply</b>.
         <br><br>Skip anything you don't know yet; it can be filled in later on each page.
       </div>
       ${started ? `<div style="text-align:center;margin-top:6px;"><span onclick="setupRestart()" style="font-family:var(--mono);font-size:11px;color:var(--red);cursor:pointer;">Clear answers & start over</span></div>` : ''}`;
   },
   pay() {
-    return `<div class="setup-card"><div class="setup-grid">
-      ${sField('pay.amount', 'Take-home per paycheck', { type:'number', ph:'0.00', full:true })}
+    const H = SETUP.household;
+    return `<div class="setup-card"><div class="setup-card-hdr"><span>Who's in this budget?</span></div>
+      <div style="display:flex;gap:8px;">
+        <button class="sign-btn${H.on ? '' : ' sp'}" style="flex:1;" onclick="setupSet('household.on', false)">👤 Just me</button>
+        <button class="sign-btn${H.on ? ' sp' : ''}" style="flex:1;" onclick="setupSet('household.on', true)">👥 A household</button>
+      </div>
+      ${H.on ? `<div class="setup-grid" style="margin-top:10px;">${sField('household.me', 'Your name', { ph:'e.g. Mycah', full:true })}</div>
+        <div class="setup-help" style="margin:8px 0 0;">Start with your own pay here — the next screen adds everyone else's income, each on its own schedule.</div>` : ''}
+    </div>
+    <div class="setup-card"><div class="setup-grid">
+      ${sField('pay.amount', H.on ? 'Your take-home per paycheck' : 'Take-home per paycheck', { type:'number', ph:'0.00', full:true })}
       ${sField('pay.lastPayday', 'Most recent payday', { type:'date' })}
       ${sField('pay.balance', 'Checking balance now', { type:'number', ph:'Optional' })}
     </div></div>
-    <div class="setup-help">Paychecks are treated as every 2 weeks. The payday sets your pay periods; the balance seeds the Plan page's Current standing.</div>`;
+    <div class="setup-help">Paychecks are treated as every 2 weeks. The payday sets your pay periods; the balance seeds the Plan page's Current standing${SETUP.household.on ? ' (enter the shared account the bills come out of)' : ''}.</div>
+    <div class="setup-card"><div class="setup-card-hdr"><span>Do your paychecks differ?</span></div><div class="setup-grid">
+      ${sField('pay.p1', 'Paycheck 1 · covers the 1st', { type:'number', ph:'Optional' })}
+      ${sField('pay.p2', 'Paycheck 2 · mid-month', { type:'number', ph:'Optional' })}
+      ${sField('pay.p3', 'Paycheck 3 — the extra mid-month one, about twice a year', { type:'number', ph:'Optional', full:true })}
+    </div></div>
+    <div class="setup-help">Optional. Paycheck 1 is the one whose pay period includes the 1st (it pays the 1st-of-month bills, and often lands at the end of the month before); Paycheck 2 pays the mid-month bills; Paycheck 3 is the occasional extra one in between. Blank = the take-home amount above. Raises or stretches of different pay can be added later as date rules on the Paycheck Schedule.</div>`;
+  },
+  household() {
+    const S = SETUP.household.sources;
+    const freqOpts = Object.entries(HH_FREQ).map(([k, v]) => [k, v.lbl]);
+    return `<div class="setup-help">A partner's paycheck, a second job, side income — anything that regularly goes into this budget. Each one keeps its own schedule.</div>
+      ${S.map((x, i) => {
+        const fr = x.freq || 'biweekly';
+        const when = fr === 'weekly' || fr === 'biweekly' ? sField(`household.sources.${i}.anchor`, 'A recent payday', { type:'date', full:true })
+          : fr === 'semimonthly' ? sField(`household.sources.${i}.d1`, 'Paid on day', { type:'number', ph:'1' }) + sField(`household.sources.${i}.d2`, 'and day', { type:'number', ph:'15' })
+          : sField(`household.sources.${i}.d1`, 'Day of month', { type:'number', ph:'1', full:true });
+        return sCard(`Income ${i + 1}${x.name ? ' · ' + esc(x.name) : ''}`, `setupRemove('household.sources', ${i})`, `<div class="setup-grid">
+          ${sField(`household.sources.${i}.name`, 'Who / what', { ph:'e.g. Alex — Hospital', full:true })}
+          ${sField(`household.sources.${i}.amt`, 'Take-home per paycheck', { type:'number', ph:'0.00', full:true })}
+          ${sChips(`household.sources.${i}.freq`, freqOpts, 'How often', true)}
+          ${when}
+        </div>`);
+      }).join('')}
+      <button class="add-btn" onclick="setupAdd('household.sources', {key:'k'+Date.now(),name:'',amt:'',freq:'biweekly',anchor:'',d1:'',d2:''})">+ Add an income source</button>
+      <div class="setup-help" style="margin-top:12px;">${S.length ? 'About ' + fmt(hhMonthly(S)) + ' / month from ' + S.length + ' source' + (S.length > 1 ? 's' : '') + '. ' : ''}Your paydays set the pay periods; each of these is added to the period it lands in. You can change them any time in Paycheck Schedule › Pay Plan.</div>`;
   },
   bills() {
     const total = SETUP.bills.reduce((t, b) => t + (parseFloat(b.amt) || 0), 0);
@@ -4826,7 +5899,7 @@ const SETUP_RENDER = {
       ${SETUP.budget.essential.map((g, gi) => `<div class="setup-card"><div class="setup-card-hdr"><span style="font-family:var(--sans);font-size:14px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--text);">${esc(g.group)}</span></div>${rows(g.items, `budget.essential.${gi}.items`)}</div>`).join('')}
       <div class="field-lbl" style="margin:14px 2px 6px;color:var(--yellow);">Discretionary / Variable</div>
       <div class="setup-card">${rows(SETUP.budget.disc, 'budget.disc')}</div>
-      <div class="field-lbl" style="margin:14px 2px 6px;color:#f09640;">Saving & Investing</div>
+      <div class="field-lbl" style="margin:14px 2px 6px;color:var(--orange);">Saving & Investing</div>
       <div class="setup-card">${rows(SETUP.budget.saving, 'budget.saving')}</div>
       <div class="setup-help">Monthly ballpark amounts. Leave anything blank that doesn't apply — items and categories can be renamed or added on the Budget page.</div>
       <div class="setup-q" style="font-size:16px;margin-top:22px;">What are you saving up for?</div>
@@ -4864,16 +5937,18 @@ const SETUP_RENDER = {
     const PER = 12 / 26;
     const pay   = n(SETUP.pay.amount);
     const other = n(P.otherIncome);
+    const hhPer = SETUP.household.on ? hhMonthly(SETUP.household.sources) * PER : 0;
     const vb    = setupValidBills();
     const bills = vb.reduce((t, b) => t + n(b.amt), 0) * PER;
     const disc  = SETUP.budget.disc.reduce((t, i) => t + n(i.val), 0) * PER;
     const saveM = SETUP.budget.saving.reduce((t, i) => t + n(i.val), 0);
     const saveBillsM = vb.filter(b => /roth|ira\b|401|invest|saving|hsa|brokerage/i.test(b.name)).reduce((t, b) => t + n(b.amt), 0);
     const save  = Math.max(0, saveM - saveBillsM) * PER;
-    const sugg  = Math.max(0, pay + other - bills - disc - save);
+    const sugg  = Math.max(0, pay + hhPer + other - bills - disc - save);
     const calcLine = (a, b, c) => `<div class="setup-sum"><span style="${c || ''}">${a}</span><span style="${c || ''}">${b}</span></div>`;
     const calc = `<div class="setup-card" style="padding:6px 12px;">
         ${calcLine('Take-home per paycheck', pay ? fmtD(pay) : '<span style="color:var(--yellow);">not set</span>')}
+        ${hhPer ? calcLine('+ Household income per paycheck', fmtD(hhPer)) : ''}
         ${calcLine('+ Other income per paycheck', fmtD(other))}
         ${calcLine('− Bills (' + vb.length + ') per paycheck', fmtD(bills))}
         ${calcLine('− Discretionary per paycheck', fmtD(disc))}
@@ -4961,6 +6036,39 @@ const SETUP_RENDER = {
 
 `, plan: `${preview || '<div class="setup-help">Add a project to see its remaining amount and ETA.</div>'}` };
   },
+  invFunds() {
+    const F = SETUP.invest.funds;
+    return `<div class="setup-help">Money Market, IRAs, 401k, brokerage — anything you want to track on the Investments page. Just the totals is fine; the next screen is for logging contributions one by one if you want to.</div>
+      ${F.map((f, i) => sCard(`Account ${i + 1}${f.name ? ' · ' + esc(f.name) : ''}`, `setupRemoveInvFund(${i})`, `<div class="setup-grid">
+        ${sField(`invest.funds.${i}.name`, 'Account name', { ph:'e.g. Roth IRA', full:true })}
+        ${sField(`invest.funds.${i}.balance`, 'Balance today', { type:'number', ph:'0.00' })}
+        ${sField(`invest.funds.${i}.contributed`, 'Total you\'ve put in', { type:'number', ph:'0.00' })}
+        <div class="full" style="display:flex;gap:8px;">${sToggle(`invest.funds.${i}.retire`, 'Retirement account')}</div>
+      </div>`)).join('')}
+      <button class="add-btn" onclick="setupAdd('invest.funds', {key:'k'+Date.now(),name:'',retire:false,balance:'',contributed:''})">+ Add an account</button>
+      <div class="setup-help" style="margin-top:12px;">Balance − what you've put in = your growth. Retirement accounts roll up into the Retirement Funds card. Later, log a check-in about once a month on the Investments page.</div>`;
+  },
+  invContrib() {
+    const named = SETUP.invest.funds.filter(f => f.name.trim());
+    if (!named.length) return '<div class="setup-help">No accounts yet — go back to add one, or skip this step.</div>';
+    const C = SETUP.invest.contribs;
+    return `<div class="setup-help">Optional, and the most legwork — skip it if the totals on the last screen are enough. Each deposit (or withdrawal, as a negative) with its date; if you log any for an account, they replace that account's "total you've put in".</div>
+      ${C.length ? `<div class="setup-card" style="padding:4px 12px;">${C.map((x, i) => {
+        const v = k => esc(x[k] == null ? '' : x[k]);
+        const cur = k => isCurVal(`invest.contribs.${i}.${k}`) ? ' is-cur' : '';
+        return `<div class="setup-pay">
+          <input class="inp${cur('date')}" data-path="invest.contribs.${i}.date" type="date" value="${v('date')}">
+          <input class="inp${cur('amt')}" data-path="invest.contribs.${i}.amt" type="number" inputmode="decimal" step="0.01" placeholder="0.00" value="${v('amt')}" style="text-align:right;font-family:var(--mono);">
+          <span class="setup-x" onclick="setupRemove('invest.contribs', ${i})">✕</span>
+          <select class="inp${cur('fund')}" data-path="invest.contribs.${i}.fund">
+            <option value="">Account…</option>
+            ${named.map(f => `<option value="${esc(f.key)}" ${x.fund === f.key ? 'selected' : ''}>${esc(f.name)}</option>`).join('')}
+          </select>
+          <input class="inp${cur('notes')}" data-path="invest.contribs.${i}.notes" type="text" placeholder="Notes" value="${v('notes')}" autocomplete="off">
+        </div>`; }).join('')}</div>` : ''}
+      <button class="add-btn" onclick="setupAdd('invest.contribs', {fund:'${named[0].key}',date:'',amt:'',notes:''})">+ Add a contribution</button>
+      <div class="setup-help" style="margin-top:12px;">${C.length} logged · ${fmtD(C.reduce((t, x) => t + (parseFloat(x.amt) || 0), 0))} total.</div>`;
+  },
   accel() {
     return `${SETUP.accel.map((a, i) => sCard(`Accelerator ${i + 1}`, `setupRemove('accel', ${i})`, `<div class="setup-grid">
         ${sField(`accel.${i}.name`, 'What is it', { ph:'e.g. Bonus, tax refund', full:true })}
@@ -4983,10 +6091,11 @@ const SETUP_RENDER = {
       }).join('')}</div>
       ${SETUP.goals.custom.map((g, i) => sCard(`Your goal ${i + 1}`, `setupRemove('goals.custom', ${i})`, `<div class="setup-grid">
           ${sField(`goals.custom.${i}.text`, 'Goal', { ph:'e.g. Pay off car early', full:true })}
+          ${sField(`goals.custom.${i}.details`, 'Details (shown when you tap ⓘ)', { ph:'Optional — amounts, accounts, how you\'ll know it\'s done', full:true })}
           ${sChips(`goals.custom.${i}.tier`, tierOpts, 'Tier', true)}
           ${sChips(`goals.custom.${i}.cat`, catOpts, 'Category', true)}
         </div>`)).join('')}
-      <button class="add-btn" onclick="setupAdd('goals.custom', {text:'',tier:1,cat:'blue'})">+ Add your own goal</button>`;
+      <button class="add-btn" onclick="setupAdd('goals.custom', {text:'',details:'',tier:1,cat:'blue'})">+ Add your own goal</button>`;
   },
   review() {
     const n = v => parseFloat(v) || 0;
@@ -5001,6 +6110,8 @@ const SETUP_RENDER = {
     const line = (a, b) => `<div class="setup-sum"><span>${a}</span><span>${b}</span></div>`;
     return `<div class="setup-card">
         ${line('Paycheck', n(SETUP.pay.amount) ? fmtD(n(SETUP.pay.amount)) + ' every 2 weeks' : '—')}
+        ${SETUP.household.on ? line('Household income', SETUP.household.sources.filter(x => n(x.amt)).length + ' sources · ≈ ' + fmt(hhMonthly(SETUP.household.sources)) + '/mo') : ''}
+        ${(SETUP.pay.p1 !== '' || SETUP.pay.p2 !== '' || SETUP.pay.p3 !== '') ? line('Paycheck 1 / 2 / 3', ['p1','p2','p3'].map(k => SETUP.pay[k] !== '' ? fmt(n(SETUP.pay[k])) : '—').join(' / ')) : ''}
         ${line('Most recent payday', SETUP.pay.lastPayday ? fmtShortDate(parseYmd(SETUP.pay.lastPayday)) : '— (keeps current schedule)')}
         ${line('Bills', bills.length + ' · ' + fmtD(bills.reduce((t, b) => t + n(b.amt), 0)) + '/mo')}
         ${line('Budget income', fmt(n(SETUP.budget.income)) + '/mo')}
@@ -5008,6 +6119,7 @@ const SETUP_RENDER = {
         ${line('Savings funds', SETUP.funds.filter(f => f.name.trim()).length)}
         ${line('Emergency fund', fmtD(n(SETUP.ef.balance)))}
         ${line('Debts', debts.length + ' · ' + fmt(debts.reduce((t, d) => t + n(d.current), 0)) + ' owed')}
+        ${line('Investments', SETUP.invest.funds.filter(f => f.name.trim()).length + ' accounts · ' + fmt(SETUP.invest.funds.reduce((t, f) => t + n(f.balance), 0)))}
         ${line('Projects', projs.length + (n(SETUP.projects.surplus) ? ' · ' + fmt(n(SETUP.projects.surplus)) + '/paycheck' : ''))}
         ${line('Payments (Pay History)', SETUP.projects.payments.filter(x => x.date && n(x.amt) > 0 && x.to).length)}
         ${line('Accelerators', SETUP.accel.filter(a => a.name.trim()).length)}
@@ -5015,15 +6127,15 @@ const SETUP_RENDER = {
       </div>
       ${skipped ? `<div class="setup-help" style="color:var(--yellow);">${skipped} bill${skipped > 1 ? 's are' : ' is'} missing a name, amount or due day (1–28) and will be skipped.</div>` : ''}
       <div class="setup-card" style="border-color:rgba(240,95,95,0.35);">
-        <div style="font-size:13px;line-height:1.6;color:var(--text2);margin-bottom:12px;"><b style="color:var(--red);">Apply replaces all data on this device</b> — bills, checkmarks, budget, projects, pay history, debt and goals. Theme and text size are kept.</div>
+        <div style="font-size:13px;line-height:1.6;color:var(--text2);margin-bottom:12px;"><b style="color:var(--red);">Apply replaces all data on this device</b> — bills, checkmarks, budget, projects, pay history, debt, investments and goals. Theme and text size are kept${SETUP.useCur ? ', and so are your paycheck date rules and the history of investment accounts filled from the app' : ''}.</div>
         <button class="save-btn" onclick="exportData()" style="width:100%;margin:0 0 10px;background:var(--s2);color:var(--text);border:1px solid var(--border2);">⬆ Export a backup of my current data</button>
         <button class="save-btn sr" onclick="applySetup()" style="width:100%;margin:0;">Apply & Replace My Data</button>
       </div>`;
   },
 };
 
-const setupRows = (list, base) => list.map((it, ii) => `<div class="setup-brow"><div style="min-width:0;"><div style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(it.lbl)}</div></div>
-      <input class="inp${isCurVal(base + '.' + ii + '.val') ? ' is-cur' : ''}" data-path="${base}.${ii}.val" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0" value="${esc(it.val)}"></div>`).join('');
+const setupRows = (list, base) => list.map((it, ii) => `<div class="setup-brow"><div style="min-width:0;"><div class="xs" style="font-size:13px;white-space:nowrap;">${esc(it.lbl)}</div></div>
+      <input class="inp${isCurVal(base + '.' + ii + '.val') ? ' is-cur' : ''}" data-path="${base}.${ii}.val" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0" value="${esc(it.val)}">${setupBillHint(it.id, base + '.' + ii + '.val')}</div>`).join('');
 
 function setupValidBills() {
   return SETUP.bills.filter(b => b.name.trim() && parseFloat(b.amt) > 0 && parseInt(b.dueDay) >= 1 && parseInt(b.dueDay) <= 28);
@@ -5061,11 +6173,47 @@ document.addEventListener('input', e => {
   saveSetup();
 });
 
+function setupBuildInvest(today) {
+  const n = v => parseFloat(v) || 0;
+  const cur = getInv();
+  const funds = [], keyToFid = {}, sfById = {};
+  SETUP.invest.funds.filter(f => f.name.trim()).forEach((f, i) => {
+    const prev = f.fid ? cur.funds.find(x => x.id === f.fid) : null;
+    const id = prev ? prev.id : 'f' + (i + 1) + '_' + Date.now().toString(36);
+    keyToFid[f.key] = id; sfById[id] = f;
+    funds.push({ id, name: f.name.trim(), retire: !!f.retire, color: prev ? prev.color : INV_COLORS[i % INV_COLORS.length] });
+  });
+  const contribs = SETUP.invest.contribs
+    .filter(c => keyToFid[c.fund] && c.date && n(c.amt) !== 0)
+    .map((c, i) => ({ id: 'c' + (i + 1), fid: keyToFid[c.fund], date: c.date, amt: n(c.amt), notes: (c.notes || '').trim() }));
+  funds.forEach(f => {
+    const sf = sfById[f.id];
+    if (!contribs.some(c => c.fid === f.id) && n(sf.contributed)) contribs.push({ id: 'c0' + f.id, fid: f.id, date: today, amt: n(sf.contributed), notes: 'Contributed to date' });
+  });
+  const ids = new Set(funds.map(f => f.id));
+  const pick = o => Object.fromEntries(Object.entries(o || {}).filter(([k]) => ids.has(k)));
+  const checkins = cur.checkins.map(ci => ({ ...ci, bal: pick(ci.bal), mkt: pick(ci.mkt) })).filter(ci => Object.keys(ci.bal).length)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  const lastBal = fid => { for (let i = checkins.length - 1; i >= 0; i--) if (has(checkins[i].bal, fid)) return +checkins[i].bal[fid]; return null; };
+  const changed = funds.filter(f => { const b = sfById[f.id].balance; return b !== '' && b !== undefined && (lastBal(f.id) === null || Math.abs(lastBal(f.id) - n(b)) > 0.004); });
+  if (changed.length) {
+    let ci = checkins.find(c => c.date === today);
+    if (!ci) { ci = { id: 'k' + Date.now(), date: today, bal: {}, mkt: {} }; checkins.push(ci); }
+    funds.forEach(f => {
+      const b = sfById[f.id].balance;
+      if (b !== '' && b !== undefined) { ci.bal[f.id] = n(b); delete ci.mkt[f.id]; }
+      else if (lastBal(f.id) !== null && !has(ci.bal, f.id)) ci.bal[f.id] = lastBal(f.id);
+    });
+  }
+  return { funds, contribs, checkins };
+}
+
 function applySetup() {
   if (!confirm('Replace ALL data on this device with your questionnaire answers?\n\nThis can’t be undone unless you exported a backup.')) return;
   const n = v => parseFloat(v) || 0;
   const today = ymd(new Date());
-  const KEEP = ['mww_theme', 'mww_zoom', 'mww_last_backup', 'mww_collapsed', 'mww_setup_showcur'];
+  const KEEP = ['mww_theme', 'mww_zoom', 'mww_last_backup', 'mww_collapsed', 'mww_setup_showcur', 'mww_hide_nums'];
+  if (SETUP.useCur) KEEP.push('mww_pay_rules'); // date rules aren't asked in the questionnaire — keep yours when filling from current
 
   // Pay schedule
   let anchor = null;
@@ -5077,11 +6225,18 @@ function applySetup() {
   const out = {};
   if (n(SETUP.pay.amount)) { out.mww_paycheck = String(n(SETUP.pay.amount)); out.mww_default_pay = String(n(SETUP.pay.amount)); }
   if (anchor) out.mww_pay_anchor = ymd(anchor);
+  const p1 = numOrNull(SETUP.pay.p1), p2 = numOrNull(SETUP.pay.p2), p3 = numOrNull(SETUP.pay.p3);
+  if (p1 !== null || p2 !== null || p3 !== null) out.mww_pay_slots = JSON.stringify({ p1, p2, p3 });
+  const HS = SETUP.household;
+  out.mww_household = JSON.stringify({ on: !!HS.on, me: (HS.me || '').trim(),
+    sources: HS.sources.filter(x => n(x.amt) > 0).map((x, i) => ({ id: 'i' + (i + 1), name: (x.name || '').trim(), amt: n(x.amt), freq: x.freq || 'biweekly',
+      anchor: x.anchor || '', d1: x.d1 ? parseInt(x.d1) : '', d2: x.d2 ? parseInt(x.d2) : '', active: true })) });
 
   // Bills
   out.mww_bills = JSON.stringify(setupValidBills().map((b, i) => ({
     id: 'b' + (i + 1), name: b.name.trim(), company: b.company.trim(), category: b.category.trim(),
     amt: n(b.amt), dueDay: parseInt(b.dueDay), method: b.method || 'CHK', autopay: !!b.autopay, essential: !!b.essential,
+    ...(n(b.budgeted) ? { budgeted: n(b.budgeted) } : {}),
   })));
 
   // Budget + funds
@@ -5126,8 +6281,11 @@ function applySetup() {
 
   // Goals
   const goals = DEFAULT_GOALS.filter(g => SETUP.goals.keep.includes(g.id)).map(g => ({ ...g, status: '' }));
-  SETUP.goals.custom.filter(g => g.text.trim()).forEach((g, i) => goals.push({ id: 'gc' + Date.now() + i, text: g.text.trim(), cat: g.cat || 'blue', tier: parseInt(g.tier) || 1, status: '' }));
+  SETUP.goals.custom.filter(g => g.text.trim()).forEach((g, i) => goals.push({ id: 'gc' + Date.now() + i, text: g.text.trim(), details: (g.details || '').trim(), cat: g.cat || 'blue', tier: parseInt(g.tier) || 1, status: '' }));
   out.mww_goals_v2 = JSON.stringify(goals);
+
+  // Investments — accounts filled from the app keep their history; new ones start with today's balance
+  out.mww_invest = JSON.stringify(setupBuildInvest(today));
 
   // Current pay period: starting checking balance
   if (anchor || SETUP.pay.balance !== '') {
@@ -5150,6 +6308,54 @@ function applySetup() {
   Object.entries(out).forEach(([k, v]) => localStorage.setItem(k, v));
   localStorage.setItem('mww_import_toast', 'the Setup Questionnaire');
   location.reload();
+}
+
+
+// ══════════════════════════════════════
+// HOW TO USE THIS — routine checklists that reset each day / week / month
+// ══════════════════════════════════════
+const HOWTO = [
+  { key:'daily', title:'Daily', color:'var(--green)', items: [
+    { id:'d1', t:'Edit your standings in Plan', s:'Set today\'s bank balance (tap Current) and log CC payments, income or one-offs under Adjustments.', go:"navTo('expense')", lbl:'Plan' },
+    { id:'d2', t:'Check off bills paid', s:'Tick each bill in Bills This Period as it clears — Current updates as you go.', go:"navTo('expense')", lbl:'Plan' },
+  ]},
+  { key:'weekly', title:'Weekly', color:'var(--blue)', items: [
+    { id:'w1', t:'Project planning', s:'Log transfers in Pay History, check your surplus per paycheck, re-order priorities and watch each ETA. Add any bonuses or refunds as accelerators.', go:"navTo('projects')", lbl:'Projects' },
+  ]},
+  { key:'monthly', title:'Monthly', color:'var(--yellow)', items: [
+    { id:'m1', t:'Adjust your Budget as needed', s:'The Budget is the big-picture plan — tune category ballparks and income so the surplus line stays positive.', go:"navTo('budget')", lbl:'Budget' },
+    { id:'m2', t:'Edit fixed costs', s:'Costs holds the exact bills Plan uses. Update amounts that changed, add new ones, remove cancelled ones.', go:"goToCosts()", lbl:'Costs' },
+    { id:'m3', t:'Review your goals', s:'Tap each goal to set green / yellow / red. These feed the Report Card.', go:"goToGoals()", lbl:'Goals' },
+    { id:'m4', t:'Update debt balances', s:'Enter each loan\'s current balance from your statement. Linked projects update automatically.', go:"goToDebt()", lbl:'Debt' },
+    { id:'m5', t:'Log investments', s:'Add a check-in with each account\'s balance, plus any contributions or withdrawals since last month.', go:"goToInvest()", lbl:'Invest' },
+  ]},
+];
+let howtoOpen = null;
+function toggleHowtoTip(id) { howtoOpen = howtoOpen === id ? null : id; renderHowTo(); }
+function renderHowTo() {
+  const sec = (title, color, right, inner) => `<div class="section"><div class="sec-head"><div class="sec-head-left"><div class="sec-dot" style="background:${color}"></div><span class="sec-label">${title}</span></div><span class="sec-right">${right}</span></div><div class="sec-body">${inner}</div></div>`;
+  let html = HOWTO.map(g => {
+    const rows = g.items.map(it => {
+      const open = howtoOpen === it.id;
+      return `<div class="todo-row${open ? ' open' : ''}" onclick="toggleHowtoTip('${it.id}')">
+        <div class="goal-ibtn" aria-label="More">i</div>
+        <div class="todo-t" style="min-width:0;">${it.t}</div>
+        <span class="todo-go" onclick="event.stopPropagation();${it.go}">${it.lbl} ›</span></div>
+        <div class="rc-pop${open ? ' open' : ''}" style="background:transparent;"><div class="rc-pop-in" style="margin-top:0;"><div class="rc-pop-p">${it.s}</div></div></div>`;
+    }).join('');
+    return sec(g.title, g.color, g.items.length + ' to-do' + (g.items.length === 1 ? '' : 's'), `<div class="setup-card" style="padding:0;margin:0;">${rows}</div>`);
+  }).join('');
+  const card = (icon, title, desc) => `<div class="about-card"><div class="about-icon">${icon}</div><div class="about-info"><div class="about-title">${title}</div><div class="about-desc">${desc}</div></div></div>`;
+  html += sec('Budget vs Fixed Costs', 'var(--blue)', '', `
+    ${card('📊', 'Budget = overall planning', 'Monthly ballparks by category, including things that aren\'t bills (groceries, gas, fun money). Use it to make sure income covers everything with room to save.')}
+    ${card('🏠', 'Fixed Costs = exact', 'The real amount that leaves your account on its due day. Plan uses these to figure out each paycheck\'s standings.')}
+    <div class="setup-note" style="margin:0;">They can differ on purpose — e.g. the budget's mortgage line may include extra principal, or utilities may be a year-round average while this month's bill is lower.</div>`);
+  html += sec('Getting Started', 'var(--sub)', '', `
+    ${card('📝', 'New here?', 'Run the Setup Questionnaire (More › Setup Questionnaire). It walks through paychecks, fixed costs, budget, debt, investments, projects and goals, then fills every page at once.')}
+    ${card('📅', 'Paychecks that differ', 'On Paycheck Schedule, tap the Pay Plan to set Paycheck 1, 2 and 3 (the extra one, twice a year) and add date rules for a raise or a stretch of different pay — all in one screen. Plan uses these automatically.')}
+    ${card('💾', 'Back up', 'Your data lives only on this device. Export a backup from Backup & Transfer every couple of weeks.')}`);
+  document.getElementById('howtoBody').innerHTML = html;
+  initCollapsibles();
 }
 
 // ══════════════════════════════════════
@@ -5192,29 +6398,32 @@ function renderHome() {
   const weekTotal = week.reduce((t, x) => t + x.b.amt, 0);
   const billsHtml = `<div class="home-card" onclick="navTo('expense')">
       <div class="home-card-hdr"><span>Bills this week</span><span>${week.length ? fmtD(weekTotal) : ''}</span></div>
-      ${week.length ? week.map(({ b, d }) => {
+      <div class="hb-list">${week.length ? week.map(({ b, d }) => {
         const done = curIds.has(b.id) && !!billsPaid[b.id];
         return `<div class="hb-row${done ? ' done' : ''}">
           <span class="hb-date">${d.toLocaleDateString('en-US', { weekday:'short' })} ${d.getDate()}</span>
           <span class="hb-name">${esc(b.name)}</span>
           <span>${b.category ? catPill(b.category, catColor(b.category)) : ''}</span>
           <span class="hb-amt">${fmtD(b.amt)}</span></div>`;
-      }).join('') : '<div style="font-family:var(--mono);font-size:11px;color:var(--sub2);padding:4px 0;">Nothing due in the next 7 days</div>'}
+      }).join('') : '<div style="font-family:var(--mono);font-size:11px;color:var(--sub2);padding:4px 0;">Nothing due in the next 7 days</div>'}</div>
     </div>`;
 
   document.getElementById('homeCards').innerHTML = billsHtml;
 
   const goalsOn = (goalsList || []).filter(g => g.status === 'green').length;
+  const invNow = invGroup(getInv().funds.map(f => f.id));
   const tiles = [
+    ['📊', 'Budget',        'Your monthly plan',                                       "navTo('budget')",   'var(--yellow)'],
     ['📋', 'Plan',          'This pay period',                                         "navTo('expense')",  'var(--green)'],
     ['🧩', 'Projects',      PROJ.projects.length + ' project' + (PROJ.projects.length === 1 ? '' : 's'), "navTo('projects')", 'var(--blue)'],
+    ['📈', 'Investments',   getInv().funds.length ? fmt(invNow.current || 0) + ' total' : 'Add an account', "navTo('investments')", '#b48cf5'],
     ['🏠', 'Costs',         ALL_BILLS.length + ' monthly bills',                        "navTo('monthly')",  'var(--blue)'],
-    ['📊', 'Budget',        'Your monthly plan',                                       "navTo('budget')",   'var(--yellow)'],
     ['🎯', 'Goals',         goalsOn + ' of ' + (goalsList || []).length + ' on track', 'goToGoals()',       'var(--green)'],
     ['💳', 'Debt',          getDebts().debts.length + ' loan' + (getDebts().debts.length === 1 ? '' : 's'), 'goToDebt()', 'var(--red)'],
     ['🛡️', 'Emergency Fund', 'Milestones',                                             'goToEF()',          'var(--green)'],
     ['📅', 'Paychecks',     'Next: ' + p1.toLocaleDateString('en-US', { month:'short', day:'numeric' }), 'goToSchedule()', 'var(--yellow)'],
-    ['🧾', 'Report Card',   'See your grades',                                         'goToReport()',      '#20c8b4'],
+    ['🧾', 'Report Card',   'See your grades',                                         'goToReport()',      'var(--teal)'],
+    ['📖', 'How To',        'Daily · weekly · monthly',                                'goToHowTo()',       'var(--blue)'],
     ['💾', 'Backup',        localStorage.getItem('mww_last_backup') ? 'Backed up' : 'No backup yet', 'goToBackup()', 'var(--sub)'],
   ];
   document.getElementById('homeGrid').innerHTML = tiles.map(([i, n, sub, js, c]) =>
@@ -5226,7 +6435,7 @@ function renderHome() {
 // ══════════════════════════════════════
 const GRADE_SCALE = [[93,'A'],[90,'A-'],[87,'B+'],[83,'B'],[80,'B-'],[77,'C+'],[73,'C'],[70,'C-'],[67,'D+'],[63,'D'],[60,'D-'],[0,'F']];
 function toLetter(sc) { for (const [m, l] of GRADE_SCALE) if (sc >= m) return l; return 'F'; }
-function letterColor(l) { return { A:'var(--green)', B:'var(--blue)', C:'var(--yellow)', D:'#f09640', F:'var(--red)' }[l[0]]; }
+function letterColor(l) { return { A:'var(--green)', B:'var(--blue)', C:'var(--yellow)', D:'var(--orange)', F:'var(--red)' }[l[0]]; }
 function interp(x, pts) {
   if (x <= pts[0][0]) return pts[0][1];
   for (let i = 1; i < pts.length; i++) {
@@ -5250,10 +6459,10 @@ function planStandings() {
   const cur = getBillsForPeriod(p0, p1);
   const shortExp = p2 ? totalBills(getBillsForPeriod(p1, p2)) : 0;
   const longExp  = p3 ? totalBills(getBillsForPeriod(p2, p3)) : 0;
-  const base = bankBalance !== null ? bankBalance : PAYCHECK;
+  const base = bankBalance !== null ? bankBalance : payFor(p0);
   const current = base + adjTotal() - cur.filter(b => !billsPaid[b.id]).reduce((t, b) => t + b.amt, 0);
-  const short = current + PAYCHECK - shortExp + shortAdjTotal();
-  const long  = short + PAYCHECK - longExp + longAdjTotal();
+  const short = current + payFor(p1) - shortExp + shortAdjTotal();
+  const long  = short + payFor(p2) - longExp + longAdjTotal();
   return { current, short, long, p0, cur };
 }
 
@@ -5452,7 +6661,7 @@ function renderReport() {
   });
   const wrap = document.createElement('div');
   wrap.appendChild(t.tbl);
-  html += `<div class="section" style="margin:0 0 12px;"><div class="sec-head"><div class="sec-head-left"><div class="sec-dot" style="background:#20c8b4"></div><span class="sec-label">Grades</span></div>
+  html += `<div class="section" style="margin:0 0 12px;"><div class="sec-head"><div class="sec-head-left"><div class="sec-dot" style="background:var(--teal)"></div><span class="sec-label">Grades</span></div>
            <span class="sec-right">weight</span></div><div class="sec-body">${wrap.innerHTML}</div></div>`;
 
   // scale + weights
@@ -5729,6 +6938,87 @@ document.querySelectorAll('.page').forEach(pg => {
   row.appendChild(right);
 });
 initCollapsibles();
+
+// Text that doesn't fit swipes sideways in place; a soft fade on the right shows there's more
+const OVF_SEL = '.ctbl-name, .ctbl-co, .goal-r .goal-text, .ctbl-cat, .proj-sub, .hb-name, .rc-tip, .xs';
+function markOverflow() {
+  document.querySelectorAll('.page.active ' + OVF_SEL.split(', ').join(', .page.active ')).forEach(el => {
+    el.classList.toggle('ovf', el.scrollWidth > el.clientWidth + 1 && el.scrollLeft + el.clientWidth < el.scrollWidth - 2);
+  });
+}
+let ovfT = null;
+new MutationObserver(muts => {
+  if (muts.every(m => m.type === 'attributes' && !m.target.classList.contains('page'))) return; // only page switches + re-renders
+  clearTimeout(ovfT); ovfT = setTimeout(markOverflow, 60);
+})
+  .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+document.addEventListener('scroll', e => {
+  const el = e.target;
+  if (el && el.classList && el.matches && el.matches(OVF_SEL))
+    el.classList.toggle('ovf', el.scrollLeft + el.clientWidth < el.scrollWidth - 2);
+}, true);
+window.addEventListener('resize', () => { clearTimeout(ovfT); ovfT = setTimeout(markOverflow, 100); });
+markOverflow();
+
+
+// ══════════════════════════════════════
+// HIDE NUMBERS (Settings › Privacy)
+// Every $ amount and % on screen is swapped for dots; the real text comes back when turned off.
+// ══════════════════════════════════════
+let hideNums = localStorage.getItem('mww_hide_nums') === '1';
+const NUM_RE  = /[-+−]?\$\s?[\d,]+(?:\.\d+)?|[-+]?\d[\d,]*(?:\.\d+)?\s?%/g;
+const NUM_HAS = /\$\s?\d|\d\s?%/;
+const maskMap = new WeakMap();
+function maskText(t) {
+  const v = t.nodeValue;
+  if (!v || !NUM_HAS.test(v)) return;
+  const p = t.parentElement;
+  if (!p || p.closest('script,style,textarea,[data-nomask]')) return;
+  const m = v.replace(NUM_RE, x => x.includes('%') ? '••%' : '$•••');
+  if (m === v) return;
+  maskMap.set(t, { orig: v, masked: m });
+  t.nodeValue = m;
+}
+function maskTree(root) {
+  if (root.nodeType === 3) { maskText(root); return; }
+  if (root.nodeType !== 1) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const list = []; while (w.nextNode()) list.push(w.currentNode);
+  list.forEach(maskText);
+}
+function unmaskTree(root) {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) {
+    const t = w.currentNode, r = maskMap.get(t);
+    if (r && t.nodeValue === r.masked) t.nodeValue = r.orig;
+    maskMap.delete(t);
+  }
+}
+new MutationObserver(muts => {
+  if (!hideNums) return;
+  muts.forEach(m => {
+    if (m.type === 'characterData') { const r = maskMap.get(m.target); if (!r || m.target.nodeValue !== r.masked) maskText(m.target); }
+    else m.addedNodes.forEach(maskTree);
+  });
+}).observe(document.body, { childList: true, subtree: true, characterData: true });
+function applyHideNums() {
+  document.documentElement.classList.toggle('hide-nums', hideNums);
+  if (hideNums) maskTree(document.body); else unmaskTree(document.body);
+}
+function setHousehold(on) {
+  const h = getHousehold();
+  h.on = on; saveHousehold(h);
+  applySettingsUI(); renderExpensePage();
+  if (on && !h.sources.length) { showToast('Opening Pay Plan to add income'); setTimeout(() => { goToSchedule(); openPayEditor(); }, 400); }
+  else showToast(on ? '👥 Household on' : '👤 Just me');
+}
+function toggleHideNums() {
+  hideNums = !hideNums;
+  localStorage.setItem('mww_hide_nums', hideNums ? '1' : '0');
+  applyHideNums(); applySettingsUI();
+  showToast(hideNums ? '🙈 Numbers hidden' : '👁 Numbers showing');
+}
+applyHideNums();
 
 // Confirm a just-finished import
 (function () {
