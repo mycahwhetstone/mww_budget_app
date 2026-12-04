@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>MWW Budget</title>
+<title>Mycah's Budget App</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Budget">
@@ -896,6 +896,8 @@ html.hide-nums input[type=number], html.hide-nums .budget-row-val input { -webki
      LEDGER GATE (Supabase sign-in) — styles + pre-render lock
 ══════════════════════════════════════ -->
 <style id="mwwStickyCss">
+.page > .hdr { position: sticky; top: 0; z-index: 70; box-shadow: 0 4px 24px rgba(0,0,0,0.4); }
+html.light .page > .hdr { box-shadow: 0 3px 12px rgba(15,20,35,0.12); }
 /* Every page: a section's header stays pinned (just under the page's own pinned top, if it has one)
    until the next section's header pushes it away — the same behavior as the Budget page. */
 .page .section > .sec-head { position: sticky; top: var(--sec-top, 0px); z-index: 55; box-shadow: 0 2px 12px rgba(0,0,0,0.25); }
@@ -7077,7 +7079,7 @@ function fitTables() {
 (function () {
   const setTop = el => { const pg = el.closest('.page'); if (pg && el.offsetHeight) pg.style.setProperty('--sec-top', el.offsetHeight + 'px'); };
   const ro = new ResizeObserver(es => es.forEach(e => setTop(e.target)));
-  document.querySelectorAll('.page').forEach(pg => { const top = pg.querySelector('.expense-sticky'); if (top) ro.observe(top); });
+  document.querySelectorAll('.page').forEach(pg => { const top = pg.querySelector('.expense-sticky') || pg.querySelector(':scope > .hdr'); if (top) ro.observe(top); });
 })();
 document.addEventListener('scroll', e => {
   const t = e.target;
@@ -7434,56 +7436,64 @@ applyHideNums();
     if (canEdit(cur.role)) startAutosave();
     renderSettingsSave();
   }
-  function renderBar() {
-    var edit = canEdit(cur.role);
-    barEl.innerHTML = '<div class="mwwg-bar">' +
-      (edit ? '<span class="mwwg-status" id="mwwgStatus"></span>' : '') +
-      '<button class="mwwg-btn mwwg-sm" id="mwwgBarOut">Sign out</button>' +
-      '</div><div class="mwwg-note" id="mwwgNote"></div>';
-    $('mwwgBarOut').onclick = function () { signOut(); };
-    if (edit) {
-      $('mwwgStatus').onclick = function () {
-        if (status === 'conflict') showConflict();
-        else if (status === 'error') { retryAt = 0; tick(true); }
-      };
-      setStatus(isDirty() ? 'pending' : 'saved');
-    }
+  // Nothing sits above the pages: saving status and Sign out live in Settings › Account.
+  // #mwwBar stays as an invisible host for the "someone else saved" dialog.
+  function renderBar() { barEl.innerHTML = ''; }
+  // Messages (offline, couldn't load) show as a toast and stay under the status in Settings
+  function note(text) {
+    var el = $('mwwgSetNote'); if (el) el.textContent = text || '';
+    if (text && typeof showToast === 'function') showToast(text.length > 60 ? text.slice(0, 57) + '…' : text);
   }
-  function note(text) { var el = $('mwwgNote'); if (el) el.textContent = text || ''; }
 
   // ── Autosave ──
   // Saves a few seconds after editing stops (or after a minute of steady editing), at most once every 20 seconds,
   // and only when the budget differs from the last save. Each save is one new versions row, the same as Save was.
   var QUIET_MS = 6000, MAX_WAIT_MS = 60000, MIN_GAP_MS = 20000, RETRY_MS = 30000;
   var status = 'saved', autoPaused = false, lastSeen = null, changedAt = 0, dirtySince = 0, lastSaveAt = 0, retryAt = 0, autoTimer = null;
-  var STATUS_TEXT = { saved: 'All changes saved', pending: 'Unsaved changes', saving: 'Saving…',
+  var STATUS_TEXT = { saved: 'All changes saved', pending: 'Unsaved changes — saving shortly', saving: 'Saving…',
     error: 'Couldn’t save — tap to retry', conflict: 'Not saved — someone else saved. Tap to choose' };
   function setStatus(st) {
+    var was = status;
     status = st;
     var warn = st === 'error' || st === 'conflict';
-    var el = $('mwwgStatus');
-    if (el) { el.textContent = STATUS_TEXT[st]; el.className = 'mwwg-status' + (warn ? ' warn' : ''); }
+    if (st === 'error' && was !== 'error' && typeof showToast === 'function') showToast('Couldn’t save — see Settings');
     var se = $('mwwgSetStatus');
-    if (se) { se.textContent = STATUS_TEXT[st]; se.style.color = warn ? 'var(--yellow)' : 'var(--sub)'; }
+    if (se) { se.textContent = STATUS_TEXT[st]; se.style.color = warn ? 'var(--yellow)' : 'var(--sub)'; se.style.cursor = warn ? 'pointer' : ''; se.style.textDecoration = warn ? 'underline' : 'none'; }
     var sb2 = $('mwwgSetSaveBtn');
     if (sb2) { sb2.disabled = st === 'saving'; sb2.textContent = st === 'saving' ? 'Saving…' : 'Save now'; }
   }
-  // Settings › Saving: a manual "Save now" next to the same status (owners and editors only)
+  // Settings › Account: saving status + Save now (owners and editors), and Sign out (everyone)
   function renderSettingsSave() {
     var old = $('mwwgSetSave'); if (old) old.remove();
     var pg = document.getElementById('page-settings');
-    if (!pg || !cur || !canEdit(cur.role)) return;
+    if (!pg || !cur) return;
+    var edit = canEdit(cur.role);
     var hdr = pg.querySelector('.hdr');
     var sec = document.createElement('div');
+    var lbl = 'font-family:var(--mono);font-size:10px;color:var(--sub);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;';
     sec.className = 'section'; sec.id = 'mwwgSetSave'; sec.setAttribute('data-nomask', '');
-    sec.innerHTML = '<div class="sec-head"><div class="sec-head-left"><div class="sec-dot" style="background:var(--green)"></div><span class="sec-label">Saving</span></div></div>' +
-      '<div class="sec-body"><div style="display:flex;align-items:center;gap:10px;">' +
-      '<div id="mwwgSetStatus" style="flex:1;min-width:0;font-family:var(--mono);font-size:11px;color:var(--sub);"></div>' +
-      '<button class="sign-btn sp" id="mwwgSetSaveBtn" style="flex:none;padding:10px 18px;">Save now</button></div>' +
-      '<div style="font-family:var(--mono);font-size:9.5px;color:var(--sub2);line-height:1.6;margin-top:8px;">Changes also save on their own a few seconds after you stop editing.</div></div>';
+    sec.innerHTML = '<div class="sec-head"><div class="sec-head-left"><div class="sec-dot" style="background:var(--green)"></div><span class="sec-label">Account</span></div></div>' +
+      '<div class="sec-body">' +
+      (edit ? '<div style="' + lbl + '">Saving</div>' +
+        '<div style="display:flex;align-items:center;gap:10px;">' +
+        '<div id="mwwgSetStatus" style="flex:1;min-width:0;font-family:var(--mono);font-size:11px;color:var(--sub);"></div>' +
+        '<button class="sign-btn sp" id="mwwgSetSaveBtn" style="flex:none;padding:10px 18px;">Save now</button></div>' +
+        '<div id="mwwgSetNote" style="font-family:var(--mono);font-size:9.5px;color:var(--yellow);line-height:1.6;margin-top:6px;"></div>' +
+        '<div style="font-family:var(--mono);font-size:9.5px;color:var(--sub2);line-height:1.6;margin:2px 0 14px;">Changes save on their own a few seconds after you stop editing.</div>' : '') +
+      '<div style="' + lbl + '">Signed in</div>' +
+      '<div style="display:flex;align-items:center;gap:10px;">' +
+      '<div style="flex:1;min-width:0;font-size:13px;color:var(--text2);overflow-wrap:anywhere;">' + esc(user && user.email) + '</div>' +
+      '<button class="sign-btn" id="mwwgSetOut" style="flex:none;padding:10px 18px;">Sign out</button></div></div>';
     if (hdr) hdr.insertAdjacentElement('afterend', sec); else pg.prepend(sec);
-    $('mwwgSetSaveBtn').onclick = saveNow;
-    setStatus(status);
+    $('mwwgSetOut').onclick = function () { signOut(); };
+    if (edit) {
+      $('mwwgSetSaveBtn').onclick = saveNow;
+      $('mwwgSetStatus').onclick = function () {
+        if (status === 'conflict') showConflict();
+        else if (status === 'error') { retryAt = 0; tick(true); }
+      };
+      setStatus(isDirty() ? 'pending' : status);
+    }
   }
   async function saveNow() {
     if (status === 'conflict') return showConflict();
@@ -7565,7 +7575,7 @@ applyHideNums();
       '<button class="mwwg-btn" id="mwwgLoadNew">Load their copy (discard my changes)</button>' +
       '<button class="mwwg-btn mwwg-pri" id="mwwgOnTop">Save my copy on top</button>' +
       '<button class="mwwg-btn" id="mwwgCancel">Cancel</button></div>';
-    barEl.appendChild(box);
+    document.body.appendChild(box);
     $('mwwgCancel').onclick = function () { box.remove(); };
     $('mwwgLoadNew').onclick = function () { box.remove(); loadRevision({ id: cur.id, name: cur.name, role: cur.role }, latest, { skipTabCheck: true }); };
     $('mwwgOnTop').onclick = function () {
