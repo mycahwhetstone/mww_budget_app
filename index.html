@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>MWW Budget</title>
+<title>Mycah's Budget App</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Budget">
@@ -939,10 +939,7 @@ html.light .page .section > .sec-head { box-shadow: 0 3px 12px rgba(15,20,35,0.1
 .inv-p { font-family: var(--mono); font-size: 9.5px; color: var(--sub); margin-top: 2px; white-space: nowrap; }
 .inv-tbl .inv-c { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
 .inv-tbl .ctbl-row, .inv-tbl .ctbl-head, .inv-tbl .ctbl-foot { column-gap: 6px; }
-.inv-tbl .inv-row { row-gap: 4px; padding-top: 9px; padding-bottom: 9px; }
-.inv-tbl .inv-name { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 8px; min-width: 0; }
-.inv-tbl .inv-name .ctbl-name { flex: 0 1 auto; min-width: 0; }
-.inv-tbl .inv-name .inv-p { margin: 0; flex: none; }
+.inv-tbl .dcell { font-size: 12px; }
 </style>
 <style id="mwwIconCss">
 .ic { width: 1em; height: 1em; vertical-align: -0.14em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
@@ -2746,7 +2743,7 @@ function renderPlanBills(body, bills, checkable, periodStart) {
       <div class="ctbl-date${repeat ? ' repeat' : ''}"><span class="ctbl-day">${bill.dueDay}</span></div>
       <div style="min-width:0;">
         <div class="ctbl-name">${bill.autopay ? '<span class="autopay-dot"></span>' : ''}${esc(bill.name)}</div>
-        <div class="ctbl-sub">${bill.company ? `<span class="ctbl-co">${esc(bill.company)}</span>` : ''}${bill.category ? catPill(bill.category, catColor(bill.category)) : ''}</div>
+        <div class="ctbl-sub">${bill.category ? catPill(bill.category, catColor(bill.category)) : ''}${bill.company ? `<span class="ctbl-co">${esc(bill.company)}</span>` : ''}</div>
       </div>
       <div class="ctbl-amt-cell">
         <div class="ctbl-amt">${fmtD(bill.amt)}</div>
@@ -3435,7 +3432,7 @@ function renderBillGroup(bodyId, bills) {
       <div class="ctbl-date${repeat ? ' repeat' : ''}"><span class="ctbl-day">${bill.dueDay}</span></div>
       <div style="min-width:0;">
         <div class="ctbl-name">${bill.autopay ? '<span class="autopay-dot"></span>' : ''}${esc(bill.name)}</div>
-        <div class="ctbl-sub">${bill.company ? `<span class="ctbl-co">${esc(bill.company)}</span>` : ''}${bill.category ? catPill(bill.category, catColor(bill.category)) : ''}</div>
+        <div class="ctbl-sub">${bill.category ? catPill(bill.category, catColor(bill.category)) : ''}${bill.company ? `<span class="ctbl-co">${esc(bill.company)}</span>` : ''}</div>
       </div>
       <div class="ctbl-amt-cell">
         <div class="ctbl-amt">${fmtD(bill.amt)}</div>
@@ -5277,24 +5274,29 @@ function renderInvSummary(cis) {
   const I = getInv(), body = document.getElementById('invSummaryBody');
   if (!I.funds.length) { body.innerHTML = '<div class="ctbl-empty">No accounts yet — tap + Account</div>'; return; }
   const ret = I.funds.filter(f => f.retire);
-  // Fits the screen: every amount always visible; the account name swipes in its cell if it's long. L12M is in the summary above.
-  const cell = (v, base) => `<div class="r inv-c"><div style="color:${invCol(v)};">${v === null ? '—' : fmtD(v)}</div><div class="inv-p">${v === null ? '' : invPct(v, base)}</div></div>`;
-  const vals = st => `<div class="r inv-c"><div style="color:var(--text);font-weight:500;">${fmtD(st.current || 0)}</div><div class="inv-p">in ${fmtD(st.contributed || 0)}</div></div>`
-    + cell(st.itd, st.contributed) + cell(st.ytd, st.contributed);
-  const row = (name, sub, st, color, onclick) => `<div class="ctbl-row inv-row" style="--cat:${invFC(color)};${onclick ? '' : 'cursor:default;'}" ${onclick ? `onclick="${onclick}"` : ''}>
-      <div class="inv-name"><span class="ctbl-name">${esc(name)}</span>${sub ? `<span class="inv-p">${sub}</span>` : ''}</div><div></div>${vals(st)}</div>`;
+  // Account name pinned on the left; Current and YTD on screen; swipe the table sideways for ITD
+  const cell = (v, base) => `<div class="dcell"><div style="color:${invCol(v)};">${v === null ? '—' : fmtD(v)}</div><div class="inv-p">${v === null ? '' : invPct(v, base)}</div></div>`;
+  const vals = st => `<div class="dcell"><div style="color:var(--text);font-weight:500;">${fmtD(st.current || 0)}</div><div class="inv-p">in ${fmtD(st.contributed || 0)}</div></div>`
+    + cell(st.ytd, st.contributed) + cell(st.itd, st.contributed);
+  const row = (name, sub, st, color, onclick) => `<div class="ctbl-row" style="--cat:${invFC(color)};${onclick ? '' : 'cursor:default;'}" ${onclick ? `onclick="${onclick}"` : ''}>
+      <div class="dstick"><div style="min-width:0;"><div class="ctbl-name">${esc(name)}</div>${sub ? `<div class="inv-p" style="text-align:left;">${sub}</div>` : ''}</div></div>${vals(st)}</div>`;
   const tot = invGroup(I.funds.map(f => f.id), cis);
-  const { tbl, rows } = makeTable('minmax(0,1fr) 92px 84px 80px', [{t:'Account'}, {t:'Current', r:1}, {t:'ITD', r:1}, {t:'YTD', r:1}]);
-  tbl.classList.add('inv-tbl');
-  rows.innerHTML = I.funds.map(f => row(f.name, f.retire ? 'Retirement' : '', invFundStats(f.id, cis), f.color, `openFundSheet('${f.id}')`)).join('')
-    + (ret.length ? row('Retirement funds', ret.length + ' accounts', invGroup(ret.map(f => f.id), cis), 'var(--sub)', '') : '');
-  const foot = document.createElement('div');
-  foot.className = 'ctbl-foot';
-  foot.innerHTML = `<div style="color:var(--sub);">Total</div>${vals(tot)}`;
-  tbl.appendChild(foot);
-  body.innerHTML = '';
-  body.appendChild(tbl);
-  body.insertAdjacentHTML('beforeend', '<div style="font-family:var(--mono);font-size:9px;color:var(--sub2);line-height:1.6;margin-top:8px;">“in” = my contributions. ITD = current − my contributions. YTD = growth since the check-in closest to Jan 1. % is of my contributions.</div>');
+  const COLS = '120px 94px 86px 90px';
+  body.innerHTML = `
+    <div class="dhint">swipe for ITD →</div>
+    <div class="ctbl dtbl inv-tbl">
+      <div class="dscroll">
+        <div class="dinner" style="--cols:${COLS};">
+          <div class="ctbl-head"><div class="dstick">Account</div><div class="r">Current</div><div class="r">YTD</div><div class="r">ITD gain</div></div>
+          <div class="ctbl-rows">
+            ${I.funds.map(f => row(f.name, f.retire ? 'Retirement' : '', invFundStats(f.id, cis), f.color, `openFundSheet('${f.id}')`)).join('')}
+            ${ret.length ? row('Retirement funds', ret.length + ' accounts', invGroup(ret.map(f => f.id), cis), 'var(--sub)', '') : ''}
+          </div>
+          <div class="ctbl-foot"><div class="dstick" style="color:var(--sub);">Total</div>${vals(tot)}</div>
+        </div>
+      </div>
+    </div>
+    <div style="font-family:var(--mono);font-size:9px;color:var(--sub2);line-height:1.6;margin-top:8px;">“in” = my contributions. YTD = growth since the check-in closest to Jan 1. ITD = current − my contributions. % is of my contributions.</div>`;
 }
 
 function renderInvContribs() {
