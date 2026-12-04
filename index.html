@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>MWW Budget</title>
+<title>Mycah's Budget App</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Budget">
@@ -896,10 +896,6 @@ html.hide-nums input[type=number], html.hide-nums .budget-row-val input { -webki
      LEDGER GATE (Supabase sign-in) — styles + pre-render lock
 ══════════════════════════════════════ -->
 <style id="mwwStickyCss">
-/* touch: sideways drags on these move the whole column (handled in script); up/down still scrolls the page */
-.ctbl .ctbl-row .ctbl-name, .ctbl .ctbl-row .ctbl-co, .ctbl .ctbl-row .ctbl-cat, .ctbl .ctbl-row .proj-sub, .ctbl .ctbl-row .xs { touch-action: pan-y; }
-/* invisible spacer so every cell in a column swipes the same distance */
-[data-colpad]::after { content: ''; display: inline-block; width: var(--colpad, 0px); height: 1px; }
 #fab { display: none !important; }
 .plan-prog { margin-top: 12px; }
 .plan-prog .prog-bg { height: 6px; }
@@ -7041,26 +7037,9 @@ function fitCandidates(root) {
 }
 function fitTable(tbl) {
   tbl.classList.remove('ctbl-wide', 'at-end'); tbl.style.removeProperty('--tw');
-  tbl.querySelectorAll('[data-colpad]').forEach(el => { el.style.removeProperty('--colpad'); delete el.dataset.colpad; });
   fitCandidates(tbl).forEach(el => {
     if (el.scrollWidth - el.clientWidth <= 1) return;
     if (el.textContent.trim().length >= FIT_WRAP_AT || el.matches('.goal-text, .rc-tip')) el.classList.add('wrapx');
-  });
-  // Give every name / company in a column the same swipe distance, so swiping any row reveals the longest one
-  const cols = {};
-  tbl.querySelectorAll('.ctbl-row').forEach(r => [...r.children].forEach((c, i) => {
-    [c, ...c.querySelectorAll('.ctbl-name, .ctbl-co, .proj-sub, .xs')].forEach(x => {
-      if (x.matches('.ctbl-name, .ctbl-co, .proj-sub, .xs') && x.offsetParent && !x.classList.contains('wrapx')) (cols[i] = cols[i] || []).push(x);
-    });
-  }));
-  const contentW = x => { const r = document.createRange(); r.selectNodeContents(x); return Math.ceil(r.getBoundingClientRect().width); };
-  Object.values(cols).forEach(list => {
-    const need = Math.max(0, ...list.map(x => x.scrollWidth - x.clientWidth));
-    if (need <= 1) return;
-    list.forEach(x => {
-      const pad = x.clientWidth + need - Math.max(contentW(x), x.scrollWidth - (x.scrollWidth > x.clientWidth ? 0 : x.clientWidth - contentW(x)));
-      if (pad > 1) { x.style.setProperty('--colpad', pad + 'px'); x.dataset.colpad = '1'; }
-    });
   });
 }
 function fitTables() {
@@ -7076,71 +7055,6 @@ function fitTables() {
   const ro = new ResizeObserver(es => es.forEach(e => setTop(e.target)));
   document.querySelectorAll('.page').forEach(pg => { const top = pg.querySelector('.expense-sticky') || pg.querySelector(':scope > .hdr'); if (top) ro.observe(top); });
 })();
-// Swiping a name / company / category moves that whole column together, row by row, while the amounts stay put.
-const COL_SWIPE_SEL = '.ctbl-name, .ctbl-co, .ctbl-cat, .proj-sub, .xs';
-const colSynced = new WeakSet();
-document.addEventListener('scroll', e => {
-  const el = e.target;
-  if (!el || !el.matches || !el.matches(COL_SWIPE_SEL)) return;
-  if (colSynced.has(el)) { colSynced.delete(el); return; }      // our own follow-up scroll, not the finger
-  const tbl = el.closest('.ctbl'), cell = el.closest('.ctbl-row > *, .ctbl-head > *, .ctbl-foot > *');
-  if (!tbl || !cell) return;
-  const col = Array.prototype.indexOf.call(cell.parentElement.children, cell);
-  tbl.querySelectorAll('.ctbl-row').forEach(r => {
-    const c = r.children[col]; if (!c) return;
-    [c, ...c.querySelectorAll(COL_SWIPE_SEL)].forEach(x => {
-      if (x === el || !x.matches(COL_SWIPE_SEL)) return;
-      const max = x.scrollWidth - x.clientWidth;
-      if (max <= 0) return;
-      const v = Math.min(el.scrollLeft, max);
-      if (Math.abs(x.scrollLeft - v) < 1) return;
-      colSynced.add(x); x.scrollLeft = v;
-      x.classList.toggle('ovf', v < max - 2);
-    });
-  });
-}, true);
-// Touch: a sideways drag on a name / company / category drives the whole column directly (works the same on
-// iPhone Safari, Android and desktop), instead of each cell scrolling on its own. Up/down drags scroll the page as usual.
-let colDrag = null;
-function colCells(cellEl) {
-  const tbl = cellEl.closest('.ctbl'), row = cellEl.parentElement;
-  if (!tbl || !row || !row.classList.contains('ctbl-row')) return [];
-  const col = Array.prototype.indexOf.call(row.children, cellEl);
-  const out = [];
-  tbl.querySelectorAll('.ctbl-row').forEach(r => {
-    const c = r.children[col]; if (!c) return;
-    [c, ...c.querySelectorAll(COL_SWIPE_SEL)].forEach(x => { if (x.matches(COL_SWIPE_SEL) && x.scrollWidth - x.clientWidth > 1) out.push(x); });
-  });
-  return out;
-}
-document.addEventListener('touchstart', e => {
-  colDrag = null;
-  if (e.touches.length !== 1 || !e.target.closest) return;
-  const cellEl = e.target.closest('.ctbl-row > *');
-  if (!cellEl || !cellEl.closest('.ctbl') || cellEl.closest('.dtbl')) return;
-  const list = colCells(cellEl);
-  if (!list.length) return;
-  const t = e.touches[0];
-  colDrag = { x0: t.clientX, y0: t.clientY, list, start: list.map(x => x.scrollLeft), dir: null };
-}, { passive: true });
-document.addEventListener('touchmove', e => {
-  if (!colDrag) return;
-  const t = e.touches[0], dx = t.clientX - colDrag.x0, dy = t.clientY - colDrag.y0;
-  if (!colDrag.dir) {
-    if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
-    colDrag.dir = Math.abs(dx) > Math.abs(dy) ? 'h' : 'v';
-  }
-  if (colDrag.dir !== 'h') return;
-  e.preventDefault();
-  colDrag.list.forEach((x, i) => {
-    const max = x.scrollWidth - x.clientWidth;
-    const v = Math.max(0, Math.min(max, colDrag.start[i] - dx));
-    if (Math.abs(x.scrollLeft - v) >= 1) { colSynced.add(x); x.scrollLeft = v; }
-    x.classList.toggle('ovf', v < max - 2);
-  });
-}, { passive: false });
-document.addEventListener('touchend', () => { colDrag = null; }, { passive: true });
-document.addEventListener('touchcancel', () => { colDrag = null; }, { passive: true });
 document.addEventListener('scroll', e => {
   const t = e.target;
   if (t && t.classList && t.classList.contains('ctbl-wide')) t.classList.toggle('at-end', t.scrollLeft + t.clientWidth >= t.scrollWidth - 2);
