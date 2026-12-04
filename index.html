@@ -884,7 +884,7 @@ html.hide-nums input[type=number], html.hide-nums .budget-row-val input { -webki
 .inv-fund-chip.sp { background: color-mix(in srgb, var(--fc) 18%, transparent) !important; border-color: color-mix(in srgb, var(--fc) 60%, transparent) !important; color: color-mix(in srgb, var(--fc) 55%, var(--text)) !important; }
 
 /* ── HOW TO ── */
-.todo-row { display: grid; grid-template-columns: 22px minmax(0,1fr) auto; gap: 10px; align-items: center; padding: 11px 12px; border-bottom: 1px solid var(--border); cursor: pointer; }
+.todo-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 10px; align-items: center; padding: 11px 12px; border-bottom: 1px solid var(--border); cursor: pointer; }
 .todo-row.open { border-bottom: none; }
 .todo-row.open .goal-ibtn { color: var(--blue); border-color: var(--blue); }
 .setup-card > .todo-row:nth-last-child(2):not(.open), .setup-card > .rc-pop:last-child { border-bottom: none; }
@@ -892,8 +892,117 @@ html.hide-nums input[type=number], html.hide-nums .budget-row-val input { -webki
 .todo-s { font-size: 11px; color: var(--sub); margin-top: 2px; line-height: 1.45; }
 .todo-go { font-family: var(--mono); font-size: 10px; color: var(--blue); padding: 4px 8px; border: 1px solid var(--border2); border-radius: 6px; background: var(--s2); white-space: nowrap; }
 </style>
+<!-- ══════════════════════════════════════
+     LEDGER GATE (Supabase sign-in) — styles + pre-render lock
+══════════════════════════════════════ -->
+<style id="mwwStickyCss">
+/* Every page: a section's header stays pinned (just under the page's own pinned top, if it has one)
+   until the next section's header pushes it away — the same behavior as the Budget page. */
+.page .section > .sec-head { position: sticky; top: var(--sec-top, 0px); z-index: 55; box-shadow: 0 2px 12px rgba(0,0,0,0.25); }
+html.light .page .section > .sec-head { box-shadow: 0 3px 12px rgba(15,20,35,0.12); }
+</style>
+<style id="mwwFitCss">
+/* Tables wider than the screen scroll sideways; a soft fade on the right shows there's more */
+.ctbl.ctbl-wide { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent); }
+.ctbl.ctbl-wide::-webkit-scrollbar { display: none; }
+.ctbl.ctbl-wide.at-end { -webkit-mask-image: none; mask-image: none; }
+.ctbl.ctbl-wide > .ctbl-head, .ctbl.ctbl-wide > .ctbl-rows, .ctbl.ctbl-wide > .ctbl-foot, .ctbl.ctbl-wide > .ctbl-label { min-width: var(--tw); }
+.wrapx { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; overflow-wrap: anywhere;
+  -webkit-mask-image: none !important; mask-image: none !important; }
+/* Household income: pay methods */
+.hh-sub { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sub); margin: 14px 0 8px; }
+.hh-sub span { text-transform: none; letter-spacing: 0; color: var(--sub2); margin-left: 6px; }
+.hh-item { border: 1px dashed var(--border2); border-radius: 10px; padding: 8px 10px 10px; margin-bottom: 8px; }
+.hh-item-h { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text2); margin-bottom: 8px; }
+.add-btn.hh-add { padding: 9px; font-size: 12px; margin: 0 0 2px; }
+/* Investments: compact account table */
+.inv-p { font-family: var(--mono); font-size: 9.5px; color: var(--sub); margin-top: 2px; white-space: nowrap; }
+.inv-tbl .dcell { font-size: 12px; }
+</style>
+<style id="mwwIconCss">
+.ic { width: 1em; height: 1em; vertical-align: -0.14em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.ni-icon { color: var(--sub); line-height: 1; height: 20px; display: flex; align-items: center; justify-content: center; }
+.ni-icon .ic { width: 20px; height: 20px; }
+.ni.on .ni-icon { color: var(--green); }
+.more-icon { color: var(--text2); display: flex; align-items: center; justify-content: center; }
+.about-icon { color: var(--text2); }
+.home-tile .ti { color: var(--tile, var(--text2)); line-height: 1; }
+.sign-btn .ic { margin-right: 5px; }
+</style>
+<script>
+var MWW_ICON_PATHS = {"budget": "<path d=\"M4 20h16\"/><path d=\"M7 16v-5\"/><path d=\"M12 16V7\"/><path d=\"M17 16v-8\"/>", "plan": "<rect x=\"5.5\" y=\"4.5\" width=\"13\" height=\"16\" rx=\"2\"/><path d=\"M9.5 3.5h5v3h-5z\"/><path d=\"M9 11.5h6M9 15.5h4\"/>", "projects": "<path d=\"M12 3.5 3.5 8 12 12.5 20.5 8z\"/><path d=\"m3.5 12.5 8.5 4.5 8.5-4.5\"/><path d=\"m3.5 16.5 8.5 4.5 8.5-4.5\"/>", "invest": "<path d=\"m3.5 17 5.5-5.5 4 4 7.5-7.5\"/><path d=\"M15 8h5.5v5.5\"/>", "costs": "<path d=\"M4 11 12 4.5l8 6.5\"/><path d=\"M6 9.5V20h12V9.5\"/><path d=\"M10 20v-5h4v5\"/>", "goals": "<circle cx=\"12\" cy=\"12\" r=\"8\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/><circle cx=\"12\" cy=\"12\" r=\"0.6\"/>", "debt": "<rect x=\"3\" y=\"6\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M7 14.5h3\"/>", "shield": "<path d=\"M12 3.5 5 6.5V12c0 4 2.9 6.9 7 8.5 4.1-1.6 7-4.5 7-8.5V6.5z\"/>", "calendar": "<rect x=\"4\" y=\"5.5\" width=\"16\" height=\"14.5\" rx=\"2\"/><path d=\"M4 10h16M8.5 3.5v4M15.5 3.5v4\"/>", "report": "<path d=\"M6.5 3.5h7.5l4 4v13H6.5z\"/><path d=\"M14 3.5v4h4\"/><path d=\"m9.5 13.5 1.8 1.8 3.4-3.6\"/>", "setup": "<path d=\"M4.5 19.5h4l10.5-10.5-4-4L4.5 15.5z\"/><path d=\"m13 7 4 4\"/>", "howto": "<path d=\"M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z\"/><path d=\"M12 6.5V20\"/>", "settings": "<path d=\"M4 7h9M17 7h3M4 17h3M11 17h9\"/><circle cx=\"15\" cy=\"7\" r=\"2\"/><circle cx=\"9\" cy=\"17\" r=\"2\"/>", "home": "<rect x=\"4\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"4\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"13\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/>", "cloud": "<path d=\"M7.5 18.5h9.5a4 4 0 0 0 .4-8 6 6 0 0 0-11.6 1.6 3.3 3.3 0 0 0 1.7 6.4z\"/><path d=\"m9.5 14 2 2 3.5-3.5\"/>", "lock": "<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 10.5V7.5a4 4 0 0 1 8 0v3\"/>", "unlock": "<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 10.5V7.5a4 4 0 0 1 7.7-1.5\"/>", "eye": "<path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "eyeoff": "<path d=\"M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M4 4l16 16\"/>", "user": "<circle cx=\"12\" cy=\"8\" r=\"3.5\"/><path d=\"M5 20c1-3.5 3.8-5 7-5s6 1.5 7 5\"/>", "users": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3.5 19.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5\"/><path d=\"M15.5 5.3a3 3 0 0 1 0 5.4\"/><path d=\"M17.3 14.7c1.6.6 2.7 2.2 3.2 4.8\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"3.8\"/><path d=\"M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4\"/>", "moon": "<path d=\"M19.5 14.5A7.5 7.5 0 1 1 9.5 4.5a6 6 0 0 0 10 10z\"/>", "note": "<path d=\"M6.5 4h8l3 3v13h-11z\"/><path d=\"M9.5 11h5M9.5 14.5h5\"/>"};
+function MWW_ICON(k) { return '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">' + (MWW_ICON_PATHS[k] || '') + '</svg>'; }
+</script>
+<style id="mwwGateCss">
+html:not(.mwwg-open) body > *:not(#mwwGate):not(script) { display: none !important; }
+html.mwwg-open #mwwGate { display: none !important; }
+.mwwg { padding: max(54px, env(safe-area-inset-top)) 20px 40px; min-height: 100vh; background: var(--bg); color: var(--text); font-family: var(--sans); }
+.mwwg h1 { font-size: 21px; font-weight: 600; letter-spacing: -0.4px; margin: 0 0 6px; }
+.mwwg h2 { font-family: var(--mono); font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sub); margin: 26px 0 10px; }
+.mwwg p { font-size: 13px; line-height: 1.55; color: var(--text2); margin: 0 0 12px; }
+.mwwg-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 22px; font-family: var(--mono); font-size: 11px; color: var(--sub); }
+.mwwg-top span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mwwg-in { width: 100%; background: var(--s1); border: 1px solid var(--border2); border-radius: 10px; color: var(--text); font-family: var(--sans); font-size: 16px; padding: 12px 14px; margin: 0 0 10px; outline: none; }
+.mwwg-in:focus { border-color: var(--blue); }
+.mwwg-btn { background: var(--s2); color: var(--text); border: 1px solid var(--border2); border-radius: 10px; font-family: var(--sans); font-size: 14px; font-weight: 500; padding: 11px 14px; cursor: pointer; }
+.mwwg-btn:disabled { opacity: 0.5; cursor: default; }
+.mwwg-pri { background: var(--green); border-color: var(--green); color: #0a0a0a; }
+.mwwg-sm { font-size: 12px; padding: 7px 10px; border-radius: 8px; }
+.mwwg-wide { width: 100%; }
+.mwwg-msg { font-family: var(--mono); font-size: 11px; line-height: 1.6; color: var(--text2); margin-top: 10px; min-height: 1em; }
+.mwwg-msg.err { color: var(--red); }
+.mwwg-msg.ok { color: var(--green); }
+.mwwg-led { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; text-align: left; background: var(--s1); border: 1px solid var(--border); border-radius: 12px; color: var(--text); font-family: var(--sans); font-size: 15px; padding: 14px; margin: 0 0 8px; cursor: pointer; }
+.mwwg-led b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mwwg-role { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sub); border: 1px solid var(--border2); border-radius: 99px; padding: 2px 8px; flex: none; }
+.mwwg-empty { font-size: 13px; color: var(--sub); padding: 14px; border: 1px dashed var(--border2); border-radius: 12px; }
+.mwwg-row { display: flex; gap: 8px; }
+.mwwg-row .mwwg-in { margin: 0; flex: 1; }
+#mwwBar { display: none; }
+html.mwwg-open #mwwBar { display: block; }
+.mwwg-bar { display: flex; align-items: center; justify-content: flex-end; gap: 8px; background: var(--bg2); border-bottom: 2px solid var(--gap); padding: max(10px, env(safe-area-inset-top)) 14px 10px; font-family: var(--sans); color: var(--text); }
+.mwwg-bar-name { flex: 1; min-width: 0; font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mwwg-bar .mwwg-btn { flex: none; }
+.mwwg-status { flex: 1; min-width: 0; font-family: var(--mono); font-size: 11px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mwwg-status.warn { color: var(--yellow); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+#mwwBar .mwwg-note { padding: 0 14px 8px; background: var(--bg2); margin-top: 0; }
+.mwwg-note { font-family: var(--mono); font-size: 10px; line-height: 1.5; color: var(--yellow); margin-top: 8px; }
+.mwwg-note:empty { display: none; }
+.mwwg-modal { position: fixed; inset: 0; z-index: 300; background: rgba(0,0,0,0.65); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.mwwg-card { width: 100%; max-width: 390px; background: var(--s1); border: 1px solid var(--border2); border-radius: 16px; padding: 18px; }
+.mwwg-card h3 { font-size: 16px; font-weight: 600; margin: 0 0 8px; }
+.mwwg-card p { font-size: 13px; line-height: 1.55; color: var(--text2); margin: 0 0 14px; }
+.mwwg-card .mwwg-btn { width: 100%; margin-bottom: 8px; }
+</style>
+<script>
+// Runs before the budget script reads localStorage. Unless this tab has a ledger open AND the working copy
+// in localStorage belongs to that ledger, the leftover budget is deleted so it can't show or be restored.
+(function () {
+  var ss = sessionStorage, ls = localStorage;
+  function j(s) { try { return JSON.parse(s); } catch (e) { return null; } }
+  function wipe() {
+    var ks = [];
+    for (var i = 0; i < ls.length; i++) { var k = ls.key(i); if (k && (k.indexOf('mww_') === 0 || k === 'mwwgate_working')) ks.push(k); }
+    ks.forEach(function (k) { ls.removeItem(k); });
+  }
+  function otherTabAlive(myTab) {
+    var a = j(ls.getItem('mwwgate_alive'));
+    return !!(a && a.tab !== myTab && Date.now() - a.t < 15000);
+  }
+  var tab = Math.random().toString(36).slice(2);
+  var open = ss.getItem('mww_open_ledger_id');
+  var work = j(ls.getItem('mwwgate_working'));
+  var ours = !!(open && work && work.ledgerId === open);
+  if (!ours && !otherTabAlive(tab)) wipe();
+  if (ss.getItem('mwwgate_just_opened')) ls.removeItem('mww_import_toast');
+  window.MWWGateBoot = { tab: tab, wipe: wipe, otherTabAlive: function () { return otherTabAlive(tab); } };
+})();
+</script>
 </head>
 <body>
+<div id="mwwGate" data-nomask><div class="mwwg"><p>Loading…</p></div></div>
+<div id="mwwBar" data-nomask></div>
 
 <!-- ══════════════════════════════════════
      PAGE: BUDGET
@@ -911,7 +1020,7 @@ html.hide-nums input[type=number], html.hide-nums .budget-row-val input { -webki
     <div style="background:var(--bg2);padding:10px 16px 12px;border-bottom:2px solid var(--gap);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
         <div style="font-family:var(--mono);font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--sub);">Monthly Income</div>
-        <div class="budget-inline-val" id="bv-income" onclick="editBudgetInline('income')" style="font-family:var(--mono);font-size:15px;font-weight:500;color:var(--green);cursor:pointer;">$5,428</div>
+        <div class="budget-inline-val" id="bv-income" onclick="editBudgetInline('income')" style="font-family:var(--mono);font-size:15px;font-weight:500;color:var(--green);cursor:pointer;">$0</div>
       </div>
       <div style="height:1px;background:var(--border);margin-bottom:8px;"></div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:8px;">
@@ -1113,22 +1222,13 @@ html.hide-nums input[type=number], html.hide-nums .budget-row-val input { -webki
     </div>
   </div>
 
-  <!-- WEEK 1-2 -->
+  <!-- FIXED COSTS (every bill, by due day) -->
   <div class="section">
     <div class="sec-head sec-head-sticky">
-      <div class="sec-head-left"><div class="sec-dot" style="background:var(--blue)"></div><span class="sec-label">Weeks 1 – 2</span></div>
-      <span class="sec-right" id="week12Total">$0.00</span>
+      <div class="sec-head-left"><div class="sec-dot" style="background:var(--blue)"></div><span class="sec-label">Fixed Costs</span></div>
+      <span class="sec-right" id="fixedCostsTotal">$0.00</span>
     </div>
-    <div class="sec-body" id="week12Body"></div>
-  </div>
-
-  <!-- WEEK 3-4 -->
-  <div class="section">
-    <div class="sec-head sec-head-sticky">
-      <div class="sec-head-left"><div class="sec-dot" style="background:var(--yellow)"></div><span class="sec-label">Weeks 3 – 4</span></div>
-      <span class="sec-right" id="week34Total">$0.00</span>
-    </div>
-    <div class="sec-body" id="week34Body"></div>
+    <div class="sec-body" id="fixedCostsBody"></div>
   </div>
 
   <!-- SUMMARY -->
@@ -1150,7 +1250,7 @@ html.hide-nums input[type=number], html.hide-nums .budget-row-val input { -webki
   <!-- CATEGORY OVERVIEW -->
   <div class="hdr">
     <div class="hdr-row">
-      <div class="hdr-left"><h1>Goals</h1><div class="period">Tap to cycle status · ⓘ for details · long press to reorder</div></div>
+      <div class="hdr-left"><h1>Goals</h1><div class="period">Tap to cycle status · ✎ to edit · long press to reorder</div></div>
       <div style="font-size:22px;cursor:pointer;padding-top:4px;" onclick="navTo(prevPage||'expense')">←</div>
     </div>
   </div>
@@ -1273,7 +1373,7 @@ html.hide-nums input[type=number], html.hide-nums .budget-row-val input { -webki
     <input class="inp" id="goalText" type="text" placeholder="e.g. Pay off car loan" autocomplete="off">
   </div>
   <div class="field">
-    <div class="field-lbl">Details (shown when you tap ⓘ)</div>
+    <div class="field-lbl">Details</div>
     <textarea class="inp" id="goalDetails" rows="3" placeholder="What's in this goal — amounts, accounts, how you'll know it's done"></textarea>
   </div>
   <div style="padding:0 18px;margin-bottom:14px;">
@@ -1334,7 +1434,7 @@ html.hide-nums input[type=number], html.hide-nums .budget-row-val input { -webki
   </div>
   <input class="amt-inp" id="overrideAmt" type="number" inputmode="decimal" placeholder="0.00" min="0" step="0.01">
   <div style="display:flex;gap:8px;padding:0 18px;margin-bottom:16px;">
-    <button class="sign-btn" id="lockBtn" onclick="togglePeriodLock()" style="flex:1;">🔓 Unlocked</button>
+    <button class="sign-btn" id="lockBtn" onclick="togglePeriodLock()" style="flex:1;"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 7.7-1.5"/></svg>Unlocked</button>
   </div>
   <button class="save-btn sg" onclick="savePeriodOverride()">Save Override</button>
 </div>
@@ -1663,40 +1763,6 @@ html.hide-nums input[type=number], html.hide-nums .budget-row-val input { -webki
 </div>
 
 <!-- ══════════════════════════════════════
-     PAGE: BACKUP & TRANSFER
-══════════════════════════════════════ -->
-<div class="page" id="page-backup">
-  <div class="hdr">
-    <div class="hdr-row">
-      <div class="hdr-left"><h1>Backup & Transfer</h1><div class="period">Move your data between devices</div></div>
-      <div style="font-size:22px;cursor:pointer;padding-top:4px;" onclick="navTo(prevPage||'expense')">←</div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="sec-head sec-head-sticky">
-      <div class="sec-head-left"><div class="sec-dot" style="background:var(--yellow)"></div><span class="sec-label">Backup & Transfer</span></div>
-    </div>
-    <div class="sec-body">
-      <div style="font-family:var(--mono);font-size:10px;color:var(--sub);line-height:1.6;margin-bottom:10px;" id="backupStatus">No backup yet on this device</div>
-      <div style="display:flex;gap:8px;margin-bottom:8px;">
-        <button class="sign-btn sp" onclick="exportData()" style="flex:1;">⬆ Export File</button>
-        <button class="sign-btn" onclick="document.getElementById('importFile').click()" style="flex:1;">⬇ Import File</button>
-      </div>
-      <div style="display:flex;gap:8px;">
-        <button class="sign-btn" onclick="copyBackupText()" style="flex:1;">Copy as Text</button>
-        <button class="sign-btn" onclick="openPasteImport()" style="flex:1;">Paste Text</button>
-      </div>
-      <div style="font-family:var(--mono);font-size:9px;color:var(--sub2);line-height:1.6;margin-top:10px;">Import replaces everything on this device with the backup.</div>
-      <div onclick="goToSetup()" style="margin-top:12px;padding:12px;border:1px dashed var(--border2);border-radius:10px;cursor:pointer;font-size:12px;color:var(--text2);">📝 Starting over, or setting this up for someone else? <span style="color:var(--blue);">Open the Setup Questionnaire ›</span></div>
-      <input type="file" id="importFile" accept=".json,application/json,text/plain" style="display:none;" onchange="importFromFile(this)">
-    </div>
-  </div>
-
-
-</div>
-
-<!-- ══════════════════════════════════════
      PAGE: SETTINGS
 ══════════════════════════════════════ -->
 <div class="page" id="page-settings">
@@ -1718,15 +1784,15 @@ html.hide-nums input[type=number], html.hide-nums .budget-row-val input { -webki
       <div style="margin-bottom:14px;">
         <div style="font-family:var(--mono);font-size:10px;color:var(--sub);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Theme</div>
         <div style="display:flex;gap:8px;">
-          <button class="sign-btn sp" id="themeLight" onclick="setTheme('light')" style="flex:1;">☀️ Light</button>
-          <button class="sign-btn sp" id="themeDark"  onclick="setTheme('dark')"  style="flex:1;">🌙 Dark</button>
+          <button class="sign-btn sp" id="themeLight" onclick="setTheme('light')" style="flex:1;"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4"/></svg>Light</button>
+          <button class="sign-btn sp" id="themeDark"  onclick="setTheme('dark')"  style="flex:1;"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A7.5 7.5 0 1 1 9.5 4.5a6 6 0 0 0 10 10z"/></svg>Dark</button>
         </div>
       </div>
 
       <!-- Privacy -->
       <div style="margin-bottom:14px;">
         <div style="font-family:var(--mono);font-size:10px;color:var(--sub);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Privacy</div>
-        <button class="sign-btn" id="hideNumsBtn" onclick="toggleHideNums()" style="width:100%;">👁 Hide Numbers: Off</button>
+        <button class="sign-btn" id="hideNumsBtn" onclick="toggleHideNums()" style="width:100%;"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>Hide Numbers: Off</button>
         <div style="font-family:var(--mono);font-size:9.5px;color:var(--sub2);line-height:1.6;margin-top:6px;">Blanks out every dollar amount and percentage across the app — handy in public or when passing your phone to someone. Stays on until you turn it off here.</div>
       </div>
 
@@ -1734,8 +1800,8 @@ html.hide-nums input[type=number], html.hide-nums .budget-row-val input { -webki
       <div style="margin-bottom:14px;">
         <div style="font-family:var(--mono);font-size:10px;color:var(--sub);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Who's in this budget</div>
         <div style="display:flex;gap:8px;">
-          <button class="sign-btn" id="hhOffBtn" onclick="setHousehold(false)" style="flex:1;">👤 Just me</button>
-          <button class="sign-btn" id="hhOnBtn"  onclick="setHousehold(true)"  style="flex:1;">👥 Household</button>
+          <button class="sign-btn" id="hhOffBtn" onclick="setHousehold(false)" style="flex:1;"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-3.5 3.8-5 7-5s6 1.5 7 5"/></svg>Just me</button>
+          <button class="sign-btn" id="hhOnBtn"  onclick="setHousehold(true)"  style="flex:1;"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19.5c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5"/><path d="M15.5 5.3a3 3 0 0 1 0 5.4"/><path d="M17.3 14.7c1.6.6 2.7 2.2 3.2 4.8"/></svg>Household</button>
         </div>
         <div style="font-family:var(--mono);font-size:9.5px;color:var(--sub2);line-height:1.6;margin-top:6px;" id="hhNote">Household adds other income — a partner's pay, a second job — each on its own schedule. Set it up in Paycheck Schedule › Pay Plan.</div>
       </div>
@@ -1760,101 +1826,94 @@ html.hide-nums input[type=number], html.hide-nums .budget-row-val input { -webki
     </div>
     <div class="sec-body">
       <div class="about-card">
-        <div class="about-icon">🏡</div>
+        <div class="about-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></div>
         <div class="about-info">
           <div class="about-title">Home</div>
           <div class="about-desc">Where the app opens. Where you are in the pay period, plus a tile for every page.</div>
         </div>
       </div>
       <div class="about-card">
-        <div class="about-icon">🧾</div>
+        <div class="about-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7.5l4 4v13H6.5z"/><path d="M14 3.5v4h4"/><path d="m9.5 13.5 1.8 1.8 3.4-3.6"/></svg></div>
         <div class="about-info">
           <div class="about-title">Report Card</div>
           <div class="about-desc">Letter grades weighted toward cash flow, emergency fund and projects, with spending mix, debt load, goals and savings rate behind them. Tap any grade to see how it's figured — graded only on what you've entered, with the scale and weights shown.</div>
         </div>
       </div>
       <div class="about-card">
-        <div class="about-icon">📊</div>
+        <div class="about-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-5"/><path d="M12 16V7"/><path d="M17 16v-8"/></svg></div>
         <div class="about-info">
           <div class="about-title">Budget</div>
           <div class="about-desc">Monthly income overview. Set your expected income, essential, discretionary, and saving targets. Track recommended vs actual spending percentages and manage upcoming savings funds.</div>
         </div>
       </div>
       <div class="about-card">
-        <div class="about-icon">📋</div>
+        <div class="about-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4.5" width="13" height="16" rx="2"/><path d="M9.5 3.5h5v3h-5z"/><path d="M9 11.5h6M9 15.5h4"/></svg></div>
         <div class="about-info">
           <div class="about-title">Expense Planning</div>
           <div class="about-desc">Your biweekly paycheck tracker. Set your bank balance, check off bills as you pay them, and see your Current, Short, and Long term standings update in real time. Add adjustments for CC payments, upcoming income, or one-off expenses.</div>
         </div>
       </div>
       <div class="about-card">
-        <div class="about-icon">🏠</div>
+        <div class="about-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4.5l8 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></div>
         <div class="about-info">
           <div class="about-title">Costs (More menu)</div>
           <div class="about-desc">Your fixed costs — the exact bills. Every bill lives here — name, company, due date, amount, pay method, autopay, and essential status. Edits here automatically update Expense Planning. Includes a summary breakdown by pay method, priority, and week.</div>
         </div>
       </div>
       <div class="about-card">
-        <div class="about-icon">🧩</div>
+        <div class="about-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 3.5 8 12 12.5 20.5 8z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5"/><path d="m3.5 16.5 8.5 4.5 8.5-4.5"/></svg></div>
         <div class="about-info">
           <div class="about-title">Projects</div>
           <div class="about-desc">Your prioritized savings plan. Set a planned surplus per paycheck, list projects with a budget ballpark, and log payments in Pay History. Remaining, paychecks-to, weeks-to and ETA update automatically. Track potential accelerators like bonuses or refunds.</div>
         </div>
       </div>
       <div class="about-card">
-        <div class="about-icon">🎯</div>
+        <div class="about-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6"/></svg></div>
         <div class="about-info">
           <div class="about-title">Goals</div>
-          <div class="about-desc">Track your financial goals across three tiers — Must-Do, Good to Have, and Nice to Have. Tap any goal to cycle its status (green/yellow/red); tap ⓘ to see what's in it. Long press to reorder. Add new goals with a tier, category and details.</div>
+          <div class="about-desc">Track your financial goals across three tiers — Must-Do, Good to Have, and Nice to Have. Tap any goal to cycle its status (green/yellow/red); tap ✎ to see what's in it. Long press to reorder. Add new goals with a tier, category and details.</div>
         </div>
       </div>
       <div class="about-card">
-        <div class="about-icon">📅</div>
+        <div class="about-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></div>
         <div class="about-info">
           <div class="about-title">Paycheck Schedule</div>
           <div class="about-desc">Your full biweekly pay calendar. The Pay Plan at the top holds everything in one place: Paycheck 1 (covers bills due on the 1st), Paycheck 2 (covers mid-month bills), Paycheck 3 (an extra mid-month paycheck before Paycheck 1 comes around again, about twice a year, marked ★), and date rules for raises or stretches of different pay. Tap any paycheck in the list to change just that one. In Household mode (Settings) the Pay Plan also holds everyone else's income — each source on its own schedule, added to the pay period it lands in. Plan's standings use these amounts.</div>
         </div>
       </div>
       <div class="about-card">
-        <div class="about-icon">📈</div>
+        <div class="about-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 17 5.5-5.5 4 4 7.5-7.5"/><path d="M15 8h5.5v5.5"/></svg></div>
         <div class="about-info">
           <div class="about-title">Investments</div>
           <div class="about-desc">Every account's current balance, your contributions, and growth — ITD, YTD and last 12 months — with Total and Retirement Funds roll-ups. Log contributions as they happen and a check-in of balances about once a month; the Growth Table shows overall and market change between check-ins.</div>
         </div>
       </div>
       <div class="about-card">
-        <div class="about-icon">📖</div>
+        <div class="about-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z"/><path d="M12 6.5V20"/></svg></div>
         <div class="about-info">
           <div class="about-title">How To Use This</div>
           <div class="about-desc">Your daily, weekly and monthly routine — tap any to-do for what it involves, or jump straight to its page — plus how Budget and Fixed Costs differ.</div>
         </div>
       </div>
       <div class="about-card">
-        <div class="about-icon">🛡️</div>
+        <div class="about-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 5 6.5V12c0 4 2.9 6.9 7 8.5 4.1-1.6 7-4.5 7-8.5V6.5z"/></svg></div>
         <div class="about-info">
           <div class="about-title">Essential & Emergency Fund</div>
           <div class="about-desc">Track your emergency fund balance against 1-6 month milestones. See a full category breakdown of essential vs non-essential spending. Tap the balance to update it anytime.</div>
         </div>
       </div>
       <div class="about-card">
-        <div class="about-icon">💳</div>
+        <div class="about-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path d="M7 14.5h3"/></svg></div>
         <div class="about-info">
           <div class="about-title">Debt</div>
           <div class="about-desc">Every loan in one place — loan amount, interest rate, current balance, monthly billed vs. what you pay, and maturity date. A project can take its budget from a debt (Car reads its balance from here).</div>
         </div>
       </div>
       <div class="about-card">
-        <div class="about-icon">📝</div>
+        <div class="about-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5h4l10.5-10.5-4-4L4.5 15.5z"/><path d="m13 7 4 4"/></svg></div>
         <div class="about-info">
           <div class="about-title">Setup Questionnaire</div>
           <div class="about-desc">A step-by-step survey that fills in every page — paychecks, bills, budget, funds, emergency fund, debt, projects and goals. Answers are saved as a separate draft; nothing changes until you choose Apply on the last step.</div>
-        </div>
-      </div>
-      <div class="about-card">
-        <div class="about-icon">💾</div>
-        <div class="about-info">
-          <div class="about-title">Backup & Transfer</div>
-          <div class="about-desc">Your data lives on this device only. Export a backup file (or copy it as text) and import it on another device to move everything over. Importing replaces all data on that device.</div>
         </div>
       </div>
     </div>
@@ -1906,16 +1965,6 @@ html.hide-nums input[type=number], html.hide-nums .budget-row-val input { -webki
     <input class="inp" id="budgetCatName" type="text" placeholder="e.g. Medical, Subscriptions" autocomplete="off">
   </div>
   <button class="save-btn sg" onclick="saveBudgetCategory()">Add Category</button>
-</div>
-
-<!-- PASTE IMPORT SHEET -->
-<div class="sheet" id="sheetPasteImport">
-  <div class="handle"></div>
-  <div class="sheet-hdr"><div class="sheet-title">Paste Backup</div></div>
-  <div class="field">
-    <textarea class="inp" id="pasteImportText" rows="6" placeholder="Paste the backup text here…" autocomplete="off" style="font-family:var(--mono);font-size:11px;resize:none;"></textarea>
-  </div>
-  <button class="save-btn sy" onclick="importFromPaste()">Import Backup</button>
 </div>
 
 <!-- PROJECT SHEET -->
@@ -2042,7 +2091,7 @@ html.hide-nums input[type=number], html.hide-nums .budget-row-val input { -webki
   </div>
   <div class="field">
     <div class="field-lbl">Company</div>
-    <input class="inp" id="billCompany" type="text" placeholder="e.g. Caliber/Newrez" autocomplete="off">
+    <input class="inp" id="billCompany" type="text" placeholder="e.g. your mortgage servicer" autocomplete="off">
   </div>
   <div class="field">
     <div class="field-lbl">Category</div>
@@ -2088,7 +2137,7 @@ html.hide-nums input[type=number], html.hide-nums .budget-row-val input { -webki
     <div class="sheet-title">Emergency Fund Balance</div>
   </div>
   <div style="padding:0 18px;margin-bottom:14px;">
-    <div style="font-family:var(--mono);font-size:11px;color:var(--sub);line-height:1.6;">Enter your current Thrivent Money Market / EF balance.</div>
+    <div style="font-family:var(--mono);font-size:11px;color:var(--sub);line-height:1.6;">Enter your current emergency fund balance.</div>
   </div>
   <input class="amt-inp" id="efAmt" type="number" inputmode="decimal" placeholder="0.00" min="0" step="0.01">
   <button class="save-btn sg" onclick="saveEFBalance()">Update Balance</button>
@@ -2100,53 +2149,48 @@ html.hide-nums input[type=number], html.hide-nums .budget-row-val input { -webki
   <div class="more-handle"></div>
   <div style="max-height:72vh;overflow-y:auto;">
   <div class="more-item" onclick="goToCosts()">
-    <span class="more-icon">🏠</span>
+    <span class="more-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4.5l8 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span>
     <div class="more-info"><div class="more-label">Costs</div><div class="more-sub">Fixed costs — every bill, due date, amount</div></div>
     <span class="more-arrow">›</span>
   </div>
   <div class="more-item" onclick="goToGoals()">
-    <span class="more-icon">🎯</span>
+    <span class="more-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6"/></svg></span>
     <div class="more-info"><div class="more-label">Goals</div><div class="more-sub">Tiered financial goals</div></div>
     <span class="more-arrow">›</span>
   </div>
   <div class="more-item" onclick="goToDebt()">
-    <span class="more-icon">💳</span>
+    <span class="more-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path d="M7 14.5h3"/></svg></span>
     <div class="more-info"><div class="more-label">Debt</div><div class="more-sub">Loans, balances, monthly payments</div></div>
     <span class="more-arrow">›</span>
   </div>
   <div class="more-item" onclick="goToEF()">
-    <span class="more-icon">🛡️</span>
+    <span class="more-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 5 6.5V12c0 4 2.9 6.9 7 8.5 4.1-1.6 7-4.5 7-8.5V6.5z"/></svg></span>
     <div class="more-info"><div class="more-label">Essential & Emergency Fund</div><div class="more-sub">EF balance, milestones, category breakdown</div></div>
     <span class="more-arrow">›</span>
   </div>
   <div class="more-item" onclick="goToSchedule()">
-    <span class="more-icon">📅</span>
+    <span class="more-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span>
     <div class="more-info"><div class="more-label">Paycheck Schedule</div><div class="more-sub">Pay dates, Paycheck 1 / 2, date overrides</div></div>
     <span class="more-arrow">›</span>
   </div>
   <div class="more-item" onclick="goToReport()">
-    <span class="more-icon">🧾</span>
+    <span class="more-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7.5l4 4v13H6.5z"/><path d="M14 3.5v4h4"/><path d="m9.5 13.5 1.8 1.8 3.4-3.6"/></svg></span>
     <div class="more-info"><div class="more-label">Report Card</div><div class="more-sub">How your numbers grade out</div></div>
     <span class="more-arrow">›</span>
   </div>
   <div class="more-item" onclick="goToSetup()">
-    <span class="more-icon">📝</span>
+    <span class="more-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5h4l10.5-10.5-4-4L4.5 15.5z"/><path d="m13 7 4 4"/></svg></span>
     <div class="more-info"><div class="more-label">Setup Questionnaire</div><div class="more-sub">Start over or set this up for someone</div></div>
     <span class="more-arrow">›</span>
   </div>
   <div class="more-item" onclick="goToHowTo()">
-    <span class="more-icon">📖</span>
+    <span class="more-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z"/><path d="M12 6.5V20"/></svg></span>
     <div class="more-info"><div class="more-label">How To Use This</div><div class="more-sub">Daily, weekly and monthly routine</div></div>
     <span class="more-arrow">›</span>
   </div>
   <div class="more-item" onclick="goToSettings()">
-    <span class="more-icon">⚙️</span>
+    <span class="more-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span>
     <div class="more-info"><div class="more-label">Settings</div><div class="more-sub">Theme, text size, about</div></div>
-    <span class="more-arrow">›</span>
-  </div>
-  <div class="more-item" onclick="goToBackup()">
-    <span class="more-icon">💾</span>
-    <div class="more-info"><div class="more-label">Backup & Transfer</div><div class="more-sub">Export, import, move to another device</div></div>
     <span class="more-arrow">›</span>
   </div>
   </div>
@@ -2170,10 +2214,10 @@ html.hide-nums input[type=number], html.hide-nums .budget-row-val input { -webki
 
 <!-- NAV -->
 <nav class="nav">
-  <div class="ni" id="nav-budget" onclick="navTo('budget')"><div class="ni-icon">📊</div><div class="ni-lbl">Budget</div></div>
-  <div class="ni" id="nav-expense" onclick="navTo('expense')"><div class="ni-icon">📋</div><div class="ni-lbl">Plan</div></div>
-  <div class="ni" id="nav-projects" onclick="navTo('projects')"><div class="ni-icon">🧩</div><div class="ni-lbl">Projects</div></div>
-  <div class="ni" id="nav-investments" onclick="navTo('investments')"><div class="ni-icon">📈</div><div class="ni-lbl">Invest</div></div>
+  <div class="ni" id="nav-budget" onclick="navTo('budget')"><div class="ni-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-5"/><path d="M12 16V7"/><path d="M17 16v-8"/></svg></div><div class="ni-lbl">Budget</div></div>
+  <div class="ni" id="nav-expense" onclick="navTo('expense')"><div class="ni-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4.5" width="13" height="16" rx="2"/><path d="M9.5 3.5h5v3h-5z"/><path d="M9 11.5h6M9 15.5h4"/></svg></div><div class="ni-lbl">Plan</div></div>
+  <div class="ni" id="nav-projects" onclick="navTo('projects')"><div class="ni-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 3.5 8 12 12.5 20.5 8z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5"/><path d="m3.5 16.5 8.5 4.5 8.5-4.5"/></svg></div><div class="ni-lbl">Projects</div></div>
+  <div class="ni" id="nav-investments" onclick="navTo('investments')"><div class="ni-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 17 5.5-5.5 4 4 7.5-7.5"/><path d="M15 8h5.5v5.5"/></svg></div><div class="ni-lbl">Invest</div></div>
   <div class="ni" id="nav-more" onclick="openMore()"><div class="ni-icon">⋯</div><div class="ni-lbl">More</div></div>
 </nav>
 <div class="toast" id="toastEl"></div>
@@ -2182,27 +2226,10 @@ html.hide-nums input[type=number], html.hide-nums .budget-row-val input { -webki
 // ══════════════════════════════════════
 // DATA
 // ══════════════════════════════════════
-const PAYCHECK = parseFloat(localStorage.getItem('mww_paycheck')) || 2714.20;
+const PAYCHECK = parseFloat(localStorage.getItem('mww_paycheck')) || 0;
 
 // All bills — dueDay is day of month
-const DEFAULT_BILLS = [
-  { id:'b1',  name:'Mortgage',           company:'Caliber/Newrez',    category:'House',          amt:1800.00, dueDay:1,  method:'SAV', autopay:false, essential:true  },
-  { id:'b2',  name:'Gas',                company:'Centerpoint',       category:'Utilities',       amt:100.00,  dueDay:1,  method:'SAV', autopay:true,  essential:true  },
-  { id:'b3',  name:'Car',                company:'Capital One',       category:'Car',             amt:400.00,  dueDay:3,  method:'SAV', autopay:false, essential:true  },
-  { id:'b4',  name:'Electric',           company:'Duke',              category:'Utilities',       amt:80.00,   dueDay:7,  method:'CHK', autopay:true,  essential:true  },
-  { id:'b5',  name:'Trash',              company:'Waste Management',  category:'Utilities',       amt:32.92,   dueDay:7,  method:'SAV', autopay:true,  essential:true  },
-  { id:'b6',  name:'House/Car Insurance',company:'State Farm',        category:'House',           amt:220.00,  dueDay:7,  method:'CC1', autopay:true,  essential:true  },
-  { id:'b7',  name:'Student Loans',      company:'NelNet',            category:'Student Loans',   amt:575.46,  dueDay:12, method:'SAV', autopay:true,  essential:true  },
-  { id:'b8',  name:'Roth IRA',           company:'Thrivent',          category:'Personal',        amt:650.00,  dueDay:15, method:'CHK', autopay:false, essential:false },
-  { id:'b9',  name:'Planet Fitness',     company:'Planet Fitness',    category:'Personal',        amt:15.00,   dueDay:17, method:'CHK', autopay:true,  essential:false },
-  { id:'b10', name:'PP Food',            company:"Hill's",            category:'Pups',            amt:90.00,   dueDay:17, method:'CC1', autopay:true,  essential:true  },
-  { id:'b11', name:'Water/Sewer',        company:'Town of Brownsburg',category:'Utilities',       amt:60.00,   dueDay:18, method:'CC1', autopay:true,  essential:true  },
-  { id:'b12', name:'Phone Storage',      company:'Apple',             category:'Entertainment',   amt:9.99,    dueDay:21, method:'CC1', autopay:true,  essential:false },
-  { id:'b13', name:'The Athletic',       company:'The Athletic',      category:'Entertainment',   amt:7.99,    dueDay:21, method:'CHK', autopay:true,  essential:false },
-  { id:'b14', name:'YTTV + Phone',       company:'Youtube',           category:'Entertainment',   amt:88.00,   dueDay:27, method:'CHK', autopay:true,  essential:false },
-  { id:'b15', name:'WiFi',               company:"AT&T",              category:'Utilities',       amt:85.00,   dueDay:27, method:'CC1', autopay:true,  essential:true  },
-  { id:'b16', name:'Netflix',            company:'Netflix',           category:'Entertainment',   amt:15.49,   dueDay:28, method:'CC1', autopay:true,  essential:false },
-];
+const DEFAULT_BILLS = [];
 
 function getBills() {
   const raw = localStorage.getItem('mww_bills');
@@ -2331,8 +2358,66 @@ function hhIncome(date, active) {
   if (!active.length) return { total: 0, items: [] };
   const end = new Date(date.getFullYear(), date.getMonth(), date.getDate() + 14, 12);
   const items = [];
-  active.forEach(s => srcPaydays(s, date, end).forEach(d => items.push({ s, d, amt: +s.amt })));
+  active.forEach(s => srcPaydays(s, date, end).forEach(d => items.push({ s, d, amt: hhAmt(s, d) })));
   return { total: items.reduce((t, x) => t + x.amt, 0), items };
+}
+// Which of a source's paychecks this is: every 2 weeks → Paycheck 1 / 2 / 3 (the same rule as yours);
+// twice a month → its first or second payday; weekly or monthly → one amount.
+function hhSlotOf(src, d) {
+  const f = src.freq || 'biweekly';
+  if (f === 'biweekly') return paySlotOf(d);
+  if (f === 'semimonthly') { const last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); return d.getDate() === Math.min(parseInt(src.d1) || 1, last) ? 1 : 2; }
+  return 0;
+}
+function hhSlotLabels(src) {
+  const f = src.freq || 'biweekly';
+  if (f === 'biweekly') return [['p1', 'Paycheck 1 · covers the 1st'], ['p2', 'Paycheck 2 · mid-month'], ['p3', 'Paycheck 3 ★ · the extra one, about twice a year']];
+  if (f === 'semimonthly') { const a = parseInt(src.d1) || 1, b = parseInt(src.d2) || 15; return [['p1', 'Paid on the ' + a + ordinal(a)], ['p2', 'Paid on the ' + b + ordinal(b)]]; }
+  return [];
+}
+// Same priority as your own pay: one-off for that payday › date rule › Paycheck 1 / 2 / 3 › take-home
+function hhAmt(src, d) {
+  const key = ymd(d), ov = src.ov || {};
+  if (numOrNull(ov[key]) !== null) return numOrNull(ov[key]);
+  const slot = hhSlotOf(src, d), k = slot ? 'p' + Math.min(slot, 3) : null;
+  const rule = (src.rules || []).filter(r => r.from && key >= r.from && (!r.to || key <= r.to)).sort((a, b) => b.from.localeCompare(a.from))[0];
+  if (rule) { const v = k && numOrNull(rule[k]) !== null ? numOrNull(rule[k]) : numOrNull(rule.all); if (v !== null) return v; }
+  if (k && numOrNull(src[k]) !== null) return numOrNull(src[k]);
+  return +src.amt;
+}
+// Stored shape for one source (from the editor or the questionnaire): numbers, rules with amounts, one-offs as { date: amount }
+function hhClean(x) {
+  const slots = hhSlotLabels(x).map(([k]) => k);
+  const o = { ...x, name: (x.name || '').trim(), amt: numOrNull(x.amt) };
+  delete o.ovs; delete o.key;
+  ['p1', 'p2', 'p3'].forEach(k => { const v = numOrNull(x[k]); if (slots.includes(k) && v !== null) o[k] = v; else delete o[k]; });
+  o.rules = (x.rules || []).filter(r => r.from).map(r => {
+    const amts = slots.length ? Object.fromEntries(slots.map(k => [k, numOrNull(r[k])])) : { all: numOrNull(r.all) };
+    return { id: r.id || 'r' + Math.random().toString(36).slice(2, 8), from: r.from, to: r.to || '', ...amts };
+  }).filter(r => ['p1', 'p2', 'p3', 'all'].some(k => r[k] !== null && r[k] !== undefined));
+  o.ov = {};
+  (x.ovs || []).forEach(v => { if (v.date && numOrNull(v.amt) !== null) o.ov[v.date] = numOrNull(v.amt); });
+  return o;
+}
+// Pay methods for one household income, shared by the questionnaire and Edit Pay:
+// different amounts per paycheck, date rules, and one-off changes to a single payday.
+// io = { field(sub, label, type, placeholder, full), add(list, objJs), remove(list, j) }
+function hhMethodsHtml(src, io) {
+  const slots = hhSlotLabels(src), rules = src.rules || [], ovs = src.ovs || [];
+  const ruleAmts = j => slots.length
+    ? `<div class="full" style="display:grid;grid-template-columns:repeat(${slots.length},minmax(0,1fr));gap:8px;">${slots.map(([k], n) => io.field(`rules.${j}.${k}`, slots.length === 3 ? 'Paycheck ' + (n + 1) : (n ? '2nd payday' : '1st payday'), 'number', 'same')).join('')}</div>`
+    : io.field(`rules.${j}.all`, 'New take-home', 'number', '0.00', true);
+  return `
+    ${slots.length ? `<div class="hh-sub">Do their paychecks differ? <span>optional · blank = the take-home above</span></div>
+      <div class="setup-grid">${slots.map(([k, l]) => io.field(k, l, 'number', 'Optional', k === 'p3')).join('')}</div>` : ''}
+    <div class="hh-sub">Date rules <span>a raise, or a stretch of different pay</span></div>
+    ${rules.map((r, j) => `<div class="hh-item"><div class="hh-item-h"><span>Rule ${j + 1}</span><span class="setup-x" onclick="${io.remove('rules', j)}">Remove</span></div>
+      <div class="setup-grid">${io.field(`rules.${j}.from`, 'From', 'date')}${io.field(`rules.${j}.to`, 'To · blank = on', 'date')}${ruleAmts(j)}</div></div>`).join('')}
+    <button class="add-btn hh-add" onclick="${io.add('rules', "{id:'r'+Date.now(),from:'',to:'',p1:'',p2:'',p3:'',all:''}")}">+ Add a date rule</button>
+    <div class="hh-sub">One-off changes <span>a single payday that's different</span></div>
+    ${ovs.map((o, j) => `<div class="hh-item"><div class="hh-item-h"><span>Payday ${j + 1}</span><span class="setup-x" onclick="${io.remove('ovs', j)}">Remove</span></div>
+      <div class="setup-grid">${io.field(`ovs.${j}.date`, 'Payday', 'date')}${io.field(`ovs.${j}.amt`, 'Take-home that day', 'number', '0.00')}</div></div>`).join('')}
+    <button class="add-btn hh-add" onclick="${io.add('ovs', "{date:'',amt:''}")}">+ Change one payday</button>`;
 }
 function hhMonthly(sources) { return (sources || hhActive()).reduce((t, s) => t + (parseFloat(s.amt) || 0) * (HH_FREQ[s.freq || 'biweekly'] || HH_FREQ.biweekly).perMo, 0); }
 function hhSchedText(s) {
@@ -2484,7 +2569,7 @@ function loadState() {
 
     if (rolledOver) {
       const n = extraItems.length;
-      showToast('🎉 New pay period started' + (n ? ' · ' + n + ' planned carried in' : ''));
+      showToast('New pay period started' + (n ? ' · ' + n + ' planned carried in' : ''));
     }
   }
 
@@ -2969,7 +3054,7 @@ function renderSchedule() {
     el.onclick = () => openPeriodOverride(dateKey, date, info.amt, info, hh);
     el.innerHTML = `
       <div style="${M}white-space:nowrap;color:var(--text);overflow:hidden;">
-        ${date.toLocaleDateString('en-US', opts)}${isCurrent ? '<span class="pay-badge" style="margin-left:6px;">NOW</span>' : ''}${srcTag}${info.src === 'override' ? '<span style="font-size:9px;color:var(--yellow);margin-left:4px;">✎</span>' : ''}${locks[dateKey] ? '<span style="font-size:9px;margin-left:3px;">🔒</span>' : ''}
+        ${date.toLocaleDateString('en-US', opts)}${isCurrent ? '<span class="pay-badge" style="margin-left:6px;">NOW</span>' : ''}${srcTag}${info.src === 'override' ? '<span style="font-size:9px;color:var(--yellow);margin-left:4px;">✎</span>' : ''}${locks[dateKey] ? '<span style="font-size:10px;margin-left:3px;color:var(--sub);">' + MWW_ICON('lock') + '</span>' : ''}
       </div>
       <div class="r" style="${M}color:var(--green);">+${fmt(pay)}${hh.total ? `<div style="font-size:8px;color:var(--sub);margin-top:2px;white-space:nowrap;" title="${esc(hh.items.map(x => (x.s.name || 'Income') + ' ' + fmtShortDate(x.d)).join(', '))}">+${fmt(hh.total)} other</div>` : ''}</div>
       <div class="r" style="${M}color:var(--red);">-${fmt(owed)}</div>
@@ -3021,7 +3106,15 @@ function openPayEditor() {
     p1: slotAmt(ctx, 'p1').toFixed(2), p2: slotAmt(ctx, 'p2').toFixed(2), p3: slotAmt(ctx, 'p3').toFixed(2),
     rules: ctx.rules.map(r => ({ id: r.id, from: r.from, to: r.to || '',
       p1: v(numOrNull(r.p1) !== null ? r.p1 : r.all), p2: v(numOrNull(r.p2) !== null ? r.p2 : r.all), p3: v(numOrNull(r.p3) !== null ? r.p3 : r.all) })),
-    hh: JSON.parse(JSON.stringify(getHousehold())),
+    hh: (() => {
+      const h = JSON.parse(JSON.stringify(getHousehold()));
+      h.sources.forEach(x => {
+        ['p1', 'p2', 'p3'].forEach(k => { x[k] = v(numOrNull(x[k])); });
+        x.rules = (x.rules || []).map(r => ({ id: r.id, from: r.from || '', to: r.to || '', p1: v(numOrNull(r.p1)), p2: v(numOrNull(r.p2)), p3: v(numOrNull(r.p3)), all: v(numOrNull(r.all)) }));
+        x.ovs = Object.keys(x.ov || {}).sort().map(d => ({ date: d, amt: v(numOrNull(x.ov[d])) }));
+      });
+      return h;
+    })(),
   };
   renderPayEditor();
   openSheetEl('sheetPayEdit');
@@ -3056,7 +3149,7 @@ function renderPayEditor() {
     ${hhEditorHtml()}
     <div class="pe-sec">One-off changes</div>
     <div class="setup-card" style="font-size:12px;color:var(--text2);line-height:1.6;">
-      ${future.length ? `${future.length} upcoming paycheck${future.length > 1 ? 's have' : ' has'} its own amount${future.length - clearable ? ` (${future.length - clearable} locked 🔒)` : ''}.` : 'None yet.'}
+      ${future.length ? `${future.length} upcoming paycheck${future.length > 1 ? 's have' : ' has'} its own amount${future.length - clearable ? ` (${future.length - clearable} locked ${MWW_ICON('lock')})` : ''}.` : 'None yet.'}
       To change just one paycheck, tap it in the schedule.
       ${clearable ? `<button class="sign-btn" style="width:100%;margin-top:10px;" onclick="clearOneOffs()">Clear ${clearable} unlocked one-off${clearable > 1 ? 's' : ''}</button>` : ''}
     </div>`;
@@ -3074,7 +3167,7 @@ function savePayEditor() {
   }
   const hErr = hhValidate(PAYED.hh);
   if (hErr) { showToast(hErr); return; }
-  saveHousehold({ on: PAYED.hh.on, me: (PAYED.hh.me || '').trim(), sources: PAYED.hh.sources.map(x => ({ ...x, name: (x.name || '').trim(), amt: numOrNull(x.amt) })) });
+  saveHousehold({ on: PAYED.hh.on, me: (PAYED.hh.me || '').trim(), sources: PAYED.hh.sources.map(hhClean) });
   localStorage.setItem('mww_pay_slots', JSON.stringify({ p1: a[0], p2: a[1], p3: a[2] }));
   localStorage.setItem('mww_default_pay', String(a[0]));
   localStorage.setItem('mww_pay_rules', JSON.stringify(rules));
@@ -3087,14 +3180,14 @@ function hhEditorHtml() {
     <div class="pe-sec">Household</div>
     <div class="setup-card" style="font-size:12px;color:var(--text2);line-height:1.6;">
       Just you right now. If someone else's pay — or a second job — goes into this budget, add it here and it's counted in each pay period automatically.
-      <button class="sign-btn" style="width:100%;margin-top:10px;" onclick="PAYED.hh.on=true;if(!PAYED.hh.sources.length)hhAddSource();renderPayEditor();">👥 Add household income</button>
+      <button class="sign-btn" style="width:100%;margin-top:10px;" onclick="PAYED.hh.on=true;if(!PAYED.hh.sources.length)hhAddSource();renderPayEditor();">${MWW_ICON('users')}Add household income</button>
     </div>`;
   const f = (i, k, lbl, type, ph) => `<div><div class="field-lbl" style="font-size:9px;margin-bottom:4px;">${lbl}</div><input class="inp" type="${type}" ${type === 'number' ? 'inputmode="decimal" step="0.01" min="0"' : ''} placeholder="${ph || ''}" value="${esc(H.sources[i][k] == null ? '' : H.sources[i][k])}" oninput="PAYED.hh.sources[${i}].${k}=this.value" ${type === 'date' ? 'style="min-height:0;height:40px;"' : ''}></div>`;
   return `
     <div class="pe-sec">Household income <span>other paychecks that go into this budget</span></div>
     <div class="setup-card" style="padding:10px 12px;">
       <div class="field-lbl" style="font-size:9px;margin-bottom:4px;">Your name (whose pay is above)</div>
-      <input class="inp" type="text" placeholder="e.g. Mycah" value="${esc(H.me)}" oninput="PAYED.hh.me=this.value" style="padding:8px 10px;">
+      <input class="inp" type="text" placeholder="e.g. Sam" value="${esc(H.me)}" oninput="PAYED.hh.me=this.value" style="padding:8px 10px;">
     </div>
     ${H.sources.map((s, i) => {
       const fr = s.freq || 'biweekly';
@@ -3111,13 +3204,21 @@ function hhEditorHtml() {
         <div class="setup-chips" style="margin-bottom:10px;">${Object.entries(HH_FREQ).map(([k, v]) =>
           `<button class="sign-btn${fr === k ? ' sp' : ''}" onclick="PAYED.hh.sources[${i}].freq='${k}';renderPayEditor();">${v.lbl}</button>`).join('')}</div>
         ${when}
+        ${(() => {
+          const acc = sub => `PAYED.hh.sources[${i}]` + sub.split('.').map(q => /^\d+$/.test(q) ? `[${q}]` : `.${q}`).join('');
+          return hhMethodsHtml(s, {
+            field: (sub, l, t, ph, full) => `<div class="setup-f${full ? ' full' : ''}"><div class="field-lbl" style="font-size:9px;margin-bottom:4px;">${l}</div><input class="inp" type="${t || 'text'}" ${t === 'number' ? 'inputmode="decimal" step="0.01" min="0"' : ''} placeholder="${ph || ''}" value="${esc(getPath(s, sub) == null ? '' : getPath(s, sub))}" oninput="${acc(sub)}=this.value" ${t === 'date' ? 'style="min-height:0;height:40px;"' : ''}></div>`,
+            add: (list, obj) => `${acc(list)}.push(${obj});renderPayEditor();`,
+            remove: (list, j) => `${acc(list)}.splice(${j},1);renderPayEditor();`,
+          });
+        })()}
         <button class="sign-btn${s.active === false ? '' : ' sp'}" style="width:100%;margin-top:10px;font-size:11px;padding:7px 0;" onclick="PAYED.hh.sources[${i}].active=${s.active === false};renderPayEditor();">${s.active === false ? 'Paused — not counted' : 'Counted in the plan'}</button>
       </div>`;
     }).join('')}
     <button class="add-btn" style="margin-bottom:4px;" onclick="hhAddSource();renderPayEditor();">+ Add income source</button>
     <div class="pe-h" style="margin:2px 2px 0;">Your paychecks set the pay periods. Every other payday is added to the period it lands in, so Plan's standings and the schedule include it. Turn Household off in Settings to go back to just you.</div>`;
 }
-function hhAddSource() { PAYED.hh.sources.push({ id: 'i' + Date.now(), name: '', amt: '', freq: 'biweekly', anchor: '', d1: '', d2: '', active: true }); }
+function hhAddSource() { PAYED.hh.sources.push({ id: 'i' + Date.now(), name: '', amt: '', freq: 'biweekly', anchor: '', d1: '', d2: '', active: true, p1: '', p2: '', p3: '', rules: [], ovs: [] }); }
 function hhValidate(H) {
   for (const [i, s] of H.sources.entries()) {
     const nm = 'Income ' + (i + 1);
@@ -3125,6 +3226,16 @@ function hhValidate(H) {
     if ((s.freq === 'weekly' || s.freq === 'biweekly' || !s.freq) && !s.anchor) return nm + ': pick a recent payday';
     const d = ['d1', 'd2'].map(k => parseInt(s[k]));
     if ((s.freq === 'semimonthly' || s.freq === 'monthly') && d.slice(0, s.freq === 'monthly' ? 1 : 2).some(x => x && (x < 1 || x > 31))) return nm + ': days must be 1–31';
+    const slots = hhSlotLabels(s).map(([k]) => k);
+    for (const [j, r] of (s.rules || []).entries()) {
+      const amts = (slots.length ? slots : ['all']).map(k => numOrNull(r[k]));
+      if (!r.from) return nm + ', rule ' + (j + 1) + ': pick a From date';
+      if (r.to && r.to < r.from) return nm + ', rule ' + (j + 1) + ': To is before From';
+      if (amts.every(x => x === null)) return nm + ', rule ' + (j + 1) + ': enter at least one amount';
+    }
+    for (const [j, o] of (s.ovs || []).entries()) {
+      if (!o.date || numOrNull(o.amt) === null) return nm + ', payday change ' + (j + 1) + ': enter the date and the amount';
+    }
   }
   return null;
 }
@@ -3152,7 +3263,7 @@ function openPeriodOverride(dateKey, date, currentPay, info, hh) {
   const locks     = lsJSON('mww_pay_locks', {});
   const isLocked  = !!locks[dateKey];
   const lockBtn   = document.getElementById('lockBtn');
-  lockBtn.textContent = isLocked ? '🔒 Locked' : '🔓 Unlocked';
+  lockBtn.innerHTML = isLocked ? MWW_ICON('lock') + 'Locked' : MWW_ICON('unlock') + 'Unlocked';
   lockBtn.className   = 'sign-btn' + (isLocked ? ' sp' : '');
   document.getElementById('overrideClearBtn').style.display = overrides[dateKey] !== undefined ? 'block' : 'none';
   openSheetEl('sheetPeriodOverride');
@@ -3166,9 +3277,9 @@ function togglePeriodLock() {
   else delete locks[overrideDateKey];
   localStorage.setItem('mww_pay_locks', JSON.stringify(locks));
   const lockBtn = document.getElementById('lockBtn');
-  lockBtn.textContent = isNowLocked ? '🔒 Locked' : '🔓 Unlocked';
+  lockBtn.innerHTML = isNowLocked ? MWW_ICON('lock') + 'Locked' : MWW_ICON('unlock') + 'Unlocked';
   lockBtn.className   = 'sign-btn' + (isNowLocked ? ' sp' : '');
-  showToast(isNowLocked ? '🔒 Locked — kept when one-offs are cleared' : '🔓 Unlocked');
+  showToast(isNowLocked ? 'Locked — kept when one-offs are cleared' : 'Unlocked');
 }
 function savePeriodOverride() {
   const amt = parseFloat(document.getElementById('overrideAmt').value);
@@ -3249,12 +3360,10 @@ function renderMonthlyPage() {
   const w34Total = w34.reduce((s,b) => s+b.amt, 0);
   const grandTotal = bills.reduce((s,b) => s+b.amt, 0);
 
-  document.getElementById('week12Total').textContent = fmtD(w12Total);
-  document.getElementById('week34Total').textContent = fmtD(w34Total);
+  document.getElementById('fixedCostsTotal').textContent = fmtD(grandTotal);
   document.getElementById('monthlyTotals').textContent = 'Total: ' + fmtD(grandTotal) + ' / mo';
 
-  renderBillGroup('week12Body', w12);
-  renderBillGroup('week34Body', w34);
+  renderBillGroup('fixedCostsBody', bills);
   renderMonthlySummary(bills, grandTotal, w12, w34);
 }
 
@@ -3279,7 +3388,7 @@ function renderBillGroup(bodyId, bills) {
   body.innerHTML = '';
   const sorted = [...bills].sort((a,b) => a.dueDay - b.dueDay || b.amt - a.amt);
   if (!sorted.length) {
-    body.innerHTML = '<div style="font-family:var(--mono);font-size:11px;color:var(--sub2);text-align:center;padding:8px 0;">No bills in these weeks</div>';
+    body.innerHTML = '<div style="font-family:var(--mono);font-size:11px;color:var(--sub2);text-align:center;padding:8px 0;">No fixed costs yet</div>';
     return;
   }
   const max   = Math.max(...sorted.map(b => b.amt));
@@ -3514,7 +3623,7 @@ function getEFMilestones() {
   return [1,2,3,4,5,6].map(n => ({ months: n, target: Math.ceil(ess * n / 100) * 100 }));
 }
 
-let efBalance = localStorage.getItem('mww_ef_balance') !== null ? (parseFloat(localStorage.getItem('mww_ef_balance')) || 0) : 9130.80;
+let efBalance = localStorage.getItem('mww_ef_balance') !== null ? (parseFloat(localStorage.getItem('mww_ef_balance')) || 0) : 0;
 
 function saveEFBalance() {
   const amt = parseFloat(document.getElementById('efAmt').value);
@@ -3731,62 +3840,62 @@ function renderPeriodAdjs() {
 // ══════════════════════════════════════
 const DEFAULT_BUDGET_ESSENTIAL = [
   { group:'House', items:[
-    { id:'mortgage',    lbl:'Mortgage + Escrow (Taxes, Home Ins)', val:2020 },
+    { id:'mortgage',    lbl:'Mortgage + Escrow (Taxes, Home Ins)', val:0 },
     { id:'proptax',     lbl:'Property Taxes',    val:0 },
     { id:'homemaint',   lbl:'Home Maintenance',  val:0 },
     { id:'homeins',     lbl:"Homeowner's Insurance", val:0 },
-    { id:'utilities',   lbl:'Utilities (Electric, Gas, Water, etc.)', val:275 },
-    { id:'internet',    lbl:'Internet/Wi-Fi',    val:85 },
+    { id:'utilities',   lbl:'Utilities (Electric, Gas, Water, etc.)', val:0 },
+    { id:'internet',    lbl:'Internet/Wi-Fi',    val:0 },
   ]},
   { group:'Health Care/Insurance', items:[
     { id:'healthins',   lbl:'Health Insurance',  val:0 },
-    { id:'lifeins',     lbl:'Life Insurance',     val:50 },
+    { id:'lifeins',     lbl:'Life Insurance',     val:0 },
     { id:'disabilityinc',lbl:'Disability Income', val:0 },
     { id:'ltcare',      lbl:'Long-term Care',     val:0 },
     { id:'medicaldrugs',lbl:'Medical/Dental/Drugs',val:0 },
   ]},
   { group:'Transportation', items:[
-    { id:'carpayment',  lbl:'Car Payment',        val:400 },
-    { id:'autoins',     lbl:'Auto Insurance',     val:100 },
-    { id:'gastrans',    lbl:'Gas',                val:50 },
+    { id:'carpayment',  lbl:'Car Payment',        val:0 },
+    { id:'autoins',     lbl:'Auto Insurance',     val:0 },
+    { id:'gastrans',    lbl:'Gas',                val:0 },
     { id:'carmaint',    lbl:'Maintenance',        val:0 },
     { id:'othertrans',  lbl:'Other',              val:0 },
   ]},
   { group:'Personal Loans', items:[
-    { id:'studentloans',lbl:'Student Loans',      val:575.46 },
+    { id:'studentloans',lbl:'Student Loans',      val:0 },
     { id:'ccdebt',      lbl:'Credit Card Debt',   val:0 },
   ]},
   { group:'Household/Personal', items:[
-    { id:'groceries',   lbl:'Groceries',          val:100 },
-    { id:'personalcare',lbl:'Personal Care',      val:50 },
+    { id:'groceries',   lbl:'Groceries',          val:0 },
+    { id:'personalcare',lbl:'Personal Care',      val:0 },
     { id:'profduties',  lbl:'Professional Dues',  val:0 },
-    { id:'cellphone',   lbl:'Cell Phone',         val:50 },
-    { id:'entsubscriptions',lbl:'Entertainment Subscriptions', val:85 },
+    { id:'cellphone',   lbl:'Cell Phone',         val:0 },
+    { id:'entsubscriptions',lbl:'Entertainment Subscriptions', val:0 },
   ]},
   { group:'Children', items:[
     { id:'childcare',   lbl:'Child Care',         val:0 },
     { id:'education',   lbl:'Education',          val:0 },
   ]},
   { group:'Pet Care', items:[
-    { id:'dogfood',     lbl:'Dog Food',           val:100 },
-    { id:'vetvisits',   lbl:'Vet Visits/Meds',    val:67 },
+    { id:'dogfood',     lbl:'Dog Food',           val:0 },
+    { id:'vetvisits',   lbl:'Vet Visits/Meds',    val:0 },
   ]},
 ];
 
 const DEFAULT_BUDGET_DISC = [
-  { id:'restaurants',  lbl:'Restaurants',              val:150 },
+  { id:'restaurants',  lbl:'Restaurants',              val:0 },
   { id:'recreation',   lbl:'Recreation',               val:0   },
   { id:'extracurric',  lbl:'Extracurricular Events',   val:0   },
   { id:'hobbies',      lbl:'Hobbies',                  val:0   },
   { id:'vacation',     lbl:'Vacation/Travel',          val:0   },
-  { id:'gifts',        lbl:'Gift/Contributions',       val:80  },
+  { id:'gifts',        lbl:'Gift/Contributions',       val:0  },
 ];
 
 const DEFAULT_BUDGET_SAVING = [
   { id:'efund',        lbl:'Emergency Fund',           val:0   },
   { id:'college',      lbl:'College Savings',          val:0   },
   { id:'shortmid',     lbl:'Short/Mid-Term Needs',     val:0   },
-  { id:'retirement',   lbl:'Retirement Contributions', val:650 },
+  { id:'retirement',   lbl:'Retirement Contributions', val:0 },
 ];
 
 let BUDGET_ESSENTIAL = JSON.parse(JSON.stringify(DEFAULT_BUDGET_ESSENTIAL));
@@ -3795,8 +3904,8 @@ let BUDGET_SAVING    = JSON.parse(JSON.stringify(DEFAULT_BUDGET_SAVING));
 
 const DEFAULT_FUNDS = [
   { name:'Emergency Fund',   planned:0, current:0 },
-  { name:'Extra Student Loans', planned:0, current:0 },
-  { name:'Floors',           planned:0, current:0 },
+  { name:'',                 planned:0, current:0 },
+  { name:'',                 planned:0, current:0 },
   { name:'',                 planned:0, current:0 },
   { name:'',                 planned:0, current:0 },
   { name:'',                 planned:0, current:0 },
@@ -3820,7 +3929,7 @@ function loadBudget() {
   }
 }
 
-let budgetIncome = 5428;
+let budgetIncome = 0;
 let budgetFunds  = JSON.parse(JSON.stringify(DEFAULT_FUNDS));
 
 function saveBudget() {
@@ -4080,6 +4189,8 @@ function updateBudgetOutlook() {
   const surplus   = budgetIncome - totalExp;
   const inc       = budgetIncome || 1;
 
+  const incEl = document.getElementById('bv-income');
+  if (incEl && !incEl.querySelector('input')) incEl.textContent = fmt(budgetIncome);
   document.getElementById('total-essential').textContent = fmtD(essTotal);
   document.getElementById('total-disc').textContent      = fmtD(discTotal);
   document.getElementById('total-saving').textContent    = fmtD(savTotal);
@@ -4203,7 +4314,7 @@ function applySettingsUI() {
     ? (hn.length ? hn.length + ' other income source' + (hn.length > 1 ? 's' : '') + ' counted · ≈ ' + fmt(hhMonthly(hn)) + '/mo. Edit them in Paycheck Schedule › Pay Plan.' : 'No other income yet — add it in Paycheck Schedule › Pay Plan.')
     : 'Household adds other income — a partner\'s pay, a second job — each on its own schedule. Your saved household income is kept while this is off.';
   const hb = document.getElementById('hideNumsBtn');
-  hb.textContent = hideNums ? '🙈 Hide Numbers: On' : '👁 Hide Numbers: Off';
+  hb.innerHTML = hideNums ? MWW_ICON('eyeoff') + 'Hide Numbers: On' : MWW_ICON('eye') + 'Hide Numbers: Off';
   hb.className = 'sign-btn' + (hideNums ? ' sp' : '');
 }
 
@@ -4287,7 +4398,7 @@ async function copyBackupText() {
   }
 }
 
-function applyBackup(text) {
+function applyBackup(text, opts) {
   let b;
   try { b = JSON.parse(String(text).trim()); } catch (e) { showToast('Not a valid backup'); return; }
   if (!b || b.app !== BACKUP_APP || !b.data || typeof b.data !== 'object') { showToast('Not an MWW Budget backup'); return; }
@@ -4295,7 +4406,7 @@ function applyBackup(text) {
   const when = b.exportedAt
     ? new Date(b.exportedAt).toLocaleString('en-US', {month:'short', day:'numeric', year:'numeric', hour:'numeric', minute:'2-digit'})
     : 'an unknown date';
-  if (!confirm('Replace ALL data on this device with the backup from ' + when + '?\n\nThis can\'t be undone.')) return;
+  if (!(opts && opts.noConfirm) && !confirm('Replace ALL data on this device with the backup from ' + when + '?\n\nThis can\'t be undone.')) return;
 
   mwwKeys().forEach(k => localStorage.removeItem(k));
   Object.entries(b.data).forEach(([k, v]) => {
@@ -4328,7 +4439,7 @@ function setTheme(t) {
   localStorage.setItem('mww_theme', t);
   applyTheme(t);
   applySettingsUI();
-  showToast(t === 'light' ? '☀️ Light mode' : '🌙 Dark mode');
+  showToast(t === 'light' ? 'Light mode' : 'Dark mode');
 }
 
 function applyTheme(t) {
@@ -4431,7 +4542,7 @@ const DEFAULT_GOALS = [
   { id:'g4',  text:'Max Out Roth Every Year',                                            cat:'green',  tier:1, status:'' },
   { id:'g5',  text:'Remove Short Term Debt (0% Int Rate, Payment Plans, Payoff < Year)', cat:'blue',   tier:2, status:'' },
   { id:'g6',  text:'Student Loan Reduction / Extra Payments, Quickly',                   cat:'yellow', tier:2, status:'' },
-  { id:'g7',  text:'$150+ Extra Towards Mortgage / Month',                               cat:'yellow', tier:2, status:'' },
+  { id:'g7',  text:'Extra Towards Mortgage Every Month',                                  cat:'yellow', tier:2, status:'' },
   { id:'g8',  text:'HSA Contributions Monthly',                                          cat:'peach',  tier:2, status:'' },
   { id:'g9',  text:'Investigate Brokerage Accounts',                                     cat:'green',  tier:3, status:'' },
   { id:'g10', text:'Extra to 401k, Ideally Monthly',                                     cat:'peach',  tier:3, status:'' },
@@ -4484,7 +4595,7 @@ function renderGoals() {
       <span style="font-family:var(--mono);font-size:9px;color:var(--sub);">${cfg.desc}</span>`;
     body.appendChild(hdr);
 
-    const { tbl, rows } = makeTable('14px 16px minmax(0,1fr) 22px 28px', null);
+    const { tbl, rows } = makeTable('14px 16px minmax(0,1fr) 28px', null);
     tierGoals.forEach(goal => {
       const i = goalsList.indexOf(goal);
       const cat = goal.cat || 'blue';
@@ -4499,7 +4610,6 @@ function renderGoals() {
           <div class="goal-text">${esc(goal.text)}</div>
           <div style="margin-top:5px;">${catPill(GOAL_CAT_NAMES[cat], CAT_COLORS[cat])}</div>
         </div>
-        <div class="goal-ibtn" onclick="event.stopPropagation();toggleGoalInfo(${i})" aria-label="Goal details">i</div>
         <div class="goal-edit" onclick="event.stopPropagation();openEditGoal(${i})">✎</div>`;
 
       if (!goalsReorderMode) {
@@ -4518,12 +4628,6 @@ function renderGoals() {
         el.addEventListener('drop',      e => { e.preventDefault(); if (dragSrcIdx !== i) { const moved = goalsList.splice(dragSrcIdx,1)[0]; goalsList.splice(i,0,moved); saveGoalsState(); renderGoals(); } });
       }
       rows.appendChild(el);
-      const pop = document.createElement('div');
-      pop.className = 'rc-pop';
-      pop.dataset.gi = i;
-      pop.innerHTML = goalInfoHtml(goal);
-      rows.appendChild(pop);
-      if (goalOpenId === goal.id && !goalsReorderMode) { pop.classList.add('open'); el.classList.add('open'); }
     });
     body.appendChild(tbl);
   });
@@ -4543,7 +4647,7 @@ const DEFAULT_GOAL_DETAILS = {
   g4:  'Contribute the full IRS Roth IRA limit each tax year. Track it under Investments › Contributions with the tax year in Notes.',
   g5:  '0% promos, payment plans and anything that pays off within a year — clear them before they convert or drag on.',
   g6:  'Send extra beyond the billed student-loan payment, ideally every month. Debt shows billed vs. what you pay.',
-  g7:  'Pay at least $150 a month beyond the scheduled mortgage payment, straight to principal.',
+  g7:  'Pay something beyond the scheduled mortgage payment every month, straight to principal.',
   g8:  'Make HSA contributions every month for current and future medical costs.',
   g9:  'Research taxable brokerage accounts — fees, funds, and how much to put in once retirement accounts are on track.',
   g10: 'Contribute to the 401k beyond the match, ideally monthly.',
@@ -4676,28 +4780,7 @@ function deleteGoal() {
 // ══════════════════════════════════════
 // PROJECTS
 // ══════════════════════════════════════
-const DEFAULT_PROJECTS_STATE = {
-  surplus: 2584,
-  projects: [
-    { id:'pj1', name:'Money Market',  ess:true,  saving:true,  budget:5900,  extra:0, notes:'' },
-    { id:'pj2', name:'CDS Taxes',     ess:true,  saving:true,  budget:15932, extra:0, notes:'' },
-    { id:'pj3', name:'Roth Leftover', ess:false, saving:true,  budget:4250,  extra:0, notes:'' },
-    { id:'pj4', name:'Car',           ess:false, saving:false, budget:19793.98, extra:0, notes:'', debtId:'d2' },
-    { id:'pj5', name:'Floors',        ess:false, saving:false, budget:5000,  extra:0, notes:'' },
-  ],
-  history: [
-    ['2026-09-18',2000,'pj2',''], ['2026-10-06',1700,'pj2',''], ['2026-10-14',1200,'pj2',''],
-    ['2026-10-16',2200,'pj2',''], ['2026-10-17',1500,'pj2',''], ['2026-10-28',550,'pj2',''],
-    ['2026-11-03',1230,'pj2',''], ['2026-11-10',1200,'pj2',''], ['2026-11-13',2200,'pj2',''],
-    ['2026-11-17',1267.56,'pj2',''], ['2026-12-11',885,'pj2','WC'],
-    ['2027-01-08',2000,'pj3','WC'], ['2027-02-05',2000,'pj3','WC'],
-  ].map(([date, amt, to, source], i) => ({ id:'h' + (i + 1), date, amt, to, source })),
-  accel: [
-    { id:'a1', date:'2027-03-19', name:'Bonus Payout',         amt:3506, notes:'Depends on White Cap revenue goals. 65% of 5% bonus = $3,506, plan for less' },
-    { id:'a2', date:'2027-04-15', name:'Tax Refund / Surplus', amt:0,    notes:"Hopefully. We'll see, but not banking on it" },
-    { id:'a3', date:'2027-04-16', name:'Extra Paycheck',       amt:2714, notes:'' },
-  ],
-};
+const DEFAULT_PROJECTS_STATE = { surplus: 0, projects: [], history: [], accel: [] };
 
 let PROJ = null;
 function loadProjects() {
@@ -4800,7 +4883,7 @@ function renderProjectPlan(st) {
       <div class="ctbl-num po">${i + 1}</div>
       ${dot}
       <div style="min-width:0;">
-        <div class="ctbl-name">${esc(p.name)}${p.notes ? '<span style="font-size:10px;color:var(--sub);margin-left:5px;">📝</span>' : ''}</div>
+        <div class="ctbl-name">${esc(p.name)}${p.notes ? '<span style="font-size:11px;color:var(--sub);margin-left:5px;">' + MWW_ICON('note') + '</span>' : ''}</div>
         <div class="proj-sub">${tags}<span class="po">${fmt(r.attributed)} / ${fmt(p.budget)}${p.debtId && findDebt(p.debtId) ? ' · debt' : ''}</span></div>
         <div class="ctbl-bar left po" style="margin-top:5px;"><div style="width:${r.pct}%;background:${r.done ? 'var(--green)' : 'var(--blue)'};"></div></div>
       </div>
@@ -4922,12 +5005,7 @@ function renderAccelerators(st) {
 // ══════════════════════════════════════
 // DEBT
 // ══════════════════════════════════════
-const DEFAULT_DEBTS = {
-  debts: [
-    { id:'d1', name:'Mortgage + Escrow', loan:203300.00, rate:6.625, current:190595.29, billed:1712.39, myPay:1865.00, maturity:'2053-04-01', notes:'', asOf:'2026-12-02' },
-    { id:'d2', name:'Car',               loan:23872.42,  rate:4.75,  current:19793.98,  billed:368.95,  myPay:400.00,  maturity:'2032-01-03', notes:'', asOf:'2026-12-02' },
-  ],
-};
+const DEFAULT_DEBTS = { debts: [] };
 let DEBTS = null;
 function getDebts() {
   if (!DEBTS) {
@@ -5096,23 +5174,9 @@ function deleteDebt() {
 // Accounts · contributions · check-ins (Growth Table)
 // Market $ = growth = balance − contributions to date (or the value typed on the check-in)
 // ══════════════════════════════════════
-const INV_SEED = {"dates":["2024-07-09","2024-08-05","2024-09-03","2024-10-02","2024-10-09","2024-11-11","2024-12-17","2024-12-23","2025-01-06","2025-02-06","2025-03-04","2025-04-02","2025-05-05","2025-06-03","2025-07-02","2025-08-15","2025-09-19","2025-10-06","2025-11-04","2025-12-02","2026-01-01","2026-02-02","2026-03-02","2026-04-02","2026-05-01","2026-06-01","2026-07-01","2026-08-03","2026-09-01","2026-10-01","2026-11-02","2026-12-01"],"bal":[[13572.41,15637.97,15703.02,17270.75,8770.75,8812.41,8843.28,8843.28,8876.33,8906.87,10936.07,10973.52,8507.37,6535.03,6557.86,6580.56,6601.81,6625.1,6647.03,6716.0,6937.66,7181.54,7200.22,7889.54,9013.8,9705.08,11535.47,13371.09,15062.53,2002.37,9169.16,15106.57],[10322.72,10078.84,10630.23,10735.03,10750.91,11105.39,11144.64,10824.62,10856.29,11158.96,10736.36,10393.92,10462.3,14054.93,14609.84,15123.76,15495.57,15598.14,15803.28,15781.3,15882.47,16236.29,16448.58,15628.67,16797.69,17448.88,17515.28,17468.31,17781.5,17485.18,17383.61,16938.28],[12294.12,12003.66,12660.35,12785.18,12804.08,13226.26,14747.86,15324.36,16067.97,17107.76,19634.06,19013.49,19138.57,24555.72,26119.31,27671.82,29079.65,29431.26,30207.72,30830.24,31615.22,32942.93,33610.41,34132.14,37303.98,39684.65,40321.87,40003.67,41316.97,41203.57,40729.24,39333.26]],"mkt":[[172.41,237.97,303.02,370.75,370.75,412.41,443.28,443.28,476.33,506.87,536.07,573.52,607.37,635.03,657.86,680.56,701.81,725.1,747.03,766.0,787.66,807.14,825.82,848.14,870.4,894.68,925.07,960.69,1002.13,1010.18,1126.97,1166.82],[348.81,104.93,656.32,761.12,777.0,1131.48,1170.73,850.71,882.38,1185.05,762.45,420.01,488.39,1040.0,1594.91,2108.83,2480.64,2583.21,2788.35,2766.37,2867.54,3221.36,3433.65,2613.74,3782.76,4433.95,4500.35,4453.38,4766.57,4470.25,4368.68,3923.35],[453.45,162.99,819.68,944.51,963.41,1385.59,1447.19,1023.69,1067.3,1527.09,793.39,172.82,297.9,1820.04,2223.63,3196.14,4023.97,4375.58,4572.04,4614.56,4819.54,5567.25,5654.73,4396.46,6918.3,8648.97,8636.19,7667.99,8331.29,8217.89,7743.56,6347.58]],"contribs":[["f1","2024-02-23",9000,""],["f1","2024-05-10",1400,""],["f1","2024-06-10",1000,""],["f1","2024-06-21",2000,""],["f1","2024-07-19",2000,""],["f1","2024-09-13",1000,""],["f1","2024-09-27",500,""],["f1","2024-10-09",-8500,""],["f1","2025-02-21",2000,""],["f1","2025-04-15",-1500,""],["f1","2025-05-02",-1000,""],["f1","2025-05-23",-1000,""],["f1","2025-06-02",-1000,""],["f1","2025-12-02",50,""],["f1","2025-12-28",200,""],["f1","2026-01-20",224.4,""],["f1","2026-03-13",345,""],["f1","2026-03-20",200,""],["f1","2026-03-30",122,""],["f1","2026-04-16",102,""],["f1","2026-04-27",1000,""],["f1","2026-05-05",117,""],["f1","2026-05-29",550,""],["f1","2026-06-16",900,""],["f1","2026-06-26",900,""],["f1","2026-07-10",900,""],["f1","2026-07-24",900,""],["f1","2026-08-07",900,""],["f1","2026-08-21",750,""],["f1","2026-09-09",-15068.21,""],["f1","2026-09-18",2000,""],["f1","2026-10-06",1700,""],["f1","2026-10-14",1200,""],["f1","2026-10-16",2100,""],["f1","2026-10-19",1500,""],["f1","2026-10-28",550,""],["f1","2026-11-03",1230,""],["f1","2026-11-10",1200,""],["f1","2026-11-13",2200,""],["f1","2026-11-17",1267.56,""],["f2","2024-06-01",5661.31,"UofL Rollover"],["f2","2024-06-01",4312.6,"JDFINL Rollover"],["f2","2025-05-20",3041.02,"Lids Rollover"],["f3","2024-04-15",3000,"2023 Tax Year"],["f3","2024-04-15",3500,"2023 Tax Year"],["f3","2024-06-01",5340.67,"JDFINL Rollover"],["f3","2025-03-04",7000,"2024 Tax Year"],["f3","2025-05-20",3895.01,"Lids Rollover"],["f3","2026-04-02",7000,"2025 Tax Year"],["f3","2026-09-01",3250,"2026 Tax Year"]]};
 const INV_COLORS = ['#6aa3f5', '#b48cf5', '#f07aa8', '#20c8b4', '#f09640', '#2ddd82', '#f5c84a', '#8fb3c9'];
 function defaultInvest() {
-  const S = INV_SEED, ids = ['f1', 'f2', 'f3'];
-  return {
-    funds: [
-      { id:'f1', name:'Money Market',    color:'#6aa3f5', retire:false },
-      { id:'f2', name:'Traditional IRA', color:'#b48cf5', retire:true  },
-      { id:'f3', name:'Roth IRA',        color:'#f07aa8', retire:true  },
-    ],
-    contribs: S.contribs.map(([fid, date, amt, notes], i) => ({ id: 'c' + (i + 1), fid, date, amt, notes })),
-    checkins: S.dates.map((date, i) => {
-      const bal = {}, mkt = {};
-      ids.forEach((f, k) => { bal[f] = S.bal[k][i]; mkt[f] = S.mkt[k][i]; });
-      return { id: 'k' + (i + 1), date, bal, mkt };
-    }),
-  };
+  return { funds: [], contribs: [], checkins: [] };
 }
 let INV = null;
 function getInv() {
@@ -5198,13 +5262,28 @@ function renderInvSummary(cis) {
   const I = getInv(), body = document.getElementById('invSummaryBody');
   if (!I.funds.length) { body.innerHTML = '<div class="ctbl-empty">No accounts yet — tap + Account</div>'; return; }
   const ret = I.funds.filter(f => f.retire);
-  let html = '<div class="inv-grid" style="margin-bottom:8px;">';
-  html += invCard('Total', I.funds.length + ' acct', invGroup(I.funds.map(f => f.id), cis), 'var(--text2)', '');
-  html += ret.length ? invCard('Retirement Funds', ret.length + ' acct', invGroup(ret.map(f => f.id), cis), 'var(--sub)', '') : '<div></div>';
-  html += '</div><div class="inv-grid">';
-  html += I.funds.map(f => invCard(f.name, f.retire ? 'retire' : '', invFundStats(f.id, cis), f.color, `openFundSheet('${f.id}')`)).join('');
-  html += '</div><div style="font-family:var(--mono);font-size:9px;color:var(--sub2);line-height:1.6;margin-top:10px;">ITD = current − my contributions. YTD and L12M = growth since the check-in closest to Jan 1 / a year before the latest. % is of my contributions. Tap an account to edit it.</div>';
-  body.innerHTML = html;
+  // Each value shows the $ and, under it, the % of my contributions
+  const cell = (v, base) => `<div class="dcell"><div style="color:${invCol(v)};">${v === null ? '—' : fmtD(v)}</div><div class="inv-p">${v === null ? '' : invPct(v, base)}</div></div>`;
+  const vals = st => `<div class="dcell"><div style="color:var(--text);font-weight:500;">${fmtD(st.current || 0)}</div><div class="inv-p">in ${fmtD(st.contributed || 0)}</div></div>`
+    + cell(st.itd, st.contributed) + cell(st.ytd, st.contributed) + cell(st.l12, st.contributed);
+  const row = (name, sub, st, color, onclick) => `<div class="ctbl-row" style="--cat:${invFC(color)};${onclick ? '' : 'cursor:default;'}" ${onclick ? `onclick="${onclick}"` : ''}>
+      <div class="dstick"><div style="min-width:0;"><div class="ctbl-name">${esc(name)}</div>${sub ? `<div class="inv-p" style="text-align:left;">${sub}</div>` : ''}</div></div>${vals(st)}</div>`;
+  const tot = invGroup(I.funds.map(f => f.id), cis);
+  const COLS = '128px 104px 100px 96px 96px';
+  body.innerHTML = `
+    <div class="ctbl dtbl inv-tbl">
+      <div class="dscroll">
+        <div class="dinner" style="--cols:${COLS};">
+          <div class="ctbl-head"><div class="dstick">Account</div><div class="r">Current · in</div><div class="r">ITD gain</div><div class="r">YTD</div><div class="r">L12M</div></div>
+          <div class="ctbl-rows">
+            ${I.funds.map(f => row(f.name, f.retire ? 'Retirement' : '', invFundStats(f.id, cis), f.color, `openFundSheet('${f.id}')`)).join('')}
+            ${ret.length ? row('Retirement funds', ret.length + ' accounts', invGroup(ret.map(f => f.id), cis), 'var(--sub)', '') : ''}
+          </div>
+          <div class="ctbl-foot"><div class="dstick" style="color:var(--sub);">Total · ${I.funds.length}</div>${vals(tot)}</div>
+        </div>
+      </div>
+    </div>
+    <div style="font-family:var(--mono);font-size:9px;color:var(--sub2);line-height:1.6;margin-top:8px;">“in” = my contributions. ITD = current − my contributions. YTD and L12M = growth since the check-in closest to Jan 1 / a year before the latest. % is of my contributions.</div>`;
 }
 
 function renderInvContribs() {
@@ -5486,7 +5565,11 @@ function setupFill() {
   const hhCur = getHousehold();
   if (hhCur.on && !SETUP.household.on && !SETUP.household.sources.length) { SETUP.household.on = true; F['@household.on'] = '1'; }
   if (hhCur.me) put('household.me', hhCur.me);
-  fillList('household.sources', hhCur.sources.map(x => ({ key: 'k' + x.id, name: x.name || '', amt: x.amt != null ? r2(x.amt) : '', freq: x.freq || 'biweekly', anchor: x.anchor || '', d1: x.d1 ? String(x.d1) : '', d2: x.d2 ? String(x.d2) : '' })));
+  const s2 = v => numOrNull(v) === null ? '' : r2(numOrNull(v));
+  fillList('household.sources', hhCur.sources.map(x => ({ key: 'k' + x.id, name: x.name || '', amt: x.amt != null ? r2(x.amt) : '', freq: x.freq || 'biweekly', anchor: x.anchor || '', d1: x.d1 ? String(x.d1) : '', d2: x.d2 ? String(x.d2) : '',
+    p1: s2(x.p1), p2: s2(x.p2), p3: s2(x.p3),
+    rules: (x.rules || []).map(r => ({ id: r.id, from: r.from || '', to: r.to || '', p1: s2(r.p1), p2: s2(r.p2), p3: s2(r.p3), all: s2(r.all) })),
+    ovs: Object.keys(x.ov || {}).sort().map(d => ({ date: d, amt: s2(x.ov[d]) })) })));
   const inv = getInv();
   fillList('invest.funds', inv.funds.map(f => { const st = invFundStats(f.id); return { key: 'k' + f.id, fid: f.id, name: f.name, retire: !!f.retire, balance: st.last ? r2(st.current) : '', contributed: st.contributed ? r2(st.contributed) : '' }; }));
   if (SETUP.invest.funds.some(f => f.fid))
@@ -5833,10 +5916,10 @@ const SETUP_RENDER = {
     const H = SETUP.household;
     return `<div class="setup-card"><div class="setup-card-hdr"><span>Who's in this budget?</span></div>
       <div style="display:flex;gap:8px;">
-        <button class="sign-btn${H.on ? '' : ' sp'}" style="flex:1;" onclick="setupSet('household.on', false)">👤 Just me</button>
-        <button class="sign-btn${H.on ? ' sp' : ''}" style="flex:1;" onclick="setupSet('household.on', true)">👥 A household</button>
+        <button class="sign-btn${H.on ? '' : ' sp'}" style="flex:1;" onclick="setupSet('household.on', false)">${MWW_ICON('user')}Just me</button>
+        <button class="sign-btn${H.on ? ' sp' : ''}" style="flex:1;" onclick="setupSet('household.on', true)">${MWW_ICON('users')}A household</button>
       </div>
-      ${H.on ? `<div class="setup-grid" style="margin-top:10px;">${sField('household.me', 'Your name', { ph:'e.g. Mycah', full:true })}</div>
+      ${H.on ? `<div class="setup-grid" style="margin-top:10px;">${sField('household.me', 'Your name', { ph:'e.g. Sam', full:true })}</div>
         <div class="setup-help" style="margin:8px 0 0;">Start with your own pay here — the next screen adds everyone else's income, each on its own schedule.</div>` : ''}
     </div>
     <div class="setup-card"><div class="setup-grid">
@@ -5866,9 +5949,18 @@ const SETUP_RENDER = {
           ${sField(`household.sources.${i}.amt`, 'Take-home per paycheck', { type:'number', ph:'0.00', full:true })}
           ${sChips(`household.sources.${i}.freq`, freqOpts, 'How often', true)}
           ${when}
-        </div>`);
+        </div>${(() => {
+          x.rules = x.rules || []; x.ovs = x.ovs || [];
+          ['p1', 'p2', 'p3'].forEach(k => { if (x[k] === undefined) x[k] = ''; });
+          const base = `household.sources.${i}`;
+          return hhMethodsHtml(x, {
+            field: (sub, l, t, ph, full) => sField(`${base}.${sub}`, l, { type: t, ph, full }),
+            add: (list, obj) => `setupAdd('${base}.${list}', ${obj})`,
+            remove: (list, j) => `setupRemove('${base}.${list}', ${j})`,
+          });
+        })()}`);
       }).join('')}
-      <button class="add-btn" onclick="setupAdd('household.sources', {key:'k'+Date.now(),name:'',amt:'',freq:'biweekly',anchor:'',d1:'',d2:''})">+ Add an income source</button>
+      <button class="add-btn" onclick="setupAdd('household.sources', {key:'k'+Date.now(),name:'',amt:'',freq:'biweekly',anchor:'',d1:'',d2:'',p1:'',p2:'',p3:'',rules:[],ovs:[]})">+ Add an income source</button>
       <div class="setup-help" style="margin-top:12px;">${S.length ? 'About ' + fmt(hhMonthly(S)) + ' / month from ' + S.length + ' source' + (S.length > 1 ? 's' : '') + '. ' : ''}Your paydays set the pay periods; each of these is added to the period it lands in. You can change them any time in Paycheck Schedule › Pay Plan.</div>`;
   },
   bills() {
@@ -6091,7 +6183,7 @@ const SETUP_RENDER = {
       }).join('')}</div>
       ${SETUP.goals.custom.map((g, i) => sCard(`Your goal ${i + 1}`, `setupRemove('goals.custom', ${i})`, `<div class="setup-grid">
           ${sField(`goals.custom.${i}.text`, 'Goal', { ph:'e.g. Pay off car early', full:true })}
-          ${sField(`goals.custom.${i}.details`, 'Details (shown when you tap ⓘ)', { ph:'Optional — amounts, accounts, how you\'ll know it\'s done', full:true })}
+          ${sField(`goals.custom.${i}.details`, 'Details', { ph:'Optional — amounts, accounts, how you\'ll know it\'s done', full:true })}
           ${sChips(`goals.custom.${i}.tier`, tierOpts, 'Tier', true)}
           ${sChips(`goals.custom.${i}.cat`, catOpts, 'Category', true)}
         </div>`)).join('')}
@@ -6128,7 +6220,6 @@ const SETUP_RENDER = {
       ${skipped ? `<div class="setup-help" style="color:var(--yellow);">${skipped} bill${skipped > 1 ? 's are' : ' is'} missing a name, amount or due day (1–28) and will be skipped.</div>` : ''}
       <div class="setup-card" style="border-color:rgba(240,95,95,0.35);">
         <div style="font-size:13px;line-height:1.6;color:var(--text2);margin-bottom:12px;"><b style="color:var(--red);">Apply replaces all data on this device</b> — bills, checkmarks, budget, projects, pay history, debt, investments and goals. Theme and text size are kept${SETUP.useCur ? ', and so are your paycheck date rules and the history of investment accounts filled from the app' : ''}.</div>
-        <button class="save-btn" onclick="exportData()" style="width:100%;margin:0 0 10px;background:var(--s2);color:var(--text);border:1px solid var(--border2);">⬆ Export a backup of my current data</button>
         <button class="save-btn sr" onclick="applySetup()" style="width:100%;margin:0;">Apply & Replace My Data</button>
       </div>`;
   },
@@ -6229,8 +6320,9 @@ function applySetup() {
   if (p1 !== null || p2 !== null || p3 !== null) out.mww_pay_slots = JSON.stringify({ p1, p2, p3 });
   const HS = SETUP.household;
   out.mww_household = JSON.stringify({ on: !!HS.on, me: (HS.me || '').trim(),
-    sources: HS.sources.filter(x => n(x.amt) > 0).map((x, i) => ({ id: 'i' + (i + 1), name: (x.name || '').trim(), amt: n(x.amt), freq: x.freq || 'biweekly',
-      anchor: x.anchor || '', d1: x.d1 ? parseInt(x.d1) : '', d2: x.d2 ? parseInt(x.d2) : '', active: true })) });
+    sources: HS.sources.filter(x => n(x.amt) > 0).map((x, i) => hhClean({ id: 'i' + (i + 1), name: x.name, amt: n(x.amt), freq: x.freq || 'biweekly',
+      anchor: x.anchor || '', d1: x.d1 ? parseInt(x.d1) : '', d2: x.d2 ? parseInt(x.d2) : '', active: true,
+      p1: x.p1, p2: x.p2, p3: x.p3, rules: x.rules || [], ovs: x.ovs || [] })) });
 
   // Bills
   out.mww_bills = JSON.stringify(setupValidBills().map((b, i) => ({
@@ -6338,7 +6430,6 @@ function renderHowTo() {
     const rows = g.items.map(it => {
       const open = howtoOpen === it.id;
       return `<div class="todo-row${open ? ' open' : ''}" onclick="toggleHowtoTip('${it.id}')">
-        <div class="goal-ibtn" aria-label="More">i</div>
         <div class="todo-t" style="min-width:0;">${it.t}</div>
         <span class="todo-go" onclick="event.stopPropagation();${it.go}">${it.lbl} ›</span></div>
         <div class="rc-pop${open ? ' open' : ''}" style="background:transparent;"><div class="rc-pop-in" style="margin-top:0;"><div class="rc-pop-p">${it.s}</div></div></div>`;
@@ -6347,13 +6438,13 @@ function renderHowTo() {
   }).join('');
   const card = (icon, title, desc) => `<div class="about-card"><div class="about-icon">${icon}</div><div class="about-info"><div class="about-title">${title}</div><div class="about-desc">${desc}</div></div></div>`;
   html += sec('Budget vs Fixed Costs', 'var(--blue)', '', `
-    ${card('📊', 'Budget = overall planning', 'Monthly ballparks by category, including things that aren\'t bills (groceries, gas, fun money). Use it to make sure income covers everything with room to save.')}
-    ${card('🏠', 'Fixed Costs = exact', 'The real amount that leaves your account on its due day. Plan uses these to figure out each paycheck\'s standings.')}
+    ${card(MWW_ICON('budget'), 'Budget = overall planning', 'Monthly ballparks by category, including things that aren\'t bills (groceries, gas, fun money). Use it to make sure income covers everything with room to save.')}
+    ${card(MWW_ICON('costs'), 'Fixed Costs = exact', 'The real amount that leaves your account on its due day. Plan uses these to figure out each paycheck\'s standings.')}
     <div class="setup-note" style="margin:0;">They can differ on purpose — e.g. the budget's mortgage line may include extra principal, or utilities may be a year-round average while this month's bill is lower.</div>`);
   html += sec('Getting Started', 'var(--sub)', '', `
-    ${card('📝', 'New here?', 'Run the Setup Questionnaire (More › Setup Questionnaire). It walks through paychecks, fixed costs, budget, debt, investments, projects and goals, then fills every page at once.')}
-    ${card('📅', 'Paychecks that differ', 'On Paycheck Schedule, tap the Pay Plan to set Paycheck 1, 2 and 3 (the extra one, twice a year) and add date rules for a raise or a stretch of different pay — all in one screen. Plan uses these automatically.')}
-    ${card('💾', 'Back up', 'Your data lives only on this device. Export a backup from Backup & Transfer every couple of weeks.')}`);
+    ${card(MWW_ICON('setup'), 'New here?', 'Run the Setup Questionnaire (More › Setup Questionnaire). It walks through paychecks, fixed costs, budget, debt, investments, projects and goals, then fills every page at once.')}
+    ${card(MWW_ICON('calendar'), 'Paychecks that differ', 'On Paycheck Schedule, tap the Pay Plan to set Paycheck 1, 2 and 3 (the extra one, twice a year) and add date rules for a raise or a stretch of different pay — all in one screen. Plan uses these automatically.')}
+    ${card(MWW_ICON('cloud'), 'Saving', 'Changes save automatically a few seconds after you stop editing. The top of the screen shows when everything is saved. Your budget is stored online, so it is the same on any device you sign in on.')}`);
   document.getElementById('howtoBody').innerHTML = html;
   initCollapsibles();
 }
@@ -6413,18 +6504,17 @@ function renderHome() {
   const goalsOn = (goalsList || []).filter(g => g.status === 'green').length;
   const invNow = invGroup(getInv().funds.map(f => f.id));
   const tiles = [
-    ['📊', 'Budget',        'Your monthly plan',                                       "navTo('budget')",   'var(--yellow)'],
-    ['📋', 'Plan',          'This pay period',                                         "navTo('expense')",  'var(--green)'],
-    ['🧩', 'Projects',      PROJ.projects.length + ' project' + (PROJ.projects.length === 1 ? '' : 's'), "navTo('projects')", 'var(--blue)'],
-    ['📈', 'Investments',   getInv().funds.length ? fmt(invNow.current || 0) + ' total' : 'Add an account', "navTo('investments')", '#b48cf5'],
-    ['🏠', 'Costs',         ALL_BILLS.length + ' monthly bills',                        "navTo('monthly')",  'var(--blue)'],
-    ['🎯', 'Goals',         goalsOn + ' of ' + (goalsList || []).length + ' on track', 'goToGoals()',       'var(--green)'],
-    ['💳', 'Debt',          getDebts().debts.length + ' loan' + (getDebts().debts.length === 1 ? '' : 's'), 'goToDebt()', 'var(--red)'],
-    ['🛡️', 'Emergency Fund', 'Milestones',                                             'goToEF()',          'var(--green)'],
-    ['📅', 'Paychecks',     'Next: ' + p1.toLocaleDateString('en-US', { month:'short', day:'numeric' }), 'goToSchedule()', 'var(--yellow)'],
-    ['🧾', 'Report Card',   'See your grades',                                         'goToReport()',      'var(--teal)'],
-    ['📖', 'How To',        'Daily · weekly · monthly',                                'goToHowTo()',       'var(--blue)'],
-    ['💾', 'Backup',        localStorage.getItem('mww_last_backup') ? 'Backed up' : 'No backup yet', 'goToBackup()', 'var(--sub)'],
+    [MWW_ICON('budget'), 'Budget',        'Your monthly plan',                                       "navTo('budget')",   'var(--yellow)'],
+    [MWW_ICON('plan'), 'Plan',          'This pay period',                                         "navTo('expense')",  'var(--green)'],
+    [MWW_ICON('projects'), 'Projects',      PROJ.projects.length + ' project' + (PROJ.projects.length === 1 ? '' : 's'), "navTo('projects')", 'var(--blue)'],
+    [MWW_ICON('invest'), 'Investments',   getInv().funds.length ? fmt(invNow.current || 0) + ' total' : 'Add an account', "navTo('investments')", '#b48cf5'],
+    [MWW_ICON('costs'), 'Costs',         ALL_BILLS.length + ' monthly bills',                        "navTo('monthly')",  'var(--blue)'],
+    [MWW_ICON('goals'), 'Goals',         goalsOn + ' of ' + (goalsList || []).length + ' on track', 'goToGoals()',       'var(--green)'],
+    [MWW_ICON('debt'), 'Debt',          getDebts().debts.length + ' loan' + (getDebts().debts.length === 1 ? '' : 's'), 'goToDebt()', 'var(--red)'],
+    [MWW_ICON('shield'), 'Emergency Fund', 'Milestones',                                             'goToEF()',          'var(--green)'],
+    [MWW_ICON('calendar'), 'Paychecks',     'Next: ' + p1.toLocaleDateString('en-US', { month:'short', day:'numeric' }), 'goToSchedule()', 'var(--yellow)'],
+    [MWW_ICON('report'), 'Report Card',   'See your grades',                                         'goToReport()',      'var(--teal)'],
+    [MWW_ICON('howto'), 'How To',        'Daily · weekly · monthly',                                'goToHowTo()',       'var(--blue)'],
   ];
   document.getElementById('homeGrid').innerHTML = tiles.map(([i, n, sub, js, c]) =>
     `<div class="home-tile" style="--tile:${c};" onclick="${js}"><div class="ti">${i}</div><div class="tn">${n}</div><div class="ts">${esc(sub)}</div></div>`).join('');
@@ -6941,7 +7031,61 @@ initCollapsibles();
 
 // Text that doesn't fit swipes sideways in place; a soft fade on the right shows there's more
 const OVF_SEL = '.ctbl-name, .ctbl-co, .goal-r .goal-text, .ctbl-cat, .proj-sub, .hb-name, .rc-tip, .xs';
+// Every table shows its lines in full: short labels (names, companies, categories) widen the table, which then
+// scrolls sideways; long text (notes, goal text, tips) wraps onto more lines instead of being cut off.
+const FIT_SEL = '.ctbl-name, .ctbl-co, .ctbl-cat, .goal-text, .proj-sub, .rc-tip, .xs, .hb-name';
+const FIT_WRAP_AT = 32;   // characters: longer text wraps instead of widening the table
+function fitCandidates(root) {
+  const set = new Set(root.querySelectorAll(FIT_SEL));
+  root.querySelectorAll('.ctbl-head > *, .ctbl-row > *, .ctbl-foot > *').forEach(c => {
+    const o = getComputedStyle(c).overflowX; if (o !== 'visible') set.add(c);
+  });
+  return [...set].filter(el => el.offsetParent !== null);
+}
+function fitTable(tbl) {
+  tbl.classList.remove('ctbl-wide', 'at-end'); tbl.style.removeProperty('--tw');
+  let prev = Infinity;
+  for (let pass = 0; pass < 4; pass++) {
+    let need = 0;
+    fitCandidates(tbl).forEach(el => {
+      const extra = el.scrollWidth - el.clientWidth;
+      if (extra <= 1) return;
+      if (el.textContent.trim().length >= FIT_WRAP_AT || el.matches('.goal-text, .rc-tip')) { el.classList.add('wrapx'); return; }
+      need = Math.max(need, extra);
+    });
+    if (!need) break;
+    if (need >= prev) {   // widening didn't help (a fixed-width column): undo the last step
+      const w = parseFloat(tbl.style.getPropertyValue('--tw')) - prev - 6;
+      if (w > tbl.clientWidth) tbl.style.setProperty('--tw', w + 'px'); else { tbl.classList.remove('ctbl-wide'); tbl.style.removeProperty('--tw'); }
+      break;
+    }
+    const cur = parseFloat(tbl.style.getPropertyValue('--tw')) || tbl.clientWidth;
+    tbl.classList.add('ctbl-wide');
+    tbl.style.setProperty('--tw', (cur + need + 6) + 'px');
+    prev = need;
+  }
+  if (tbl.classList.contains('ctbl-wide')) tbl.classList.toggle('at-end', tbl.scrollLeft + tbl.clientWidth >= tbl.scrollWidth - 2);
+}
+function fitTables() {
+  const page = document.querySelector('.page.active');
+  if (!page) return;
+  page.querySelectorAll('.ctbl').forEach(t => { if (!t.classList.contains('dtbl') && t.offsetParent !== null) fitTable(t); });
+  // Outside tables, cut-off text simply wraps
+  fitCandidates(page).forEach(el => { if (!el.closest('.ctbl') && el.scrollWidth > el.clientWidth + 1) el.classList.add('wrapx'); });
+}
+// Section headers pin just below each page's pinned top; keep that offset in step with its height
+(function () {
+  const setTop = el => { const pg = el.closest('.page'); if (pg && el.offsetHeight) pg.style.setProperty('--sec-top', el.offsetHeight + 'px'); };
+  const ro = new ResizeObserver(es => es.forEach(e => setTop(e.target)));
+  document.querySelectorAll('.page').forEach(pg => { const top = pg.querySelector('.expense-sticky'); if (top) ro.observe(top); });
+})();
+document.addEventListener('scroll', e => {
+  const t = e.target;
+  if (t && t.classList && t.classList.contains('ctbl-wide')) t.classList.toggle('at-end', t.scrollLeft + t.clientWidth >= t.scrollWidth - 2);
+}, true);
+document.addEventListener('click', () => { clearTimeout(ovfT); ovfT = setTimeout(markOverflow, 120); }, true);
 function markOverflow() {
+  fitTables();
   document.querySelectorAll('.page.active ' + OVF_SEL.split(', ').join(', .page.active ')).forEach(el => {
     el.classList.toggle('ovf', el.scrollWidth > el.clientWidth + 1 && el.scrollLeft + el.clientWidth < el.scrollWidth - 2);
   });
@@ -7010,13 +7154,13 @@ function setHousehold(on) {
   h.on = on; saveHousehold(h);
   applySettingsUI(); renderExpensePage();
   if (on && !h.sources.length) { showToast('Opening Pay Plan to add income'); setTimeout(() => { goToSchedule(); openPayEditor(); }, 400); }
-  else showToast(on ? '👥 Household on' : '👤 Just me');
+  else showToast(on ? 'Household on' : 'Just me');
 }
 function toggleHideNums() {
   hideNums = !hideNums;
   localStorage.setItem('mww_hide_nums', hideNums ? '1' : '0');
   applyHideNums(); applySettingsUI();
-  showToast(hideNums ? '🙈 Numbers hidden' : '👁 Numbers showing');
+  showToast(hideNums ? 'Numbers hidden' : 'Numbers showing');
 }
 applyHideNums();
 
@@ -7027,6 +7171,506 @@ applyHideNums();
     localStorage.removeItem('mww_import_toast');
     setTimeout(() => showToast(when === 'the Setup Questionnaire' ? '✓ Set up from the questionnaire' : '✓ Restored backup from ' + when), 300);
   }
+})();
+</script>
+<!-- ══════════════════════════════════════
+     LEDGER GATE (Supabase) — sign-in, ledger list, open / save versions
+══════════════════════════════════════ -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function () {
+  'use strict';
+  var SB_URL = 'https://zpoicosptdbvhlomomae.supabase.co';
+  var SB_KEY = 'sb_publishable_4Rmk9ZI2rxNSZqO55FRuTA_VS8bjbZ5';
+
+  var ss = sessionStorage, ls = localStorage, boot = window.MWWGateBoot;
+  var K = {
+    open: 'mww_open_ledger_id', rev: 'mww_opened_revision',               // sessionStorage (required names)
+    just: 'mwwgate_just_opened', base: 'mwwgate_baseline', meta: 'mwwgate_meta', flash: 'mwwgate_flash', count: 'mwwgate_count', // sessionStorage
+    work: 'mwwgate_working', alive: 'mwwgate_alive'                         // localStorage (not mww_ — never exported)
+  };
+  var gateEl = document.getElementById('mwwGate'), barEl = document.getElementById('mwwBar');
+  var sb = null, user = null, cur = null, beat = null, leaving = false, saving = false, unloading = false;
+
+  // ── helpers ──
+  function j(s) { try { return JSON.parse(s); } catch (e) { return null; } }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function when(iso) {
+    if (!iso) return 'unknown time';
+    return new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+  }
+  function errText(e) { return (e && (e.message || e.error_description || e.msg)) || String(e); }
+  function canEdit(role) { return role === 'owner' || role === 'editor'; }
+  function ledgerName(l) { return (l && (l.name || l.ledger_name || l.title)) || 'Untitled budget'; }
+  function validBackup(b) { return !!(b && typeof b === 'object' && b.app === 'mww-budget' && b.data && typeof b.data === 'object' && !Array.isArray(b.data)); }
+  function payloadObj(p) { if (typeof p === 'string') p = j(p); return validBackup(p) ? p : null; }
+  function hashStr(str) { // cyrb53 — only used to tell whether the budget changed; no budget data is stored
+    var h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+    for (var i = 0, ch; i < str.length; i++) { ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+  }
+  function dataHash(d) { var ks = Object.keys(d || {}).sort(); return hashStr(JSON.stringify(ks.map(function (k) { return [k, d[k]]; }))); }
+  function currentHash() { return dataHash(collectBackup().data); }
+  function setBaseline(rev, h) { ss.setItem(K.base, JSON.stringify({ rev: rev, h: h })); }
+  function isDirty() { var b = j(ss.getItem(K.base)); return !b || b.h !== currentHash(); }
+  function openedRev() { return parseInt(ss.getItem(K.rev), 10) || 0; }
+  function clearGate() { [K.open, K.rev, K.just, K.base, K.meta, K.count].forEach(function (k) { ss.removeItem(k); }); }
+  function wipeAll() { boot.wipe(); }
+  function reloadClean(flash) { if (flash) ss.setItem(K.flash, flash); location.reload(); }
+  function takeFlash() { var f = ss.getItem(K.flash); ss.removeItem(K.flash); return f || ''; }
+  function otherAlive() { return boot.otherTabAlive(); }
+
+  function show(html) {
+    document.documentElement.classList.remove('mwwg-open');
+    gateEl.innerHTML = '<div class="mwwg">' + html + '</div>';
+    window.scrollTo(0, 0);
+  }
+  function $(id) { return document.getElementById(id); }
+  function msg(id, text, kind) { var el = $(id); if (el) { el.textContent = text || ''; el.className = 'mwwg-msg' + (kind ? ' ' + kind : ''); } }
+  function topLine() { return '<div class="mwwg-top"><span>' + esc(user.email) + '</span><button class="mwwg-btn mwwg-sm" id="mwwgOut">Sign out</button></div>'; }
+  function wireOut() { var b = $('mwwgOut'); if (b) b.onclick = function () { signOut(); }; }
+  function loading(text) { show('<p>' + esc(text || 'Loading…') + '</p>'); }
+  function showError(text, retry) {
+    show('<h1>Something went wrong</h1><p>' + esc(text) + '</p><div class="mwwg-row"><button class="mwwg-btn mwwg-pri" id="mwwgRetry">Try again</button>' +
+      (user ? '<button class="mwwg-btn" id="mwwgOutErr">Sign out</button>' : '') + '</div>');
+    $('mwwgRetry').onclick = retry || function () { location.reload(); };
+    if ($('mwwgOutErr')) $('mwwgOutErr').onclick = function () { signOut(); };
+  }
+
+  // ── Supabase reads ──
+  async function fetchMeta(id) {
+    var r = await Promise.all([
+      sb.from('ledgers').select('*').eq('id', id).maybeSingle(),
+      sb.from('members').select('role').eq('ledger_id', id).eq('user_id', user.id).maybeSingle()
+    ]);
+    if (r[0].error) throw r[0].error;
+    if (r[1].error) throw r[1].error;
+    if (!r[0].data) return null;
+    return { id: id, name: ledgerName(r[0].data), role: r[1].data ? r[1].data.role : 'viewer' };
+  }
+  async function fetchLatest(id) {
+    var r = await sb
+      .from('versions')
+      .select('revision, payload, label, created_at, saved_by')
+      .eq('ledger_id', id)
+      .order('revision', { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (r.error) throw r.error;
+    return r.data;
+  }
+  async function fetchRev(id, rev, cols) {
+    var r = await sb.from('versions').select(cols || 'revision, payload, created_at, saved_by').eq('ledger_id', id).eq('revision', rev).maybeSingle();
+    if (r.error) throw r.error;
+    return r.data;
+  }
+
+  // ── Screen: signed out ──
+  function renderSignIn(note, isErr) {
+    show('<h1>MWW Budget</h1>' +
+      '<form id="mwwgSignIn">' +
+      '<input class="mwwg-in" type="email" id="mwwgEmail" required autocomplete="username" placeholder="Email">' +
+      '<input class="mwwg-in" type="password" id="mwwgPass" required autocomplete="current-password" placeholder="Password">' +
+      '<button type="submit" class="mwwg-btn mwwg-pri mwwg-wide" id="mwwgSend">Sign in</button></form>' +
+      '<div class="mwwg-msg" id="mwwgMsg"></div>');
+    if (note) msg('mwwgMsg', note, isErr ? 'err' : '');
+    $('mwwgSignIn').onsubmit = async function (e) {
+      e.preventDefault();
+      var email = $('mwwgEmail').value.trim(), pass = $('mwwgPass').value;
+      if (!email || !pass) return;
+      $('mwwgSend').disabled = true;
+      msg('mwwgMsg', 'Signing in…');
+      var r = await sb.auth.signInWithPassword({ email: email, password: pass });
+      if (r.error) {
+        $('mwwgSend').disabled = false;
+        var bad = /invalid login credentials/i.test(r.error.message || '');
+        return msg('mwwgMsg', bad ? 'That email and password don’t match.' : 'Could not sign in: ' + errText(r.error), 'err');
+      }
+      user = r.data.user;
+      msg('mwwgMsg', '');
+      renderList();
+    };
+  }
+
+  // ── Signed in, nothing open: open this person's budget, or say there isn't one ──
+  async function renderList(note) {
+    loading('Loading…');
+    var r = await sb.from('ledgers').select('*');
+    if (r.error) return showError('Could not load your budget: ' + errText(r.error), function () { renderList(); });
+    var leds = (r.data || []).slice().sort(function (a, b) { return String(a.id).localeCompare(String(b.id)); });
+    if (leds.length) return openLedger(leds[0].id);
+    show(topLine() + '<h1>You don’t have a budget yet.</h1>' + (note ? '<p>' + esc(note) + '</p>' : ''));
+    wireOut();
+  }
+
+  // ── Open a ledger from the list ──
+  async function openLedger(id) {
+    loading('Opening…');
+    var meta, latest;
+    try {
+      meta = await fetchMeta(id);
+      if (!meta) { show(topLine() + '<h1>You don’t have a budget yet.</h1>'); return wireOut(); }
+      latest = await fetchLatest(id);
+    } catch (e) { return showError('Could not open the budget: ' + errText(e), function () { openLedger(id); }); }
+    if (!latest) return canEdit(meta.role) ? startEmpty(meta) : renderEmpty(meta);
+    loadRevision(meta, latest);
+  }
+
+  // Replace the mww_* keys with a saved version through the existing importer (which reloads the page).
+  function loadRevision(meta, row, opts) {
+    var p = payloadObj(row.payload);
+    if (!p) return showError('This budget’s saved copy is not a valid MWW Budget backup.');
+    if (!(opts && opts.skipTabCheck) && otherAlive() &&
+        !confirm('Another tab in this browser has a budget open. Opening it here will close it in that tab, and any unsaved edits there will be lost.\n\nContinue?')) {
+      return show(topLine() + '<p>Your budget is open in another tab.</p>'), wireOut();
+    }
+    wipeAll();
+    ls.setItem(K.work, JSON.stringify({ ledgerId: meta.id, userId: user.id }));
+    ss.setItem(K.open, meta.id);
+    ss.setItem(K.rev, String(row.revision));
+    ss.setItem(K.just, '1');
+    ss.removeItem(K.base);
+    ss.setItem(K.meta, JSON.stringify({ id: meta.id, name: meta.name, role: meta.role, savedAt: row.created_at }));
+    applyBackup(JSON.stringify(p), { noConfirm: true });
+  }
+
+  // ── Budget with no saves ──
+  // Someone who can save starts from a blank budget in the Setup Questionnaire; their first Save is version 1.
+  function startEmpty(meta) {
+    if (otherAlive() && !confirm('Another tab in this browser has a budget open. Opening it here will close it in that tab, and any unsaved edits there will be lost.\n\nContinue?')) {
+      return show(topLine() + '<p>Your budget is open in another tab.</p>'), wireOut();
+    }
+    wipeAll();
+    ls.setItem(K.work, JSON.stringify({ ledgerId: meta.id, userId: user.id }));
+    ss.setItem(K.open, meta.id);
+    ss.setItem(K.rev, '0');
+    ss.setItem(K.just, 'setup');
+    ss.removeItem(K.base);
+    ss.setItem(K.meta, JSON.stringify({ id: meta.id, name: meta.name, role: meta.role, savedAt: null }));
+    location.reload();
+  }
+  function renderEmpty() {
+    show(topLine() + '<h1>Nothing here yet</h1>');
+    wireOut();
+  }
+
+  // ── Screen: another tab already owns the working copy ──
+  function renderTabConflict(meta, latest) {
+    show(topLine() + '<h1>Your budget</h1><p>Another tab in this browser has a different budget open. Opening this one here will close it in that tab, and any unsaved changes there will be lost.</p>' +
+      '<div class="mwwg-row"><button class="mwwg-btn mwwg-pri" id="mwwgHere">Open here</button></div>');
+    wireOut();
+    $('mwwgHere').onclick = function () { loadRevision(meta, latest, { skipTabCheck: true }); };
+  }
+
+  // ── Page load with a ledger open in this tab (after an import, a refresh, or the Setup Questionnaire) ──
+  async function resume(id) {
+    loading('Opening…');
+    var w = j(ls.getItem(K.work));
+    if (w && w.userId && w.userId !== user.id) { wipeAll(); clearGate(); return reloadClean(); }
+    var ours = !!(w && w.ledgerId === id);
+    var opened = openedRev();
+    var meta, latest;
+    try {
+      meta = await fetchMeta(id);
+      latest = meta ? await fetchLatest(id) : null;
+    } catch (e) {
+      var cached = j(ss.getItem(K.meta));
+      if (ours && opened && cached && cached.id === id) {   // offline: keep working on this device's copy
+        if (ss.getItem(K.just)) { ss.removeItem(K.just); setBaseline(opened, currentHash()); }
+        cur = cached; showApp();
+        return note('Offline — your changes will save when you are back online.');
+      }
+      return showError('Could not open the budget: ' + errText(e), function () { resume(id); });
+    }
+    if (!meta) { if (ours) wipeAll(); clearGate(); return reloadClean('That budget is not available to this account.'); }
+    var hasRev = ss.getItem(K.rev) !== null;
+    if (!latest && !(ours && hasRev && opened === 0 && canEdit(meta.role))) {
+      if (ours) wipeAll(); clearGate();
+      return canEdit(meta.role) ? startEmpty(meta) : renderEmpty();
+    }
+    if (!ours || !hasRev) {
+      if (otherAlive()) return renderTabConflict(meta, latest);
+      return loadRevision(meta, latest, { skipTabCheck: true });
+    }
+
+    var setup = ss.getItem(K.just) === 'setup';
+    var just = !!ss.getItem(K.just);
+    ss.removeItem(K.just);
+    if (just) setBaseline(opened, currentHash());
+    else if (!ss.getItem(K.base) && latest) {
+      try {
+        var orow = opened === latest.revision ? latest : await fetchRev(id, opened);
+        var op = orow && payloadObj(orow.payload);
+        if (op) setBaseline(opened, dataHash(op.data));
+      } catch (e) { /* no baseline → treated as unsaved, which only adds a confirmation */ }
+    }
+    // A save from this tab that finished while the page was reloading: it already matches what is here.
+    if (latest && latest.revision > opened) {
+      var lp = payloadObj(latest.payload);
+      if (lp && dataHash(lp.data) === currentHash()) { opened = latest.revision; ss.setItem(K.rev, String(opened)); setBaseline(opened, currentHash()); }
+    }
+    // Someone saved since this was opened: refresh to it if there is nothing local to lose.
+    if (latest && latest.revision > opened && !isDirty()) return loadRevision(meta, latest, { skipTabCheck: true });
+
+    var savedAt = latest && latest.created_at;
+    if (latest && latest.revision !== opened && opened > 0) {
+      try { var m = await fetchRev(id, opened, 'revision, created_at'); savedAt = m ? m.created_at : null; } catch (e) { savedAt = null; }
+    }
+    cur = { id: id, name: meta.name, role: meta.role, savedAt: savedAt };
+    ss.setItem(K.meta, JSON.stringify(cur));
+    showApp();
+    if (latest && latest.revision > opened && canEdit(meta.role)) { autoPaused = true; setStatus('conflict'); showConflict(); }
+    if (setup && typeof goToSetup === 'function') setTimeout(goToSetup, 50);
+  }
+
+  // ── Screen: ledger open (the existing app + a bar) ──
+  function showApp() {
+    gateEl.innerHTML = '';
+    document.documentElement.classList.add('mwwg-open');
+    renderBar();
+    startBeat();
+    if (canEdit(cur.role)) startAutosave();
+    renderSettingsSave();
+  }
+  function renderBar() {
+    var edit = canEdit(cur.role);
+    barEl.innerHTML = '<div class="mwwg-bar">' +
+      (edit ? '<span class="mwwg-status" id="mwwgStatus"></span>' : '') +
+      '<button class="mwwg-btn mwwg-sm" id="mwwgBarOut">Sign out</button>' +
+      '</div><div class="mwwg-note" id="mwwgNote"></div>';
+    $('mwwgBarOut').onclick = function () { signOut(); };
+    if (edit) {
+      $('mwwgStatus').onclick = function () {
+        if (status === 'conflict') showConflict();
+        else if (status === 'error') { retryAt = 0; tick(true); }
+      };
+      setStatus(isDirty() ? 'pending' : 'saved');
+    }
+  }
+  function note(text) { var el = $('mwwgNote'); if (el) el.textContent = text || ''; }
+
+  // ── Autosave ──
+  // Saves a few seconds after editing stops (or after a minute of steady editing), at most once every 20 seconds,
+  // and only when the budget differs from the last save. Each save is one new versions row, the same as Save was.
+  var QUIET_MS = 6000, MAX_WAIT_MS = 60000, MIN_GAP_MS = 20000, RETRY_MS = 30000;
+  var status = 'saved', autoPaused = false, lastSeen = null, changedAt = 0, dirtySince = 0, lastSaveAt = 0, retryAt = 0, autoTimer = null;
+  var STATUS_TEXT = { saved: 'All changes saved', pending: 'Unsaved changes', saving: 'Saving…',
+    error: 'Couldn’t save — tap to retry', conflict: 'Not saved — someone else saved. Tap to choose' };
+  function setStatus(st) {
+    status = st;
+    var warn = st === 'error' || st === 'conflict';
+    var el = $('mwwgStatus');
+    if (el) { el.textContent = STATUS_TEXT[st]; el.className = 'mwwg-status' + (warn ? ' warn' : ''); }
+    var se = $('mwwgSetStatus');
+    if (se) { se.textContent = STATUS_TEXT[st]; se.style.color = warn ? 'var(--yellow)' : 'var(--sub)'; }
+    var sb2 = $('mwwgSetSaveBtn');
+    if (sb2) { sb2.disabled = st === 'saving'; sb2.textContent = st === 'saving' ? 'Saving…' : 'Save now'; }
+  }
+  // Settings › Saving: a manual "Save now" next to the same status (owners and editors only)
+  function renderSettingsSave() {
+    var old = $('mwwgSetSave'); if (old) old.remove();
+    var pg = document.getElementById('page-settings');
+    if (!pg || !cur || !canEdit(cur.role)) return;
+    var hdr = pg.querySelector('.hdr');
+    var sec = document.createElement('div');
+    sec.className = 'section'; sec.id = 'mwwgSetSave'; sec.setAttribute('data-nomask', '');
+    sec.innerHTML = '<div class="sec-head"><div class="sec-head-left"><div class="sec-dot" style="background:var(--green)"></div><span class="sec-label">Saving</span></div></div>' +
+      '<div class="sec-body"><div style="display:flex;align-items:center;gap:10px;">' +
+      '<div id="mwwgSetStatus" style="flex:1;min-width:0;font-family:var(--mono);font-size:11px;color:var(--sub);"></div>' +
+      '<button class="sign-btn sp" id="mwwgSetSaveBtn" style="flex:none;padding:10px 18px;">Save now</button></div>' +
+      '<div style="font-family:var(--mono);font-size:9.5px;color:var(--sub2);line-height:1.6;margin-top:8px;">Changes also save on their own a few seconds after you stop editing.</div></div>';
+    if (hdr) hdr.insertAdjacentElement('afterend', sec); else pg.prepend(sec);
+    $('mwwgSetSaveBtn').onclick = saveNow;
+    setStatus(status);
+  }
+  async function saveNow() {
+    if (status === 'conflict') return showConflict();
+    if (saving) return;
+    if (!isDirty()) { setStatus('saved'); if (typeof showToast === 'function') showToast('Everything is already saved'); return; }
+    retryAt = 0;
+    var ok = await save();
+    if (ok && typeof showToast === 'function') showToast('Saved');
+  }
+  function startAutosave() { if (!autoTimer) autoTimer = setInterval(tick, 2000); }
+  function tick(force) {
+    if (!cur || !canEdit(cur.role) || saving || leaving || autoPaused) return;
+    if (!document.documentElement.classList.contains('mwwg-open')) return;
+    var h = currentHash(), now = Date.now();
+    if (!isDirty()) { lastSeen = h; dirtySince = 0; if (status !== 'saved') setStatus('saved'); return; }
+    if (h !== lastSeen) { lastSeen = h; changedAt = now; if (!dirtySince) dirtySince = now; }
+    if (status === 'error' && now < retryAt && force !== true) return;
+    if (status !== 'error') setStatus('pending');
+    var ready = force === true || ((now - changedAt >= QUIET_MS || now - dirtySince >= MAX_WAIT_MS) && now - lastSaveAt >= MIN_GAP_MS);
+    if (ready) save();
+  }
+  ['click', 'change', 'input'].forEach(function (ev) {
+    document.addEventListener(ev, function () { if (cur) setTimeout(tick, 300); }, true);
+  });
+  // Leaving the page or switching apps: save now instead of waiting.
+  function flush() {
+    if (!cur || !canEdit(cur.role) || saving || leaving || autoPaused || !isDirty()) return;
+    unloading = true; save();
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') flush(); else unloading = false;
+  });
+  window.addEventListener('pagehide', flush);
+
+  async function save() {
+    if (!cur || !canEdit(cur.role) || saving || autoPaused) return false;
+    return insertRevision(openedRev() + 1);
+  }
+  async function insertRevision(rev) {
+    saving = true;
+    setStatus('saving');
+    var p = collectBackup();
+    p.exportedAt = new Date().toISOString();
+    delete p.data[K.open]; delete p.data[K.rev];
+    var h = dataHash(p.data), r;
+    try {
+      r = await sb.from('versions')
+        .insert({ ledger_id: cur.id, saved_by: user.id, label: null, revision: rev, payload: p })
+        .select('revision, created_at').single();
+    } catch (e) { r = { error: e }; }
+    saving = false;
+    lastSaveAt = Date.now();
+    if (r.error) {
+      if (r.error.code === '23505') { autoPaused = true; setStatus('conflict'); showConflict(); return false; }
+      retryAt = Date.now() + RETRY_MS;
+      setStatus('error');
+      return false;
+    }
+    ss.setItem(K.rev, String(r.data.revision));
+    setBaseline(r.data.revision, h);
+    cur.savedAt = r.data.created_at;
+    ss.setItem(K.meta, JSON.stringify(cur));
+    note('');
+    setStatus(isDirty() ? 'pending' : 'saved');
+    return true;
+  }
+
+  // Someone saved after this tab opened the ledger.
+  async function showConflict() {
+    var latest;
+    try { latest = await fetchLatest(cur.id); } catch (e) { return note('Someone else saved this budget, but their copy could not be loaded: ' + errText(e)); }
+    if (!latest) { autoPaused = false; return setStatus('error'); }
+    if (document.querySelector('.mwwg-modal')) return;
+    var box = document.createElement('div');
+    box.className = 'mwwg-modal';
+    box.setAttribute('data-nomask', '');
+    box.innerHTML = '<div class="mwwg-card"><h3>Someone else saved this budget</h3>' +
+      '<p>It was saved ' + esc(when(latest.created_at)) + ', after you opened it. Your latest changes are not saved yet.</p>' +
+      '<button class="mwwg-btn" id="mwwgLoadNew">Load their copy (discard my changes)</button>' +
+      '<button class="mwwg-btn mwwg-pri" id="mwwgOnTop">Save my copy on top</button>' +
+      '<button class="mwwg-btn" id="mwwgCancel">Cancel</button></div>';
+    barEl.appendChild(box);
+    $('mwwgCancel').onclick = function () { box.remove(); };
+    $('mwwgLoadNew').onclick = function () { box.remove(); loadRevision({ id: cur.id, name: cur.name, role: cur.role }, latest, { skipTabCheck: true }); };
+    $('mwwgOnTop').onclick = function () {
+      if (!confirm('Save your copy on top of theirs?\n\nYour copy becomes the current budget. Their save is still kept in Supabase.')) return;
+      box.remove();
+      autoPaused = false;
+      insertRevision(latest.revision + 1);
+    };
+  }
+
+  // ── Leaving ──
+  function switchLedger() {
+    if (isDirty() && !confirm('You have unsaved changes.\n\nDiscard them?')) return;
+    leaving = true;
+    stopBeat(); wipeAll(); clearGate();
+    location.reload();
+  }
+  async function signOut() {
+    var open = cur && document.documentElement.classList.contains('mwwg-open');
+    if (open && isDirty() && canEdit(cur.role) && !autoPaused && !saving) await save();
+    while (saving) await new Promise(function (r) { setTimeout(r, 200); });
+    if (open && isDirty() &&
+        !confirm('Your latest changes could not be saved.\n\nSign out anyway and lose them?')) return;
+    leaving = true;
+    stopBeat(); wipeAll(); clearGate();
+    try { await sb.auth.signOut({ scope: 'local' }); } catch (e) { /* storage is already cleared */ }
+    location.reload();
+  }
+
+  // ── One working copy per browser: heartbeat + notice when another tab takes over ──
+  function startBeat() {
+    stopBeat();
+    var f = function () { ls.setItem(K.alive, JSON.stringify({ tab: boot.tab, t: Date.now() })); };
+    f(); beat = setInterval(f, 5000);
+  }
+  function stopBeat() {
+    if (beat) clearInterval(beat);
+    beat = null;
+    var a = j(ls.getItem(K.alive));
+    if (a && a.tab === boot.tab) ls.removeItem(K.alive);
+  }
+  window.addEventListener('pagehide', stopBeat);
+  window.addEventListener('pageshow', function (e) { if (e.persisted && cur && document.documentElement.classList.contains('mwwg-open')) startBeat(); });
+  window.addEventListener('storage', function (e) {
+    if (leaving || !cur || !document.documentElement.classList.contains('mwwg-open')) return;
+    if (e.key !== K.work && e.key !== null) return;
+    var w = j(ls.getItem(K.work));
+    if (w && w.ledgerId === cur.id) return;
+    stopBeat();
+    show('<h1>Your budget</h1><p>This budget was closed, or another budget was opened, in a different tab of this browser.</p><button class="mwwg-btn mwwg-pri" id="mwwgReload">Reload</button>');
+    $('mwwgReload').onclick = function () { location.reload(); };
+  });
+
+  // ── Start ──
+  function readUrlError() {
+    var q = new URLSearchParams(location.search), h = new URLSearchParams(location.hash.replace(/^#/, ''));
+    var d = h.get('error_description') || q.get('error_description');
+    return d ? d.replace(/\+/g, ' ') : '';
+  }
+  function cleanUrl() {
+    if (/access_token|refresh_token|error/.test(location.hash) || /[?&](code|error)=/.test(location.search)) {
+      history.replaceState(null, '', location.pathname);
+    }
+  }
+  async function start() {
+    var urlErr = readUrlError();
+    if (!window.supabase || !window.supabase.createClient) {
+      wipeAll(); clearGate();
+      return show('<h1>MWW Budget</h1><p>The sign-in library could not load. Check your internet connection and reload the page.</p>');
+    }
+    sb = window.supabase.createClient(SB_URL, SB_KEY, {
+      auth: { detectSessionInUrl: true, persistSession: true, autoRefreshToken: true },
+      // While the page is closing, let the last autosave finish in the background.
+      global: { fetch: function (u, o) { return fetch(u, unloading ? Object.assign({}, o, { keepalive: true }) : o); } }
+    });
+    var res = await sb.auth.getSession();   // waits for the session in the URL (magic link) to be read
+    cleanUrl();
+    var s = res && res.data && res.data.session;
+
+    sb.auth.onAuthStateChange(function (event, sess) {
+      setTimeout(function () {
+        if (leaving) return;
+        if (event === 'SIGNED_OUT' || (user && !sess)) {
+          if (user) { stopBeat(); wipeAll(); clearGate(); reloadClean('You were signed out.'); }
+          return;
+        }
+        if (!sess) return;
+        if (user && sess.user.id !== user.id) { stopBeat(); wipeAll(); clearGate(); return reloadClean(); }
+        if (!user && event === 'SIGNED_IN') { user = sess.user; renderList(); }
+      }, 0);
+    });
+
+    if (!s) {
+      wipeAll(); clearGate();
+      if (urlErr) return renderSignIn('That sign-in link did not work: ' + urlErr + '. Request a new one.', true);
+      return renderSignIn(takeFlash());
+    }
+    user = s.user;
+    var id = ss.getItem(K.open);
+    if (id) return resume(id);
+    if (!otherAlive()) wipeAll();
+    renderList(takeFlash());
+  }
+
+  start().catch(function (e) { showError('Could not start: ' + errText(e)); });
 })();
 </script>
 </body>
