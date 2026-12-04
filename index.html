@@ -896,6 +896,12 @@ html.hide-nums input[type=number], html.hide-nums .budget-row-val input { -webki
      LEDGER GATE (Supabase sign-in) — styles + pre-render lock
 ══════════════════════════════════════ -->
 <style id="mwwStickyCss">
+#fab { display: none !important; }
+.plan-prog { margin-top: 12px; }
+.plan-prog .prog-bg { height: 6px; }
+.plan-prog .prog-fill { opacity: 0.8; }
+.plan-prog .prog-meta { margin: 7px 0 0; font-size: 11px; color: var(--sub); }
+.plan-prog .prog-meta span:last-child { color: var(--text2); }
 .page > .hdr { position: sticky; top: 0; z-index: 70; box-shadow: 0 4px 24px rgba(0,0,0,0.4); }
 html.light .page > .hdr { box-shadow: 0 3px 12px rgba(15,20,35,0.12); }
 /* Every page: a section's header stays pinned (just under the page's own pinned top, if it has one)
@@ -920,7 +926,8 @@ html.light .page .section > .sec-head { box-shadow: 0 3px 12px rgba(15,20,35,0.1
 .add-btn.hh-add { padding: 9px; font-size: 12px; margin: 0 0 2px; }
 /* Investments: compact account table */
 .inv-p { font-family: var(--mono); font-size: 9.5px; color: var(--sub); margin-top: 2px; white-space: nowrap; }
-.inv-tbl .dcell { font-size: 12px; }
+.inv-tbl .inv-c { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
+.inv-tbl .ctbl-row, .inv-tbl .ctbl-head, .inv-tbl .ctbl-foot { column-gap: 6px; }
 </style>
 <style id="mwwIconCss">
 .ic { width: 1em; height: 1em; vertical-align: -0.14em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
@@ -1105,19 +1112,13 @@ html.mwwg-open #mwwBar { display: block; }
 
     <!-- HEADER -->
     <div class="hdr" style="border-bottom:none;padding-bottom:12px;">
-      <div class="hdr-row">
-        <div class="hdr-left">
-          <h1>Expense Planning</h1>
-          <div class="period" id="periodLabel">May 15 – May 28, 2026</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;">
-        <div class="day-badge" id="dayBadge">Day 1</div>
+      <div class="hdr-row" style="align-items:center;">
+        <div class="hdr-left"><h1 style="margin-bottom:0;">Expense Planning</h1></div>
         <div class="day-badge" style="cursor:pointer;color:var(--sub);font-size:10px;" onclick="confirmResetPeriod()" title="Reset this period">↺</div>
       </div>
-      </div>
-      <div class="prog-wrap">
-        <div class="prog-meta"><span id="progStart">May 15</span><span id="progEnd">May 29 · payday</span></div>
+      <div class="prog-wrap plan-prog">
         <div class="prog-bg"><div class="prog-fill" id="progFill" style="width:7%"></div></div>
+        <div class="prog-meta"><span id="periodLabel"></span><span id="dayBadge"></span></div>
       </div>
     </div>
 
@@ -1228,7 +1229,7 @@ html.mwwg-open #mwwBar { display: block; }
   <div class="section">
     <div class="sec-head sec-head-sticky">
       <div class="sec-head-left"><div class="sec-dot" style="background:var(--blue)"></div><span class="sec-label">Fixed Costs</span></div>
-      <span class="sec-right" id="fixedCostsTotal">$0.00</span>
+      <span style="display:flex;align-items:center;gap:14px;"><span class="sec-right" id="fixedCostsTotal">$0.00</span><span class="sec-action" onclick="openBillEdit(null)">+ Add</span></span>
     </div>
     <div class="sec-body" id="fixedCostsBody"></div>
   </div>
@@ -2630,16 +2631,14 @@ function renderExpensePage() {
 
   const y0 = p0.getFullYear(), y1 = periodEndDate.getFullYear();
   document.getElementById('periodLabel').textContent = y0 === y1
-    ? periodStart + ' – ' + periodEndStr + ', ' + y0
+    ? periodStart + ' – ' + periodEndStr
     : periodStart + ', ' + y0 + ' – ' + periodEndStr + ', ' + y1;
-  document.getElementById('progStart').textContent   = periodStart;
-  document.getElementById('progEnd').textContent     = periodEndStr + ' · last day';
 
   // Period progress — how far through the 14-day period we are
   const totalDays = Math.round((periodEndDate - p0) / 86400000) + 1; // e.g. 14
   const dayNum    = Math.max(1, Math.floor((now - p0) / 86400000) + 1);
   const pct       = Math.min(100, Math.max(0, ((dayNum - 1) / totalDays) * 100));
-  document.getElementById('dayBadge').textContent = 'Day ' + dayNum;
+  document.getElementById('dayBadge').textContent = 'Day ' + Math.min(dayNum, totalDays) + ' of ' + totalDays;
   document.getElementById('progFill').style.width = pct + '%';
 
   // ── STANDINGS ──
@@ -5264,28 +5263,24 @@ function renderInvSummary(cis) {
   const I = getInv(), body = document.getElementById('invSummaryBody');
   if (!I.funds.length) { body.innerHTML = '<div class="ctbl-empty">No accounts yet — tap + Account</div>'; return; }
   const ret = I.funds.filter(f => f.retire);
-  // Each value shows the $ and, under it, the % of my contributions
-  const cell = (v, base) => `<div class="dcell"><div style="color:${invCol(v)};">${v === null ? '—' : fmtD(v)}</div><div class="inv-p">${v === null ? '' : invPct(v, base)}</div></div>`;
-  const vals = st => `<div class="dcell"><div style="color:var(--text);font-weight:500;">${fmtD(st.current || 0)}</div><div class="inv-p">in ${fmtD(st.contributed || 0)}</div></div>`
-    + cell(st.itd, st.contributed) + cell(st.ytd, st.contributed) + cell(st.l12, st.contributed);
+  // Fits the screen: every amount always visible; the account name swipes in its cell if it's long. L12M is in the summary above.
+  const cell = (v, base) => `<div class="r inv-c"><div style="color:${invCol(v)};">${v === null ? '—' : fmtD(v)}</div><div class="inv-p">${v === null ? '' : invPct(v, base)}</div></div>`;
+  const vals = st => `<div class="r inv-c"><div style="color:var(--text);font-weight:500;">${fmtD(st.current || 0)}</div><div class="inv-p">in ${fmtD(st.contributed || 0)}</div></div>`
+    + cell(st.itd, st.contributed) + cell(st.ytd, st.contributed);
   const row = (name, sub, st, color, onclick) => `<div class="ctbl-row" style="--cat:${invFC(color)};${onclick ? '' : 'cursor:default;'}" ${onclick ? `onclick="${onclick}"` : ''}>
-      <div class="dstick"><div style="min-width:0;"><div class="ctbl-name">${esc(name)}</div>${sub ? `<div class="inv-p" style="text-align:left;">${sub}</div>` : ''}</div></div>${vals(st)}</div>`;
+      <div style="min-width:0;"><div class="ctbl-name">${esc(name)}</div>${sub ? `<div class="inv-p">${sub}</div>` : ''}</div>${vals(st)}</div>`;
   const tot = invGroup(I.funds.map(f => f.id), cis);
-  const COLS = '128px 104px 100px 96px 96px';
-  body.innerHTML = `
-    <div class="ctbl dtbl inv-tbl">
-      <div class="dscroll">
-        <div class="dinner" style="--cols:${COLS};">
-          <div class="ctbl-head"><div class="dstick">Account</div><div class="r">Current · in</div><div class="r">ITD gain</div><div class="r">YTD</div><div class="r">L12M</div></div>
-          <div class="ctbl-rows">
-            ${I.funds.map(f => row(f.name, f.retire ? 'Retirement' : '', invFundStats(f.id, cis), f.color, `openFundSheet('${f.id}')`)).join('')}
-            ${ret.length ? row('Retirement funds', ret.length + ' accounts', invGroup(ret.map(f => f.id), cis), 'var(--sub)', '') : ''}
-          </div>
-          <div class="ctbl-foot"><div class="dstick" style="color:var(--sub);">Total · ${I.funds.length}</div>${vals(tot)}</div>
-        </div>
-      </div>
-    </div>
-    <div style="font-family:var(--mono);font-size:9px;color:var(--sub2);line-height:1.6;margin-top:8px;">“in” = my contributions. ITD = current − my contributions. YTD and L12M = growth since the check-in closest to Jan 1 / a year before the latest. % is of my contributions.</div>`;
+  const { tbl, rows } = makeTable('minmax(0,1fr) 86px 74px 70px', [{t:'Account'}, {t:'Current', r:1}, {t:'ITD', r:1}, {t:'YTD', r:1}]);
+  tbl.classList.add('inv-tbl');
+  rows.innerHTML = I.funds.map(f => row(f.name, f.retire ? 'Retirement' : '', invFundStats(f.id, cis), f.color, `openFundSheet('${f.id}')`)).join('')
+    + (ret.length ? row('Retirement funds', ret.length + ' accounts', invGroup(ret.map(f => f.id), cis), 'var(--sub)', '') : '');
+  const foot = document.createElement('div');
+  foot.className = 'ctbl-foot';
+  foot.innerHTML = `<div style="color:var(--sub);">Total</div>${vals(tot)}`;
+  tbl.appendChild(foot);
+  body.innerHTML = '';
+  body.appendChild(tbl);
+  body.insertAdjacentHTML('beforeend', '<div style="font-family:var(--mono);font-size:9px;color:var(--sub2);line-height:1.6;margin-top:8px;">“in” = my contributions. ITD = current − my contributions. YTD = growth since the check-in closest to Jan 1. % is of my contributions.</div>');
 }
 
 function renderInvContribs() {
@@ -7033,40 +7028,19 @@ initCollapsibles();
 
 // Text that doesn't fit swipes sideways in place; a soft fade on the right shows there's more
 const OVF_SEL = '.ctbl-name, .ctbl-co, .goal-r .goal-text, .ctbl-cat, .proj-sub, .hb-name, .rc-tip, .xs';
-// Every table shows its lines in full: short labels (names, companies, categories) widen the table, which then
-// scrolls sideways; long text (notes, goal text, tips) wraps onto more lines instead of being cut off.
+// Every line shows in full without pushing the amounts off screen: short labels (names, companies, categories)
+// swipe sideways inside their own cell (a soft fade shows there's more); long text (notes, goal text, tips) wraps.
 const FIT_SEL = '.ctbl-name, .ctbl-co, .ctbl-cat, .goal-text, .proj-sub, .rc-tip, .xs, .hb-name';
-const FIT_WRAP_AT = 32;   // characters: longer text wraps instead of widening the table
+const FIT_WRAP_AT = 32;   // characters: longer text wraps onto more lines instead of swiping
 function fitCandidates(root) {
-  const set = new Set(root.querySelectorAll(FIT_SEL));
-  root.querySelectorAll('.ctbl-head > *, .ctbl-row > *, .ctbl-foot > *').forEach(c => {
-    const o = getComputedStyle(c).overflowX; if (o !== 'visible') set.add(c);
-  });
-  return [...set].filter(el => el.offsetParent !== null);
+  return [...root.querySelectorAll(FIT_SEL)].filter(el => el.offsetParent !== null);
 }
 function fitTable(tbl) {
   tbl.classList.remove('ctbl-wide', 'at-end'); tbl.style.removeProperty('--tw');
-  let prev = Infinity;
-  for (let pass = 0; pass < 4; pass++) {
-    let need = 0;
-    fitCandidates(tbl).forEach(el => {
-      const extra = el.scrollWidth - el.clientWidth;
-      if (extra <= 1) return;
-      if (el.textContent.trim().length >= FIT_WRAP_AT || el.matches('.goal-text, .rc-tip')) { el.classList.add('wrapx'); return; }
-      need = Math.max(need, extra);
-    });
-    if (!need) break;
-    if (need >= prev) {   // widening didn't help (a fixed-width column): undo the last step
-      const w = parseFloat(tbl.style.getPropertyValue('--tw')) - prev - 6;
-      if (w > tbl.clientWidth) tbl.style.setProperty('--tw', w + 'px'); else { tbl.classList.remove('ctbl-wide'); tbl.style.removeProperty('--tw'); }
-      break;
-    }
-    const cur = parseFloat(tbl.style.getPropertyValue('--tw')) || tbl.clientWidth;
-    tbl.classList.add('ctbl-wide');
-    tbl.style.setProperty('--tw', (cur + need + 6) + 'px');
-    prev = need;
-  }
-  if (tbl.classList.contains('ctbl-wide')) tbl.classList.toggle('at-end', tbl.scrollLeft + tbl.clientWidth >= tbl.scrollWidth - 2);
+  fitCandidates(tbl).forEach(el => {
+    if (el.scrollWidth - el.clientWidth <= 1) return;
+    if (el.textContent.trim().length >= FIT_WRAP_AT || el.matches('.goal-text, .rc-tip')) el.classList.add('wrapx');
+  });
 }
 function fitTables() {
   const page = document.querySelector('.page.active');
