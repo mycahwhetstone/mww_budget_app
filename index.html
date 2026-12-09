@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>Mycah's Budget App</title>
+<title>MWW Budget</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Budget">
@@ -931,6 +931,14 @@ html.light .page .section > .sec-head { box-shadow: 0 3px 12px rgba(15,20,35,0.1
   -webkit-mask-image: none !important; mask-image: none !important; }
 /* Household income: pay methods */
 .hh-sub { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sub); margin: 14px 0 8px; }
+.pm-row { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
+.pm-row .inp { width: auto; flex: 1; min-width: 0; padding: 9px 10px; font-size: 13px; }
+.pm-row .pm-tag { flex: 0 0 60px; font-family: var(--mono); font-size: 11px; text-transform: uppercase; }
+.pm-row .sign-btn { flex: 0 0 58px; padding: 9px 0; font-size: 11px; }
+.pm-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pm); flex-shrink: 0; }
+.pm-sub { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 9.5px; color: var(--sub2); margin: 4px 0 0 14px; }
+.pm-sub .reorder-btns button { padding: 2px 8px; }
+.setup-for { display: inline-block; font-family: var(--mono); font-size: 9px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 6px; padding: 3px 8px; margin-bottom: 8px; color: var(--for); background: color-mix(in srgb, var(--for) 14%, transparent); border: 1px solid color-mix(in srgb, var(--for) 35%, transparent); }
 .hh-sub span { text-transform: none; letter-spacing: 0; color: var(--sub2); margin-left: 6px; }
 .hh-item { border: 1px dashed var(--border2); border-radius: 10px; padding: 8px 10px 10px; margin-bottom: 8px; }
 .hh-item-h { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text2); margin-bottom: 8px; }
@@ -1170,7 +1178,7 @@ html.mwwg-open #mwwBar { display: block; }
 
   </div><!-- end expense-sticky -->
 
-  <!-- ADJUSTMENTS -->
+  <!-- ADJUSTMENTS (credit-card rows come from Settings › Payment Methods) -->
   <div class="section">
     <div class="sec-head">
       <div class="sec-head-left"><div class="sec-dot" style="background:var(--yellow)"></div><span class="sec-label">Adjustments</span></div>
@@ -1179,30 +1187,25 @@ html.mwwg-open #mwwBar { display: block; }
     <div class="sec-body">
       <div class="ctbl" style="--cols:12px minmax(0,1fr) 100px;">
         <div class="ctbl-head"><div></div><div>Adjustment</div><div class="r">Amount</div></div>
-        <div class="ctbl-rows" id="adjRows">
-        <div class="ctbl-row" id="pr-cc1" onclick="openPreset('cc1')"><div class="preset-pip cc"></div><div class="ctbl-name">CC1</div><div class="preset-val" id="pv-cc1">—</div></div>
-        <div class="ctbl-row" id="pr-cc2" onclick="openPreset('cc2')"><div class="preset-pip cc"></div><div class="ctbl-name">CC2</div><div class="preset-val" id="pv-cc2">—</div></div>
-        <div class="ctbl-row" id="pr-upi" onclick="openPreset('upi')"><div class="preset-pip inc"></div><div class="ctbl-name">Upcoming Income</div><div class="preset-val" id="pv-upi">—</div></div>
-        <div class="ctbl-row" id="pr-oth" onclick="openPreset('oth')"><div class="preset-pip other"></div><div class="ctbl-name">Other</div><div class="preset-val" id="pv-oth">—</div></div>
-        </div>
+        <div class="ctbl-rows" id="adjRows"></div>
         <div class="ctbl-foot"><div style="grid-column:1 / 3;color:var(--sub);">Net adjustments</div><div class="r" id="adjNet" style="font-size:13px;font-weight:500;">$0.00</div></div>
       </div>
     </div>
   </div>
 
-  <!-- BILLS THIS PERIOD -->
+  <!-- THIS PAYCHECK -->
   <div class="section">
     <div class="sec-head">
-      <div class="sec-head-left"><div class="sec-dot" style="background:var(--blue)"></div><span class="sec-label">Bills This Period</span></div>
+      <div class="sec-head-left"><div class="sec-dot" style="background:var(--blue)"></div><span class="sec-label">This Paycheck</span></div>
       <span class="sec-right" id="paidCount">0 / 0 paid</span>
     </div>
     <div class="sec-body" id="billsCurrentBody"></div>
   </div>
 
-  <!-- SHORT TERM -->
+  <!-- NEXT PAYCHECK -->
   <div class="section">
     <div class="sec-head">
-      <div class="sec-head-left"><div class="sec-dot" style="background:var(--yellow)"></div><span class="sec-label">Short Term</span></div>
+      <div class="sec-head-left"><div class="sec-dot" style="background:var(--yellow)"></div><span class="sec-label">Next Paycheck</span></div>
       <div style="display:flex;align-items:center;gap:12px;">
         <span class="sec-right" id="shortLabel">Next period</span>
         <span class="sec-action" onclick="openPeriodAdj('short', null)">+ Add</span>
@@ -1212,12 +1215,12 @@ html.mwwg-open #mwwBar { display: block; }
     <div class="sec-body" style="padding-top:0;" id="shortAdjBody"></div>
   </div>
 
-  <!-- LONG TERM -->
+  <!-- TWO PAYCHECKS OUT -->
   <div class="section">
     <div class="sec-head">
-      <div class="sec-head-left"><div class="sec-dot" style="background:var(--red)"></div><span class="sec-label">Long Term</span></div>
+      <div class="sec-head-left"><div class="sec-dot" style="background:var(--red)"></div><span class="sec-label">Two Paychecks Out</span></div>
       <div style="display:flex;align-items:center;gap:12px;">
-        <span class="sec-right">2+ paychecks out</span>
+        <span class="sec-right" id="longLabel">Period after next</span>
         <span class="sec-action" onclick="openPeriodAdj('long', null)">+ Add</span>
       </div>
     </div>
@@ -1834,6 +1837,18 @@ html.mwwg-open #mwwBar { display: block; }
     </div>
   </div>
 
+  <!-- PAYMENT METHODS -->
+  <div class="section">
+    <div class="sec-head sec-head-sticky">
+      <div class="sec-head-left"><div class="sec-dot" style="background:var(--orange)"></div><span class="sec-label">Payment Methods</span></div>
+      <span class="sec-action" onclick="addPayMethod()">+ Add</span>
+    </div>
+    <div class="sec-body">
+      <div style="font-family:var(--mono);font-size:9.5px;color:var(--sub2);line-height:1.6;">Every account or card a bill is paid from. Tap Bank / Card to switch a method's type — each card gets its own line in Plan › Adjustments. Tag is the short label shown on each bill (blank = the name).</div>
+      <div id="payMethodsBody"></div>
+    </div>
+  </div>
+
   <!-- ABOUT -->
   <div class="section">
     <div class="sec-head sec-head-sticky">
@@ -1858,7 +1873,7 @@ html.mwwg-open #mwwBar { display: block; }
         <div class="about-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-5"/><path d="M12 16V7"/><path d="M17 16v-8"/></svg></div>
         <div class="about-info">
           <div class="about-title">Budget</div>
-          <div class="about-desc">Monthly income overview. Set your expected income, essential, discretionary, and saving targets. Track recommended vs actual spending percentages and manage upcoming savings funds.</div>
+          <div class="about-desc">Monthly income overview. Set your expected income, essential, discretionary, and saving targets. Track recommended vs actual spending percentages, and list upcoming savings funds with a planned amount (progress toward them lives on Projects).</div>
         </div>
       </div>
       <div class="about-card">
@@ -1871,7 +1886,7 @@ html.mwwg-open #mwwBar { display: block; }
       <div class="about-card">
         <div class="about-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4.5l8 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></div>
         <div class="about-info">
-          <div class="about-title">Costs (More menu)</div>
+          <div class="about-title">Costs</div>
           <div class="about-desc">Your fixed costs — the exact bills. Every bill lives here — name, company, due date, amount, pay method, autopay, and essential status. Edits here automatically update Expense Planning. Includes a summary breakdown by pay method, priority, and week.</div>
         </div>
       </div>
@@ -1928,7 +1943,7 @@ html.mwwg-open #mwwBar { display: block; }
         <div class="about-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5h4l10.5-10.5-4-4L4.5 15.5z"/><path d="m13 7 4 4"/></svg></div>
         <div class="about-info">
           <div class="about-title">Setup Questionnaire</div>
-          <div class="about-desc">A step-by-step survey that fills in every page — paychecks, bills, budget, funds, emergency fund, debt, projects and goals. Answers are saved as a separate draft; nothing changes until you choose Apply on the last step.</div>
+          <div class="about-desc">A step-by-step survey that fills in every page — paychecks, bills, payment methods, budget, funds, emergency fund, debt, projects and goals. Each step's title says whether it's for Expense Planning, the Budget, or another page. Answers are saved as a separate draft; nothing changes until you choose Apply on the last step.</div>
         </div>
       </div>
     </div>
@@ -2129,12 +2144,7 @@ html.mwwg-open #mwwBar { display: block; }
 
   <div style="padding:0 18px;margin-bottom:6px;">
     <div class="field-lbl" style="font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--sub);margin-bottom:8px;">Pay Method</div>
-    <div style="display:flex;gap:6px;">
-      <button class="t-btn" id="mSAV" onclick="setBillMethod('SAV')">Savings</button>
-      <button class="t-btn" id="mCHK" onclick="setBillMethod('CHK')">Checking</button>
-      <button class="t-btn" id="mCC1" onclick="setBillMethod('CC1')">CC1</button>
-      <button class="t-btn" id="mCC2" onclick="setBillMethod('CC2')">CC2</button>
-    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;" id="billMethodBtns"></div>
   </div>
 
   <div style="display:flex;gap:10px;padding:0 18px;margin:14px 0;">
@@ -2163,19 +2173,9 @@ html.mwwg-open #mwwBar { display: block; }
 <div class="more-tray" id="moreTray">
   <div class="more-handle"></div>
   <div style="max-height:72vh;overflow-y:auto;">
-  <div class="more-item" onclick="goToCosts()">
-    <span class="more-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4.5l8 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span>
-    <div class="more-info"><div class="more-label">Costs</div><div class="more-sub">Fixed costs — every bill, due date, amount</div></div>
-    <span class="more-arrow">›</span>
-  </div>
-  <div class="more-item" onclick="goToGoals()">
-    <span class="more-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6"/></svg></span>
-    <div class="more-info"><div class="more-label">Goals</div><div class="more-sub">Tiered financial goals</div></div>
-    <span class="more-arrow">›</span>
-  </div>
-  <div class="more-item" onclick="goToDebt()">
-    <span class="more-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path d="M7 14.5h3"/></svg></span>
-    <div class="more-info"><div class="more-label">Debt</div><div class="more-sub">Loans, balances, monthly payments</div></div>
+  <div class="more-item" onclick="goToInvest()">
+    <span class="more-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 17 5.5-5.5 4 4 7.5-7.5"/><path d="M15 8h5.5v5.5"/></svg></span>
+    <div class="more-info"><div class="more-label">Investments</div><div class="more-sub">Account balances, contributions, growth</div></div>
     <span class="more-arrow">›</span>
   </div>
   <div class="more-item" onclick="goToEF()">
@@ -2186,6 +2186,16 @@ html.mwwg-open #mwwBar { display: block; }
   <div class="more-item" onclick="goToSchedule()">
     <span class="more-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span>
     <div class="more-info"><div class="more-label">Paycheck Schedule</div><div class="more-sub">Pay dates, Paycheck 1 / 2, date overrides</div></div>
+    <span class="more-arrow">›</span>
+  </div>
+  <div class="more-item" onclick="goToDebt()">
+    <span class="more-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path d="M7 14.5h3"/></svg></span>
+    <div class="more-info"><div class="more-label">Debt</div><div class="more-sub">Loans, balances, monthly payments</div></div>
+    <span class="more-arrow">›</span>
+  </div>
+  <div class="more-item" onclick="goToGoals()">
+    <span class="more-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6"/></svg></span>
+    <div class="more-info"><div class="more-label">Goals</div><div class="more-sub">Tiered financial goals</div></div>
     <span class="more-arrow">›</span>
   </div>
   <div class="more-item" onclick="goToReport()">
@@ -2205,7 +2215,7 @@ html.mwwg-open #mwwBar { display: block; }
   </div>
   <div class="more-item" onclick="goToSettings()">
     <span class="more-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span>
-    <div class="more-info"><div class="more-label">Settings</div><div class="more-sub">Theme, text size, about</div></div>
+    <div class="more-info"><div class="more-label">Settings</div><div class="more-sub">Theme, payment methods, text size, about</div></div>
     <span class="more-arrow">›</span>
   </div>
   </div>
@@ -2230,9 +2240,9 @@ html.mwwg-open #mwwBar { display: block; }
 <!-- NAV -->
 <nav class="nav">
   <div class="ni" id="nav-budget" onclick="navTo('budget')"><div class="ni-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-5"/><path d="M12 16V7"/><path d="M17 16v-8"/></svg></div><div class="ni-lbl">Budget</div></div>
+  <div class="ni" id="nav-monthly" onclick="navTo('monthly')"><div class="ni-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4.5l8 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></div><div class="ni-lbl">Costs</div></div>
   <div class="ni" id="nav-expense" onclick="navTo('expense')"><div class="ni-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4.5" width="13" height="16" rx="2"/><path d="M9.5 3.5h5v3h-5z"/><path d="M9 11.5h6M9 15.5h4"/></svg></div><div class="ni-lbl">Plan</div></div>
   <div class="ni" id="nav-projects" onclick="navTo('projects')"><div class="ni-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 3.5 8 12 12.5 20.5 8z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5"/><path d="m3.5 16.5 8.5 4.5 8.5-4.5"/></svg></div><div class="ni-lbl">Projects</div></div>
-  <div class="ni" id="nav-investments" onclick="navTo('investments')"><div class="ni-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 17 5.5-5.5 4 4 7.5-7.5"/><path d="M15 8h5.5v5.5"/></svg></div><div class="ni-lbl">Invest</div></div>
   <div class="ni" id="nav-more" onclick="openMore()"><div class="ni-icon">⋯</div><div class="ni-lbl">More</div></div>
 </nav>
 <div class="toast" id="toastEl"></div>
@@ -2281,6 +2291,34 @@ function ymd(d) {
 function esc(v) {
   return String(v == null ? '' : v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
+
+// ══════════════════════════════════════
+// PAYMENT METHODS — the accounts and cards bills are paid from.
+// Set in the Setup Questionnaire and Settings › Payment Methods. A bill stores the method's id,
+// which never changes; only the name, tag and type do. Credit cards get a line in Plan › Adjustments.
+// ══════════════════════════════════════
+const METHOD_PALETTE = ['var(--blue)', 'var(--yellow)', 'var(--red)', 'var(--orange)', 'var(--teal)', '#b48cf5', '#f07aa8', 'var(--green)'];
+const DEFAULT_PAY_METHODS = [
+  { id:'SAV', label:'Savings',  short:'SAV', kind:'bank', color:'var(--blue)' },
+  { id:'CHK', label:'Checking', short:'CHK', kind:'bank', color:'var(--yellow)' },
+  { id:'CC1', label:'CC1',      short:'CC1', kind:'card', color:'var(--red)' },
+  { id:'CC2', label:'CC2',      short:'CC2', kind:'card', color:'var(--orange)' },
+];
+function getPayMethods() {
+  const m = lsJSON('mww_pay_methods', null);
+  return Array.isArray(m) && m.length ? m : JSON.parse(JSON.stringify(DEFAULT_PAY_METHODS));
+}
+function savePayMethods(list) { localStorage.setItem('mww_pay_methods', JSON.stringify(list)); }
+function payMethod(id) { return getPayMethods().find(m => m.id === id) || null; }
+function methodLabel(id) { const m = payMethod(id); return m ? m.label : (id || '—'); }
+function methodColor(id) { const m = payMethod(id); return m && m.color ? m.color : 'var(--sub)'; }
+function methodTag(id) {
+  const m = payMethod(id), c = methodColor(id), t = m ? (m.short || m.label) : (id || '—');
+  return `<span class="tag" style="background:color-mix(in srgb, ${c} 14%, transparent);color:${c};max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;">${esc(t)}</span>`;
+}
+function nextMethodColor(list) { const used = list.map(m => m.color); return METHOD_PALETTE.find(c => !used.includes(c)) || METHOD_PALETTE[list.length % METHOD_PALETTE.length]; }
+function newMethodId() { return 'M' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
+function defaultMethodId(list) { list = list || getPayMethods(); const b = list.find(m => m.kind === 'bank'); return (b || list[0]).id; }
 
 // Extra pay periods (marked with x)
 
@@ -2503,14 +2541,25 @@ let activePreset = null, pSelSign = -1;
 let activeSheet  = null;
 let prevPage     = 'expense';
 
-const presetCfg = {
-  cc1: { label:'CC1',             fixedSign:true,  defaultSign:-1 },
-  cc2: { label:'CC2',             fixedSign:true,  defaultSign:-1 },
-  upi: { label:'Upcoming Income', fixedSign:false, defaultSign: 1 },
-  oth: { label:'Other',           fixedSign:false, defaultSign: 1 },
-};
-const presets     = { cc1:0, cc2:0, upi:0, oth:0 };
-const presetSigns = { cc1:-1, cc2:-1, upi:1, oth:1 };
+// Adjustment rows on Plan: one per credit card (key = card id in lower case, so CC1 → cc1 as before),
+// then Upcoming Income and Other.
+let presetCfg = {};
+const presets     = {};
+const presetSigns = {};
+function buildPresetCfg() {
+  const cfg = {};
+  getPayMethods().filter(m => m.kind === 'card').forEach(m => {
+    cfg[m.id.toLowerCase()] = { label: m.label, fixedSign:true, defaultSign:-1, card:true };
+  });
+  cfg.upi = { label:'Upcoming Income', fixedSign:false, defaultSign: 1 };
+  cfg.oth = { label:'Other',           fixedSign:false, defaultSign: 1 };
+  presetCfg = cfg;
+  Object.keys(cfg).forEach(k => {
+    if (presets[k] === undefined) presets[k] = 0;
+    if (presetSigns[k] === undefined) presetSigns[k] = cfg[k].defaultSign;
+  });
+}
+buildPresetCfg();
 
 // ══════════════════════════════════════
 // LOAD / SAVE localStorage
@@ -2565,7 +2614,7 @@ function loadState() {
     bankBalance = null;
     shortAdjs   = [];
     longAdjs    = [];
-    Object.keys(presets).forEach(k => { presets[k] = 0; presetSigns[k] = presetCfg[k].defaultSign; });
+    Object.keys(presets).forEach(k => { presets[k] = 0; presetSigns[k] = presetCfg[k] ? presetCfg[k].defaultSign : 1; });
 
     // Carry planned adjustments forward:
     //   last period's Short Term → this period's Adjustments
@@ -2597,7 +2646,7 @@ function loadState() {
 // ══════════════════════════════════════
 function adjTotal() {
   let t = 0;
-  Object.keys(presets).forEach(k => { if (presets[k]) t += presetSigns[k] * presets[k]; });
+  Object.keys(presetCfg).forEach(k => { if (presets[k]) t += presetSigns[k] * presets[k]; });
   extraItems.forEach(i => t += i.signed);
   return t;
 }
@@ -2611,11 +2660,6 @@ function fmtD(n) {
   return (n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 }
 
-function tagClass(method) {
-  if (method==='SAV') return 't-sav';
-  if (method==='CHK') return 't-chk';
-  return 't-cc';
-}
 
 // ══════════════════════════════════════
 // RENDER EXPENSE PAGE
@@ -2712,6 +2756,7 @@ function renderExpensePage() {
   const paidN = currentBills.filter(b => billsPaid[b.id]).length;
   document.getElementById('paidCount').textContent = paidN + ' / ' + currentBills.length + ' paid';
   document.getElementById('shortLabel').textContent = p1 ? p1.toLocaleDateString('en-US',opts) + ' period' : 'Next period';
+  document.getElementById('longLabel').textContent = p2 ? p2.toLocaleDateString('en-US',opts) + ' period' : 'Period after next';
   renderPlanBills(document.getElementById('billsShortBody'), shortBills, false, p1);
   renderPlanBills(document.getElementById('billsLongBody'),  longBills,  false, p2);
 }
@@ -2747,7 +2792,7 @@ function renderPlanBills(body, bills, checkable, periodStart) {
       </div>
       <div class="ctbl-amt-cell">
         <div class="ctbl-amt">${fmtD(bill.amt)}</div>
-        <div class="bill-reg-tags"><span class="tag ${tagClass(bill.method)}">${bill.method}</span></div>
+        <div class="bill-reg-tags">${methodTag(bill.method)}</div>
       </div>`;
     rows.appendChild(el);
   });
@@ -2801,7 +2846,7 @@ function confirmResetPeriod() {
   bankBalance = null;
   shortAdjs   = [];
   longAdjs    = [];
-  Object.keys(presets).forEach(k => { presets[k] = 0; presetSigns[k] = presetCfg[k].defaultSign; });
+  Object.keys(presets).forEach(k => { presets[k] = 0; presetSigns[k] = presetCfg[k] ? presetCfg[k].defaultSign : 1; });
   saveState();
   renderExpensePage();
   renderPresetRows();
@@ -2830,7 +2875,7 @@ function openPreset(key) {
   if (!cfg.fixedSign) { signRow.style.display='flex'; setPSign(presetSigns[key]); }
   else { signRow.style.display='none'; pSelSign = cfg.defaultSign; }
   const btn = document.getElementById('presetSaveBtn');
-  btn.className = 'save-btn ' + ((key==='cc1'||key==='cc2') ? 'sr' : key==='upi' ? 'sg' : 'sy');
+  btn.className = 'save-btn ' + (cfg.card ? 'sr' : key==='upi' ? 'sg' : 'sy');
   document.getElementById('presetClearBtn').style.display = presets[key] ? 'block' : 'none';
   openSheetEl('sheetPreset');
   setTimeout(() => document.getElementById('presetAmt').focus(), 340);
@@ -2852,20 +2897,17 @@ function clearPreset() {
   saveState(); renderPresetRows(); renderExpensePage(); closeSheet(); showToast('Cleared');
 }
 function renderPresetRows() {
-  ['cc1','cc2','upi','oth'].forEach(key => {
-    const amt = presets[key], sign = presetSigns[key];
-    const valEl = document.getElementById('pv-'+key);
-    const rowEl = document.getElementById('pr-'+key);
-    if (!amt) {
-      valEl.textContent='—'; valEl.className='preset-val'; rowEl.classList.remove('has-value');
-    } else {
-      const prefix = sign>=0?'+':'-';
-      const cls = (key==='cc1'||key==='cc2') ? 'active-cc' : key==='upi' ? 'active-inc' : 'active-oth';
-      valEl.textContent = prefix+'$'+amt.toFixed(2);
-      valEl.className   = 'preset-val '+cls;
-      rowEl.classList.add('has-value');
-    }
-  });
+  const rows = document.getElementById('adjRows');
+  if (!rows) return;
+  rows.querySelectorAll('.preset-r').forEach(e => e.remove());
+  rows.insertAdjacentHTML('afterbegin', Object.keys(presetCfg).map(key => {
+    const cfg = presetCfg[key], amt = presets[key], sign = presetSigns[key];
+    const pip = cfg.card ? 'cc' : key === 'upi' ? 'inc' : 'other';
+    const cls = cfg.card ? 'active-cc' : key === 'upi' ? 'active-inc' : 'active-oth';
+    return `<div class="ctbl-row preset-r${amt ? ' has-value' : ''}" id="pr-${key}" onclick="openPreset('${key}')">
+      <div class="preset-pip ${pip}"></div><div class="ctbl-name">${esc(cfg.label)}</div>
+      <div class="preset-val${amt ? ' ' + cls : ''}" id="pv-${key}">${amt ? (sign >= 0 ? '+' : '-') + '$' + amt.toFixed(2) : '—'}</div></div>`;
+  }).join(''));
 }
 
 // ══════════════════════════════════════
@@ -3392,8 +3434,6 @@ function catColor(cat) {
   return CAT_PALETTE[h % CAT_PALETTE.length];
 }
 
-const METHOD_COLORS = { SAV:'var(--blue)', CHK:'var(--yellow)', CC1:'var(--red)', CC2:'var(--orange)' };
-const METHOD_LABELS = { SAV:'Savings', CHK:'Checking', CC1:'CC1', CC2:'CC2' };
 
 function renderBillGroup(bodyId, bills) {
   const body = document.getElementById(bodyId);
@@ -3436,9 +3476,9 @@ function renderBillGroup(bodyId, bills) {
       </div>
       <div class="ctbl-amt-cell">
         <div class="ctbl-amt">${fmtD(bill.amt)}</div>
-        <div class="ctbl-bar"><div style="width:${pct}%;background:${METHOD_COLORS[bill.method] || 'var(--sub)'};"></div></div>
+        <div class="ctbl-bar"><div style="width:${pct}%;background:${methodColor(bill.method)};"></div></div>
         <div class="bill-reg-tags">
-          <span class="tag ${tagClass(bill.method)}">${bill.method}</span>
+          ${methodTag(bill.method)}
           ${bill.essential ? '<span class="tag" style="background:var(--gdim);color:var(--green);">ESS</span>' : '<span class="tag" style="background:var(--s3);color:var(--sub);">NON</span>'}
         </div>
       </div>`;
@@ -3480,26 +3520,34 @@ function renderMonthlySummary(bills, grandTotal, w12, w34) {
     });
   }
 
-  // ── By Pay Method ──
-  const methods = ['SAV','CHK','CC1','CC2'];
-  stackAndRows(panel('By Pay Method', 'var(--blue)', 'share of monthly'),
-    methods.map(m => ({ lbl: METHOD_LABELS[m], color: METHOD_COLORS[m], val: total(bills, b => b.method === m), n: count(bills, b => b.method === m) })));
+  // ── By Pay Method ── (every method in Settings › Payment Methods, in that order)
+  const methods = getPayMethods();
+  const known = new Set(methods.map(m => m.id));
+  const pmItems = methods.map(m => ({ lbl: esc(m.label), color: m.color || 'var(--sub)', val: total(bills, b => b.method === m.id), n: count(bills, b => b.method === m.id) }));
+  const orphan = bills.filter(b => !known.has(b.method));
+  if (orphan.length) pmItems.push({ lbl: 'Other', color: 'var(--sub)', val: total(orphan, () => true), n: orphan.length });
+  stackAndRows(panel('By Pay Method', 'var(--blue)', 'share of monthly'), pmItems);
 
-  // ── By Week ──
+  // ── By Week ── (the first three methods; the rest are noted underneath)
   const wk = panel('By Week', 'var(--yellow)', 'due day 1–14 / 15+');
-  const wkCols = ['SAV','CHK','CC1'];
+  const wkCols = methods.slice(0, 3).map(m => m.id);
+  const gcols = `style="grid-template-columns:minmax(0,1fr) repeat(${wkCols.length + 1}, 64px);"`;
+  const clip = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
   const grid = [];
-  grid.push(`<div class="sum-grid-row hd"><div>Weeks</div>${wkCols.map(m => `<div style="color:${METHOD_COLORS[m]};">${METHOD_LABELS[m]}</div>`).join('')}<div>Total</div></div>`);
+  grid.push(`<div class="sum-grid-row hd" ${gcols}><div>Weeks</div>${wkCols.map(m => `<div style="color:${methodColor(m)};${clip}">${esc(methodLabel(m))}</div>`).join('')}<div>Total</div></div>`);
   [['1 – 2', w12], ['3 – 4', w34]].forEach(([lbl, list]) => {
-    grid.push(`<div class="sum-grid-row"><div style="color:var(--text2);">${lbl}</div>${wkCols.map(m => {
+    grid.push(`<div class="sum-grid-row" ${gcols}><div style="color:var(--text2);">${lbl}</div>${wkCols.map(m => {
       const v = total(list, b => b.method === m);
-      return `<div style="color:${v > 0 ? METHOD_COLORS[m] : 'var(--sub2)'};">${v > 0 ? fmt(v) : '—'}</div>`;
+      return `<div style="color:${v > 0 ? methodColor(m) : 'var(--sub2)'};">${v > 0 ? fmt(v) : '—'}</div>`;
     }).join('')}<div style="color:var(--text);">${fmt(total(list, () => true))}</div></div>`);
   });
-  grid.push(`<div class="sum-grid-row tot"><div>Month</div>${wkCols.map(m => `<div>${fmt(total(bills, b => b.method === m))}</div>`).join('')}<div>${fmt(grandTotal)}</div></div>`);
+  grid.push(`<div class="sum-grid-row tot" ${gcols}><div>Month</div>${wkCols.map(m => `<div>${fmt(total(bills, b => b.method === m))}</div>`).join('')}<div>${fmt(grandTotal)}</div></div>`);
   wk.insertAdjacentHTML('beforeend', grid.join(''));
-  const cc2 = total(bills, b => b.method === 'CC2');
-  if (cc2 > 0) wk.insertAdjacentHTML('beforeend', `<div style="font-family:var(--mono);font-size:9px;color:var(--sub2);margin-top:4px;">+ ${fmtD(cc2)} on CC2 not shown</div>`);
+  const rest = bills.filter(b => !wkCols.includes(b.method));
+  if (rest.length) {
+    const names = [...new Set(rest.map(b => known.has(b.method) ? methodLabel(b.method) : 'Other'))].map(esc).join(', ');
+    wk.insertAdjacentHTML('beforeend', `<div style="font-family:var(--mono);font-size:9px;color:var(--sub2);margin-top:4px;">+ ${fmtD(total(rest, () => true))} on ${names} not shown</div>`);
+  }
 
   // ── By Priority ──
   stackAndRows(panel('By Priority', 'var(--green)', 'share of monthly'), [
@@ -3524,7 +3572,7 @@ function renderMonthlySummary(bills, grandTotal, w12, w34) {
 // BILL EDIT SHEET
 // ══════════════════════════════════════
 let editingBillId = null;
-let billEditMethod = 'SAV';
+let billEditMethod = null;
 let billEditAutopay = false;
 let billEditEssential = false;
 
@@ -3541,7 +3589,7 @@ function openBillEdit(id) {
   document.getElementById('billDueDay').value  = bill ? bill.dueDay : '';
   document.getElementById('billBudgeted').value = bill && bill.budgeted ? bill.budgeted.toFixed(2) : '';
 
-  billEditMethod    = bill ? bill.method    : 'SAV';
+  billEditMethod    = bill ? bill.method    : getPayMethods()[0].id;
   billEditAutopay   = bill ? bill.autopay   : false;
   billEditEssential = bill ? bill.essential : false;
 
@@ -3556,13 +3604,13 @@ function setBillMethod(m) {
   updateBillMethodBtns();
 }
 function updateBillMethodBtns() {
-  ['SAV','CHK','CC1','CC2'].forEach(m => {
-    const btn = document.getElementById('m'+m);
-    const active = m === billEditMethod;
-    if (m==='SAV') btn.className = 't-btn' + (active?' si':'');
-    else if (m==='CHK') btn.className = 't-btn' + (active?' sa':'');
-    else btn.className = 't-btn' + (active?' sd':'');
-  });
+  const list = getPayMethods();
+  // A bill on a method that was since removed keeps it until you pick another
+  const extra = list.some(m => m.id === billEditMethod) || !billEditMethod ? [] : [{ id: billEditMethod, label: billEditMethod + ' (removed)', color: 'var(--sub)' }];
+  document.getElementById('billMethodBtns').innerHTML = [...list, ...extra].map(m => {
+    const on = m.id === billEditMethod, c = m.color || 'var(--sub)';
+    return `<button class="t-btn" style="flex:1 1 21%;min-width:66px;${on ? `background:color-mix(in srgb, ${c} 14%, transparent);border-color:color-mix(in srgb, ${c} 45%, transparent);color:${c};` : ''}" onclick='setBillMethod(${JSON.stringify(m.id)})'>${esc(m.label)}</button>`;
+  }).join('');
 }
 function toggleBillAutopay() {
   billEditAutopay = !billEditAutopay;
@@ -4239,23 +4287,17 @@ function renderBudgetFunds() {
   if (!body) return;
   body.innerHTML = '';
   const TEAL = 'var(--teal)';
-  const { tbl, rows } = makeTable('14px minmax(0,1fr) 74px 74px', [{t:'#'}, {t:'Fund'}, {t:'Planned', r:1}, {t:'Current', r:1}]);
+  // Planned only — what's saved toward each one is tracked on Projects
+  const { tbl, rows } = makeTable('14px minmax(0,1fr) 90px', [{t:'#'}, {t:'Fund'}, {t:'Planned', r:1}]);
 
   budgetFunds.forEach((fund, i) => {
-    const pct = fund.planned > 0 ? Math.min(100, fund.current / fund.planned * 100) : 0;
     const el = document.createElement('div');
     el.className = 'ctbl-row static';
     el.style.setProperty('--cat', fund.name ? TEAL : 'transparent');
     el.innerHTML = `
       <div class="ctbl-num">${i+1}</div>
       <input class="budget-fund-name" type="text" placeholder="Fund name…" value="${esc(fund.name)}">
-      <div class="budget-fund-planned r" id="bfp-${i}" onclick="editFundField(${i},'planned')">${fund.planned > 0 ? fmtD(fund.planned) : '—'}</div>
-      <div class="budget-fund-current r" id="bfc-${i}" onclick="editFundField(${i},'current')">${fund.current > 0 ? fmtD(fund.current) : '—'}</div>
-      ${fund.planned > 0 ? `
-      <div style="grid-column:2 / 5;display:flex;align-items:center;gap:8px;margin-top:6px;">
-        <div class="ctbl-bar left" style="flex:1;margin:0;"><div style="width:${pct}%;background:${TEAL};"></div></div>
-        <span style="font-family:var(--mono);font-size:9px;color:${pct >= 100 ? 'var(--green)' : 'var(--sub)'};width:30px;text-align:right;">${Math.round(pct)}%</span>
-      </div>` : ''}`;
+      <div class="budget-fund-planned r" id="bfp-${i}" onclick="editFundField(${i},'planned')">${fund.planned > 0 ? fmtD(fund.planned) : '—'}</div>`;
     rows.appendChild(el);
     el.querySelector('input').addEventListener('blur', e => {
       budgetFunds[i].name = e.target.value;
@@ -4265,16 +4307,15 @@ function renderBudgetFunds() {
   });
 
   const tp = budgetFunds.reduce((s,f) => s + (f.planned || 0), 0);
-  const tc = budgetFunds.reduce((s,f) => s + (f.current || 0), 0);
   const foot = document.createElement('div');
   foot.className = 'ctbl-foot';
-  foot.innerHTML = `<div style="grid-column:1 / 3;color:var(--sub);">Total</div><div class="r" style="color:var(--text);">${fmtD(tp)}</div><div class="r" style="color:var(--text);font-weight:500;">${fmtD(tc)}</div>`;
+  foot.innerHTML = `<div style="grid-column:1 / 3;color:var(--sub);">Total</div><div class="r" style="color:var(--text);font-weight:500;">${fmtD(tp)}</div>`;
   tbl.appendChild(foot);
   body.appendChild(tbl);
 }
 
 function editFundField(idx, field) {
-  const elId = field === 'planned' ? 'bfp-' + idx : 'bfc-' + idx;
+  const elId = 'bfp-' + idx;
   const el = document.getElementById(elId);
   if (!el || el.querySelector('input')) return;
   const current = budgetFunds[idx][field];
@@ -4325,16 +4366,87 @@ function applySettingsUI() {
   document.getElementById('hhNote').textContent = hh.on
     ? (hn.length ? hn.length + ' other income source' + (hn.length > 1 ? 's' : '') + ' counted · ≈ ' + fmt(hhMonthly(hn)) + '/mo. Edit them in Paycheck Schedule › Pay Plan.' : 'No other income yet — add it in Paycheck Schedule › Pay Plan.')
     : 'Household adds other income — a partner\'s pay, a second job — each on its own schedule. Your saved household income is kept while this is off.';
+  renderPayMethodSettings();
   const hb = document.getElementById('hideNumsBtn');
   hb.innerHTML = hideNums ? MWW_ICON('eyeoff') + 'Hide Numbers: On' : MWW_ICON('eye') + 'Hide Numbers: Off';
   hb.className = 'sign-btn' + (hideNums ? ' sp' : '');
+}
+
+// ── Settings › Payment Methods ──
+function renderPayMethodSettings() {
+  const body = document.getElementById('payMethodsBody');
+  if (!body) return;
+  const list = getPayMethods();
+  const used = id => ALL_BILLS.filter(b => b.method === id).length;
+  body.innerHTML = list.map((m, i) => `
+    <div class="pm-row" style="--pm:${m.color || 'var(--sub)'};">
+      <span class="pm-dot"></span>
+      <input class="inp" type="text" value="${esc(m.label)}" placeholder="Name" autocomplete="off" onchange="editPayMethod(${i}, 'label', this.value)">
+      <input class="inp pm-tag" type="text" value="${esc(m.short || '')}" placeholder="Tag" maxlength="6" autocomplete="off" onchange="editPayMethod(${i}, 'short', this.value)">
+      <button class="sign-btn${m.kind === 'card' ? ' sn' : ' sp'}" onclick="editPayMethod(${i}, 'kind', '${m.kind === 'card' ? 'bank' : 'card'}')">${m.kind === 'card' ? 'Card' : 'Bank'}</button>
+      <span class="setup-x" onclick="removePayMethod(${i})" style="padding:0 4px;">✕</span>
+    </div>
+    <div class="pm-sub"><span>${used(m.id)} bill${used(m.id) === 1 ? '' : 's'}${m.kind === 'card' ? ' · line in Plan › Adjustments' : ''}</span>
+      <span class="reorder-btns"><button onclick="movePayMethod(${i}, -1)" ${i === 0 ? 'disabled' : ''}>↑</button><button onclick="movePayMethod(${i}, 1)" ${i === list.length - 1 ? 'disabled' : ''}>↓</button></span></div>`).join('');
+}
+// A card's line in Plan › Adjustments that has an amount this period stops counting if the card goes away
+function cardAmountOk(m, verb) {
+  const k = m.id.toLowerCase();
+  if (m.kind !== 'card' || !presets[k]) return true;
+  return confirm(m.label + ' has ' + fmtD(presets[k]) + ' in Plan › Adjustments this period. ' + verb + ' it removes that line, and the amount stops counting toward your standings.\n\nContinue?');
+}
+function afterPayMethodsChange() {
+  buildPresetCfg();
+  renderPayMethodSettings(); renderPresetRows(); renderExpensePage(); renderMonthlyPage();
+}
+function editPayMethod(i, key, val) {
+  const list = getPayMethods(), m = list[i];
+  if (!m) return;
+  if (key === 'label') {
+    if (!String(val).trim()) { showToast('Enter a name'); renderPayMethodSettings(); return; }
+    m.label = String(val).trim();
+  } else if (key === 'short') {
+    const t = String(val).trim().toUpperCase();
+    if (t) m.short = t; else delete m.short;
+  } else if (key === 'kind') {
+    if (val === 'bank' && !cardAmountOk(m, 'Making it a bank account')) return;
+    m.kind = val === 'card' ? 'card' : 'bank';
+  }
+  savePayMethods(list); afterPayMethodsChange();
+  if (key === 'kind') showToast(m.label + (m.kind === 'card' ? ' · credit card' : ' · bank account'));
+}
+function addPayMethod() {
+  const list = getPayMethods();
+  list.push({ id: newMethodId(), label: 'New card', kind: 'card', color: nextMethodColor(list) });
+  savePayMethods(list); afterPayMethodsChange();
+  const ins = document.querySelectorAll('#payMethodsBody .pm-row .inp:not(.pm-tag)');
+  const last = ins[ins.length - 1];
+  if (last) { last.focus(); last.select(); }
+  showToast('Name it, then tap Card to switch it to Bank if needed');
+}
+function removePayMethod(i) {
+  const list = getPayMethods(), m = list[i];
+  if (!m) return;
+  if (list.length <= 1) { showToast('Keep at least one payment method'); return; }
+  const n = ALL_BILLS.filter(b => b.method === m.id).length;
+  if (n) { showToast('Move the ' + n + ' bill' + (n > 1 ? 's' : '') + ' paid from ' + m.label + ' to another method on Costs first'); return; }
+  if (!cardAmountOk(m, 'Removing')) return;
+  if (!confirm('Remove "' + m.label + '"?')) return;
+  list.splice(i, 1);
+  savePayMethods(list); afterPayMethodsChange(); showToast('Removed');
+}
+function movePayMethod(i, dir) {
+  const list = getPayMethods(), j = i + dir;
+  if (j < 0 || j >= list.length) return;
+  [list[i], list[j]] = [list[j], list[i]];
+  savePayMethods(list); afterPayMethodsChange();
 }
 
 // ══════════════════════════════════════
 // BACKUP & TRANSFER
 // ══════════════════════════════════════
 const BACKUP_APP = 'mww-budget';
-const APP_VERSION = 'v63'; // stored in backups only — not shown in the app
+const APP_VERSION = 'v64'; // stored in backups only — not shown in the app
 const BACKUP_SKIP = ['mww_last_backup', 'mww_import_toast', 'mww_setup_showcur', 'mww_hide_nums'];
 
 function mwwKeys() {
@@ -4653,7 +4765,7 @@ const GOAL_CAT_DESC = {
   peach:  'Post-Core Goals — extras once the core is handled: HSA, 401k, vacation and future-expense funds. These only ever add to your Report Card.',
 };
 const DEFAULT_GOAL_DETAILS = {
-  g1:  'Pay every card in full each month — CC1 / CC2 on Plan should net to zero by the due date. No carried balance, no interest.',
+  g1:  'Pay every card in full each month — each card\'s line in Plan › Adjustments should net to zero by the due date. No carried balance, no interest.',
   g2:  'Every loan payment (car, mortgage, student loans) lands on or before its due day. Autopay on Costs helps; Debt shows each balance.',
   g3:  'Keep 3–6 months of essential bills in the emergency fund. Essential & EF shows your coverage and the next milestone.',
   g4:  'Contribute the full IRS Roth IRA limit each tax year. Track it under Investments › Contributions with the tax year in Notes.',
@@ -4663,7 +4775,7 @@ const DEFAULT_GOAL_DETAILS = {
   g8:  'Make HSA contributions every month for current and future medical costs.',
   g9:  'Research taxable brokerage accounts — fees, funds, and how much to put in once retirement accounts are on track.',
   g10: 'Contribute to the 401k beyond the match, ideally monthly.',
-  g11: 'Build a fund for trips and house projects — Projects and Budget › Upcoming / Savings Funds track progress.',
+  g11: 'Build a fund for trips and house projects — Projects tracks progress; Budget › Upcoming / Savings Funds holds the planned amount.',
   g12: 'Set money aside for big future costs (house, next car) so they don\'t become debt.',
 };
 const GOAL_STATUS_TXT = { green: 'On track', yellow: 'Partly there', red: 'Off track', '': 'Not set — tap the row to set a status' };
@@ -5574,6 +5686,13 @@ function setupFill() {
     });
     F['@' + path] = JSON.stringify(items);
   };
+  // Payment methods: replace the untouched starter list with the app's methods (before bills, which point at them)
+  const blankMethods = JSON.stringify(blankSetup().methods);
+  if (JSON.stringify(SETUP.methods) === blankMethods) {
+    SETUP.methods = getPayMethods();
+    F['@methods'] = JSON.stringify(SETUP.methods);
+    F['@methods:prev'] = blankMethods;
+  }
   fillList('bills', ALL_BILLS.map(b => ({ name: b.name, company: b.company || '', category: b.category || '', amt: r2(b.amt), budgeted: b.budgeted ? r2(b.budgeted) : '', dueDay: String(b.dueDay), method: b.method, autopay: !!b.autopay, essential: !!b.essential })));
   const hhCur = getHousehold();
   if (hhCur.on && !SETUP.household.on && !SETUP.household.sources.length) { SETUP.household.on = true; F['@household.on'] = '1'; }
@@ -5602,7 +5721,7 @@ function setupFill() {
   }
   // Funds: replace the untouched starter rows
   const blankFunds = JSON.stringify(blankSetup().funds);
-  const curFunds = (budgetFunds || []).filter(f => f.name).map(f => ({ name: f.name, planned: f.planned ? r2(f.planned) : '', current: f.current ? r2(f.current) : '' }));
+  const curFunds = (budgetFunds || []).filter(f => f.name).map(f => ({ name: f.name, planned: f.planned ? r2(f.planned) : '' }));
   if (JSON.stringify(SETUP.funds) === blankFunds && curFunds.length) {
     F['@funds:prev'] = blankFunds;
     SETUP.funds = [];
@@ -5634,6 +5753,7 @@ function setupUnfill() {
   });
   if (F['@household.on'] && !SETUP.household.sources.length) SETUP.household.on = false;
   if (F['@funds:prev'] && !SETUP.funds.length) SETUP.funds = JSON.parse(F['@funds:prev']);
+  if (F['@methods'] && JSON.stringify(SETUP.methods) === F['@methods']) SETUP.methods = JSON.parse(F['@methods:prev']);
   if (F['@goals'] && JSON.stringify(SETUP.goals) === F['@goals']) SETUP.goals = JSON.parse(F['@goals:prev']);
   // single fields
   Object.keys(F).forEach(path => {
@@ -5656,7 +5776,12 @@ function blankSetup() {
       disc: zero(DEFAULT_BUDGET_DISC),
       saving: zero(DEFAULT_BUDGET_SAVING),
     },
-    funds: [{ name:'Emergency Fund', planned:'', current:'' }, { name:'', planned:'', current:'' }, { name:'', planned:'', current:'' }],
+    funds: [{ name:'Emergency Fund', planned:'' }, { name:'', planned:'' }, { name:'', planned:'' }],
+    methods: [
+      { id:'CHK', label:'Checking', kind:'bank', color:'var(--yellow)' },
+      { id:'SAV', label:'Savings',  kind:'bank', color:'var(--blue)' },
+      { id:'CC1', label:'Credit card', kind:'card', color:'var(--red)' },
+    ],
     ef: { balance: '' },
     debts: [],
     projects: { surplus: '', otherIncome: '', list: [], payments: [] },
@@ -5682,6 +5807,9 @@ function loadSetup() {
   SETUP.goals.custom.forEach(g => { if (g.details === undefined) g.details = ''; });
   SETUP.household = SETUP.household || { on: false, me: '', sources: [] };
   SETUP.household.sources = SETUP.household.sources || [];
+  // Drafts from before payment methods were asked: start from the app's own methods so their bills still match
+  if (!Array.isArray(SETUP.methods) || !SETUP.methods.length) SETUP.methods = getPayMethods();
+  SETUP.funds.forEach(f => { delete f.current; });
 }
 function saveSetup() { localStorage.setItem('mww_setup_draft', JSON.stringify(SETUP)); }
 function getPath(o, path) { return path.split('.').reduce((x, k) => x == null ? undefined : x[k], o); }
@@ -5747,8 +5875,28 @@ function setupToggleGoal(id) {
   if (i > -1) k.splice(i, 1); else k.push(id);
   saveSetup(); renderSetup();
 }
+// Payment methods in the draft
+function setupMethodOpts() { return SETUP.methods.map((m, k) => [m.id, (m.label || '').trim() || 'Method ' + (k + 1)]); }
+function setupFixBillMethods() {   // a bill pointing at a removed method moves to the default one
+  const ids = new Set(SETUP.methods.map(m => m.id)), def = defaultMethodId(SETUP.methods);
+  SETUP.bills.forEach(b => { if (!ids.has(b.method)) b.method = def; });
+}
+function setupAddMethod() {
+  SETUP.methods.push({ id: newMethodId(), label: '', kind: 'card', color: nextMethodColor(SETUP.methods) });
+  saveSetup(); renderSetup();
+}
+function setupRemoveMethod(i) {
+  const M = SETUP.methods, m = M[i];
+  if (!m || M.length <= 1) { showToast('Keep at least one payment method'); return; }
+  const n = SETUP.bills.filter(b => b.method === m.id).length;
+  const rest = M.filter((x, k) => k !== i), to = rest.find(x => x.id === defaultMethodId(rest));
+  if (n && !confirm('Remove "' + (m.label || 'Method ' + (i + 1)) + '"? Its ' + n + ' bill' + (n > 1 ? 's' : '') + ' will move to ' + ((to.label || '').trim() || 'the first method') + '.')) return;
+  M.splice(i, 1);
+  setupFixBillMethods(); saveSetup(); renderSetup();
+}
+function setupMethodCount(dir) { if (dir > 0) setupAddMethod(); else setupRemoveMethod(SETUP.methods.length - 1); }
 function setupAddSuggestedBill(name, cat) {
-  SETUP.bills.push({ name, company:'', category:cat, amt:'', budgeted:'', dueDay:'', method:'CHK', autopay:true, essential: cat !== 'Entertainment' && cat !== 'Personal' });
+  SETUP.bills.push({ name, company:'', category:cat, amt:'', budgeted:'', dueDay:'', method:defaultMethodId(SETUP.methods), autopay:true, essential: cat !== 'Entertainment' && cat !== 'Personal' });
   saveSetup(); renderSetup();
 }
 
@@ -5814,14 +5962,29 @@ const SR = {
       </div>
       <div class="setup-help">Exact = what the bill really is. Budgeted is optional — the amount you'd rather plan around (leave blank if it's the same). Due day is the day of the month (1–28).<br>Exact total ${fmtD(total)} / month · budgeted ${fmtD(budTot)}.</div>`;
   },
+  methods() {
+    const M = SETUP.methods;
+    const used = id => SETUP.bills.filter(b => b.method === id).length;
+    const step = (txt, js, off) => `<button class="sign-btn" style="flex:none;width:40px;padding:6px 0;font-size:16px;" onclick="${js}" ${off ? 'disabled' : ''}>${txt}</button>`;
+    return `<div class="setup-help">Every checking or savings account and credit card a bill can come out of. Each credit card also gets its own line in Plan's Adjustments for what you owe on it that pay period.</div>
+      <div class="setup-card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <span style="font-size:13px;color:var(--text2);">How many payment methods?</span>
+        <span style="display:flex;align-items:center;gap:12px;">${step('−', 'setupMethodCount(-1)', M.length <= 1)}<b style="font-family:var(--mono);font-size:17px;min-width:16px;text-align:center;">${M.length}</b>${step('+', 'setupMethodCount(1)')}</span>
+      </div>
+      ${M.map((m, i) => sCard(`Method ${i + 1}${used(m.id) ? ' · ' + used(m.id) + ' bill' + (used(m.id) > 1 ? 's' : '') : ''}`, M.length > 1 ? `setupRemoveMethod(${i})` : '', `<div class="setup-grid">
+          ${sField(`methods.${i}.label`, 'Name', { ph: m.kind === 'card' ? 'e.g. Visa, CC1' : 'e.g. Checking', full:true })}
+          ${sChips(`methods.${i}.kind`, [['bank', 'Bank account'], ['card', 'Credit card']], 'Type', true)}
+        </div>`)).join('')}
+      <div class="setup-help" style="margin-top:12px;">Nameless methods are skipped. You can change these any time in Settings › Payment Methods.</div>`;
+  },
   billsHow() {
     if (!SETUP.bills.length) return '<div class="setup-help">No bills yet — go back and pick some.</div>';
-    return `<div class="setup-help">Where each one is paid from, and whether it's automatic and essential.</div>
+    return `<div class="setup-help">Where each one is paid from (your payment methods from the last step), and whether it's automatic and essential.</div>
       ${SETUP.bills.map((b, i) => `<div class="setup-hb">
         <div class="setup-hb-top"><span>${esc(b.name)}</span><span style="font-family:var(--mono);color:var(--sub);">${b.amt ? fmtD(parseFloat(b.amt) || 0) : ''}</span></div>
         <div class="setup-hb-grid">
           <select class="inp${isCurVal('bills.' + i + '.method') ? ' is-cur' : ''}" data-path="bills.${i}.method">
-            ${[['SAV','Savings'], ['CHK','Checking'], ['CC1','CC1'], ['CC2','CC2']].map(([v, t]) => `<option value="${v}" ${b.method === v ? 'selected' : ''}>${t}</option>`).join('')}
+            ${setupMethodOpts().map(([v, t]) => `<option value="${esc(v)}" ${b.method === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}
           </select>
           <input class="inp${isCurVal('bills.' + i + '.category') ? ' is-cur' : ''}" data-path="bills.${i}.category" placeholder="Category" value="${esc(b.category)}" autocomplete="off">
         </div>
@@ -5855,15 +6018,14 @@ const SR = {
       <div class="setup-card">${setupRows(SETUP.budget.saving, 'budget.saving')}</div>`;
   },
   funds() {
-    return `<div class="setup-help">Upcoming or savings funds shown at the bottom of the Budget page (up to 6).</div>
+    return `<div class="setup-help">Upcoming or savings funds shown at the bottom of the Budget page (up to 6) — just the planned amount. What you've saved toward each one is tracked on Projects.</div>
       ${SETUP.funds.map((f, i) => `<div class="setup-hb">
         <div class="setup-hb-top"><span>Fund ${i + 1}</span>${SETUP.funds.length > 1 ? `<span class="setup-x" onclick="setupRemove('funds', ${i})">✕</span>` : ''}</div>
         <div class="setup-grid">
-          ${sField(`funds.${i}.name`, 'Name', { ph:'e.g. Vacation', full:true })}
-          ${sField(`funds.${i}.planned`, 'Goal', { type:'number', ph:'0' })}
-          ${sField(`funds.${i}.current`, 'Saved so far', { type:'number', ph:'0' })}
+          ${sField(`funds.${i}.name`, 'Name', { ph:'e.g. Vacation' })}
+          ${sField(`funds.${i}.planned`, 'Planned', { type:'number', ph:'0' })}
         </div></div>`).join('')}
-      ${SETUP.funds.length < 6 ? `<button class="add-btn" onclick="setupAdd('funds', {name:'',planned:'',current:''})">+ Add a fund</button>` : ''}`;
+      ${SETUP.funds.length < 6 ? `<button class="add-btn" onclick="setupAdd('funds', {name:'',planned:''})">+ Add a fund</button>` : ''}`;
   },
   surplus()  { return SETUP_RENDER.projParts().surplus; },
   projList() { return `<div class="setup-help">Add them in priority order — use ↑ ↓ to rearrange.</div>` + SETUP_RENDER.projParts().list; },
@@ -5885,32 +6047,44 @@ function setupAddCustomBill() {
   setupAddSuggestedBill(name, '');
 }
 
+// Which part of the app each step fills — shown in every step's title
+const SETUP_AREA = {
+  plan:   ['Expense Planning', 'var(--green)'],
+  budget: ['Budget',           'var(--yellow)'],
+  ef:     ['Emergency Fund',   'var(--teal)'],
+  debt:   ['Debt',             'var(--red)'],
+  inv:    ['Investments',      '#b48cf5'],
+  proj:   ['Projects',         'var(--blue)'],
+  goals:  ['Goals',            'var(--green)'],
+  setup:  ['Setup',            'var(--sub)'],
+};
 function setupSteps() {
   const st = [
-    ['welcome', 'Welcome',        'Let’s set up your budget',              () => SETUP_RENDER.welcome()],
-    ['pay',     'Paychecks',      'How do you get paid?',                   () => SETUP_RENDER.pay()],
-    ...(SETUP.household.on ? [['household', 'Paychecks', 'Who else brings in income?', () => SETUP_RENDER.household()]] : []),
-    ['billsPick','Fixed Costs',   'Which bills do you have?',               SR.billsPick],
-    ['billsAmt','Fixed Costs',    'Exactly how much is each, and when?',    SR.billsAmt],
-    ['billsHow','Fixed Costs',    'How does each one get paid?',            SR.billsHow],
-    ['income',  'Budget',         'Budget: what’s your monthly take-home?', SR.income],
-    ...SETUP.budget.essential.map((g, gi) => ['ess' + gi, 'Budget', g.group + ' — monthly costs', () => SR.essGroup(gi)]),
-    ['disc',    'Budget',         'What do you spend on the fun stuff?',    SR.disc],
-    ['saving',  'Budget',         'What do you put toward saving?',         SR.saving],
-    ['funds',   'Budget',         'What are you saving up for?',            SR.funds],
-    ['ef',      'Emergency Fund', 'How much is in your emergency fund?',    () => SETUP_RENDER.ef()],
-    ['debts',   'Debt',           'What debt do you have?',                 () => SETUP_RENDER.debts()],
-    ['invFunds','Investments',    'What investment accounts do you have?',  () => SETUP_RENDER.invFunds()],
-    ['invContrib','Investments',  'Want to log your contribution history?', () => SETUP_RENDER.invContrib()],
-    ['surplus', 'Projects',       'How much is left each paycheck?',        SR.surplus],
-    ['projList','Projects',       'What are you saving toward?',            SR.projList],
-    ['projPay', 'Projects',       'Already put money toward any?',          SR.projPay],
-    ['projPlan','Projects',       'Here’s your plan',                       SR.projPlan],
-    ['accel',   'Accelerators',   'Any extra money on the horizon?',        () => SETUP_RENDER.accel()],
-    ['goals',   'Goals',          'What are your financial goals?',         () => SETUP_RENDER.goals()],
-    ['review',  'Review',         'Review & apply',                         () => SETUP_RENDER.review()],
+    ['welcome', 'Welcome',        'setup',  'Let’s set up your budget',              () => SETUP_RENDER.welcome()],
+    ['pay',     'Paychecks',      'plan',   'How do you get paid?',                   () => SETUP_RENDER.pay()],
+    ...(SETUP.household.on ? [['household', 'Paychecks', 'plan', 'Who else brings in income?', () => SETUP_RENDER.household()]] : []),
+    ['billsPick','Fixed Costs',   'plan',   'Which bills do you have?',               SR.billsPick],
+    ['billsAmt','Fixed Costs',    'plan',   'Exactly how much is each, and when?',    SR.billsAmt],
+    ['methods', 'Fixed Costs',    'plan',   'How many ways do you pay bills?',        SR.methods],
+    ['billsHow','Fixed Costs',    'plan',   'How does each one get paid?',            SR.billsHow],
+    ['income',  'Budget',         'budget', 'What’s your monthly take-home?',         SR.income],
+    ...SETUP.budget.essential.map((g, gi) => ['ess' + gi, 'Budget', 'budget', g.group + ' — monthly costs', () => SR.essGroup(gi)]),
+    ['disc',    'Budget',         'budget', 'What do you spend on the fun stuff?',    SR.disc],
+    ['saving',  'Budget',         'budget', 'What do you put toward saving?',         SR.saving],
+    ['funds',   'Budget',         'budget', 'What are you saving up for?',            SR.funds],
+    ['ef',      'Emergency Fund', 'ef',     'How much is in your emergency fund?',    () => SETUP_RENDER.ef()],
+    ['debts',   'Debt',           'debt',   'What debt do you have?',                 () => SETUP_RENDER.debts()],
+    ['invFunds','Investments',    'inv',    'What investment accounts do you have?',  () => SETUP_RENDER.invFunds()],
+    ['invContrib','Investments',  'inv',    'Want to log your contribution history?', () => SETUP_RENDER.invContrib()],
+    ['surplus', 'Projects',       'proj',   'How much is left each paycheck?',        SR.surplus],
+    ['projList','Projects',       'proj',   'What are you saving toward?',            SR.projList],
+    ['projPay', 'Projects',       'proj',   'Already put money toward any?',          SR.projPay],
+    ['projPlan','Projects',       'proj',   'Here’s your plan',                       SR.projPlan],
+    ['accel',   'Accelerators',   'proj',   'Any extra money on the horizon?',        () => SETUP_RENDER.accel()],
+    ['goals',   'Goals',          'goals',  'What are your financial goals?',         () => SETUP_RENDER.goals()],
+    ['review',  'Review',         'setup',  'Review & apply',                         () => SETUP_RENDER.review()],
   ];
-  return st.map(([key, sec, q, r]) => ({ key, sec, q, r }));
+  return st.map(([key, sec, area, q, r]) => ({ key, sec, area, q, r }));
 }
 
 const SETUP_RENDER = {
@@ -5921,6 +6095,7 @@ const SETUP_RENDER = {
         This walks through every page of the app — paychecks (yours, or a whole household's), fixed costs, budget, savings, debt, investments, projects and goals — one step at a time.
         <br><br><b style="color:var(--text);">Fixed Costs vs Budget:</b> fixed costs are your exact bills on their due days; the budget is overall monthly planning. They overlap, and they're allowed to differ.
         <br><br>Your answers save as you go as a <b style="color:var(--text);">separate draft</b>. Nothing in the app changes until the last step, where you can export a backup and then choose to <b style="color:var(--text);">Apply</b>.
+        <br><br>Every step's title says which part of the app it fills: <b style="color:var(--green);">Expense Planning</b> (paychecks, fixed costs and payment methods — what the Plan page runs on), <b style="color:var(--yellow);">Budget</b> (monthly planning), or another page like Debt or Projects.
         <br><br>Skip anything you don't know yet; it can be filled in later on each page.
       </div>
       ${started ? `<div style="text-align:center;margin-top:6px;"><span onclick="setupRestart()" style="font-family:var(--mono);font-size:11px;color:var(--red);cursor:pointer;">Clear answers & start over</span></div>` : ''}`;
@@ -5989,10 +6164,10 @@ const SETUP_RENDER = {
           ${sField(`bills.${i}.amt`, 'Amount', { type:'number', ph:'0.00' })}
           ${sField(`bills.${i}.dueDay`, 'Due day (1–28)', { type:'number', ph:'1' })}
           ${sField(`bills.${i}.category`, 'Category', { ph:'e.g. Utilities', full:true })}
-          ${sChips(`bills.${i}.method`, [['SAV','Savings'], ['CHK','Checking'], ['CC1','CC1'], ['CC2','CC2']], 'Paid from', true)}
+          ${sChips(`bills.${i}.method`, setupMethodOpts(), 'Paid from', true)}
           <div class="full" style="display:flex;gap:8px;">${sToggle(`bills.${i}.autopay`, 'AutoPay')}${sToggle(`bills.${i}.essential`, 'Essential')}</div>
         </div>`)).join('')}
-      <button class="add-btn" onclick="setupAdd('bills', {name:'',company:'',category:'',amt:'',dueDay:'',method:'CHK',autopay:false,essential:true})">+ Add a bill</button>
+      <button class="add-btn" onclick="setupAdd('bills', {name:'',company:'',category:'',amt:'',dueDay:'',method:defaultMethodId(SETUP.methods),autopay:false,essential:true})">+ Add a bill</button>
       <div class="setup-help" style="margin-top:12px;">${SETUP.bills.length} bill${SETUP.bills.length === 1 ? '' : 's'} · ${fmtD(total)} / month. Bills without an amount or due day are skipped.</div>`;
   },
   budget() {
@@ -6010,11 +6185,10 @@ const SETUP_RENDER = {
       <div class="setup-q" style="font-size:16px;margin-top:22px;">What are you saving up for?</div>
       <div class="setup-help">Upcoming or savings funds shown at the bottom of the Budget page (up to 6).</div>
       ${SETUP.funds.map((f, i) => sCard(`Fund ${i + 1}`, SETUP.funds.length > 1 ? `setupRemove('funds', ${i})` : '', `<div class="setup-grid">
-        ${sField(`funds.${i}.name`, 'Fund name', { ph:'e.g. Vacation', full:true })}
-        ${sField(`funds.${i}.planned`, 'Goal amount', { type:'number', ph:'0' })}
-        ${sField(`funds.${i}.current`, 'Saved so far', { type:'number', ph:'0' })}
+        ${sField(`funds.${i}.name`, 'Fund name', { ph:'e.g. Vacation' })}
+        ${sField(`funds.${i}.planned`, 'Planned amount', { type:'number', ph:'0' })}
       </div>`)).join('')}
-      ${SETUP.funds.length < 6 ? `<button class="add-btn" onclick="setupAdd('funds', {name:'',planned:'',current:''})">+ Add a fund</button>` : ''}`;
+      ${SETUP.funds.length < 6 ? `<button class="add-btn" onclick="setupAdd('funds', {name:'',planned:''})">+ Add a fund</button>` : ''}`;
   },
   ef() {
     return `<div class="setup-card"><div class="setup-grid">${sField('ef.balance', 'Emergency fund balance today', { type:'number', ph:'0.00', full:true })}</div></div>
@@ -6218,6 +6392,7 @@ const SETUP_RENDER = {
         ${SETUP.household.on ? line('Household income', SETUP.household.sources.filter(x => n(x.amt)).length + ' sources · ≈ ' + fmt(hhMonthly(SETUP.household.sources)) + '/mo') : ''}
         ${(SETUP.pay.p1 !== '' || SETUP.pay.p2 !== '' || SETUP.pay.p3 !== '') ? line('Paycheck 1 / 2 / 3', ['p1','p2','p3'].map(k => SETUP.pay[k] !== '' ? fmt(n(SETUP.pay[k])) : '—').join(' / ')) : ''}
         ${line('Most recent payday', SETUP.pay.lastPayday ? fmtShortDate(parseYmd(SETUP.pay.lastPayday)) : '— (keeps current schedule)')}
+        ${line('Payment methods', SETUP.methods.filter(m => (m.label || '').trim()).length + ' · ' + SETUP.methods.filter(m => m.kind === 'card' && (m.label || '').trim()).length + ' card' + (SETUP.methods.filter(m => m.kind === 'card' && (m.label || '').trim()).length === 1 ? '' : 's'))}
         ${line('Bills', bills.length + ' · ' + fmtD(bills.reduce((t, b) => t + n(b.amt), 0)) + '/mo')}
         ${line('Budget income', fmt(n(SETUP.budget.income)) + '/mo')}
         ${line('Budget planned', fmt(essB) + ' ess · ' + fmt(discB) + ' disc · ' + fmt(savB) + ' save')}
@@ -6246,17 +6421,19 @@ function setupValidBills() {
 }
 
 function renderSetup() {
+  setupFixBillMethods();
   const steps = setupSteps();
   SETUP.step = Math.min(Math.max(0, SETUP.step), steps.length - 1);
   const i = SETUP.step, step = steps[i];
   const secSteps = steps.filter(x => x.sec === step.sec);
   const within = secSteps.length > 1 ? ' · ' + (secSteps.indexOf(step) + 1) + ' of ' + secSteps.length : '';
-  document.getElementById('setupStepLbl').textContent = step.sec + within + '  ·  step ' + (i + 1) + ' of ' + steps.length;
+  const [areaName, areaColor] = SETUP_AREA[step.area] || SETUP_AREA.setup;
+  document.getElementById('setupStepLbl').textContent = ((step.area === 'plan' || step.area === 'budget') && areaName !== step.sec ? areaName + ' · ' : '') + step.sec + within + '  ·  step ' + (i + 1) + ' of ' + steps.length;
   document.getElementById('setupProg').style.width = ((i + 1) / steps.length * 100) + '%';
   document.getElementById('setupCurToggle').classList.toggle('on', !!SETUP.useCur);
   const last = i === steps.length - 1;
   document.getElementById('setupBody').innerHTML = `
-    <div class="setup-q">${esc(step.q)}</div>
+    <div class="setup-q"><span class="setup-for" style="--for:${areaColor};">${step.area === 'setup' ? 'Setup' : 'For ' + esc(areaName)}</span><br>${esc(step.q)}</div>
     ${step.r()}
     <div class="setup-nav">
       ${i > 0 ? `<button class="save-btn ghost" onclick="setupGo(-1)">‹ Back</button>` : ''}
@@ -6337,16 +6514,24 @@ function applySetup() {
       anchor: x.anchor || '', d1: x.d1 ? parseInt(x.d1) : '', d2: x.d2 ? parseInt(x.d2) : '', active: true,
       p1: x.p1, p2: x.p2, p3: x.p3, rules: x.rules || [], ovs: x.ovs || [] })) });
 
+  // Payment methods (nameless ones are skipped; bills on a skipped method move to the default one)
+  let methods = SETUP.methods.filter(m => (m.label || '').trim()).map((m, i, all) => ({
+    id: m.id, label: m.label.trim(), kind: m.kind === 'card' ? 'card' : 'bank', color: m.color || METHOD_PALETTE[i % METHOD_PALETTE.length],
+    ...(m.short ? { short: m.short } : {}) }));
+  if (!methods.length) methods = JSON.parse(JSON.stringify(DEFAULT_PAY_METHODS));
+  out.mww_pay_methods = JSON.stringify(methods);
+  const methodIds = new Set(methods.map(m => m.id)), defMethod = defaultMethodId(methods);
+
   // Bills
   out.mww_bills = JSON.stringify(setupValidBills().map((b, i) => ({
     id: 'b' + (i + 1), name: b.name.trim(), company: b.company.trim(), category: b.category.trim(),
-    amt: n(b.amt), dueDay: parseInt(b.dueDay), method: b.method || 'CHK', autopay: !!b.autopay, essential: !!b.essential,
+    amt: n(b.amt), dueDay: parseInt(b.dueDay), method: methodIds.has(b.method) ? b.method : defMethod, autopay: !!b.autopay, essential: !!b.essential,
     ...(n(b.budgeted) ? { budgeted: n(b.budgeted) } : {}),
   })));
 
   // Budget + funds
-  const funds = SETUP.funds.map(f => ({ name: f.name.trim(), planned: n(f.planned), current: n(f.current) }));
-  while (funds.length < 6) funds.push({ name:'', planned:0, current:0 });
+  const funds = SETUP.funds.map(f => ({ name: f.name.trim(), planned: n(f.planned) }));
+  while (funds.length < 6) funds.push({ name:'', planned:0 });
   out.mww_budget_v2 = JSON.stringify({
     income: n(SETUP.budget.income), funds,
     essential: SETUP.budget.essential.map(g => ({ group: g.group, items: g.items.map(i => ({ id: i.id, lbl: i.lbl, val: n(i.val) })) })),
@@ -6398,8 +6583,10 @@ function applySetup() {
     const now = new Date();
     while (new Date(start.getFullYear(), start.getMonth(), start.getDate() + 14, 12) <= now)
       start = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 14, 12);
+    const pz = { upi:0, oth:0 }, ps = { upi:1, oth:1 };
+    methods.filter(m => m.kind === 'card').forEach(m => { pz[m.id.toLowerCase()] = 0; ps[m.id.toLowerCase()] = -1; });
     out['mww_period_' + ymd(start)] = JSON.stringify({
-      billsPaid: {}, extraItems: [], presets: { cc1:0, cc2:0, upi:0, oth:0 }, presetSigns: { cc1:-1, cc2:-1, upi:1, oth:1 },
+      billsPaid: {}, extraItems: [], presets: pz, presetSigns: ps,
       bankBalance: SETUP.pay.balance !== '' ? n(SETUP.pay.balance) : null, shortAdjs: [], longAdjs: [],
     });
     out.mww_last_period = ymd(start);
@@ -6422,7 +6609,7 @@ function applySetup() {
 const HOWTO = [
   { key:'daily', title:'Daily', color:'var(--green)', items: [
     { id:'d1', t:'Edit your standings in Plan', s:'Set today\'s bank balance (tap Current) and log CC payments, income or one-offs under Adjustments.', go:"navTo('expense')", lbl:'Plan' },
-    { id:'d2', t:'Check off bills paid', s:'Tick each bill in Bills This Period as it clears — Current updates as you go.', go:"navTo('expense')", lbl:'Plan' },
+    { id:'d2', t:'Check off bills paid', s:'Tick each bill in This Paycheck as it clears — Current updates as you go.', go:"navTo('expense')", lbl:'Plan' },
   ]},
   { key:'weekly', title:'Weekly', color:'var(--blue)', items: [
     { id:'w1', t:'Project planning', s:'Log transfers in Pay History, check your surplus per paycheck, re-order priorities and watch each ETA. Add any bonuses or refunds as accelerators.', go:"navTo('projects')", lbl:'Projects' },
