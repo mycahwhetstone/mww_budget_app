@@ -683,20 +683,24 @@ textarea.inp { resize: none; }
 .home-strip b { color: var(--text2); font-weight: 500; }
 .home-prog { height: 3px; background: var(--s3); border-radius: 99px; overflow: hidden; margin-top: 8px; }
 .home-prog > div { height: 100%; background: var(--green); opacity: 0.55; }
-.home-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.home-tile { background: var(--card); border: 1px solid var(--border2); border-radius: 12px; padding: 14px 14px 12px; cursor: pointer; position: relative; overflow: hidden; transition: background 0.15s; }
+.home-grid { display: flex; gap: 8px; overflow-x: auto; overflow-y: hidden; margin: 0 -12px; padding: 0 12px 2px; scroll-snap-type: x mandatory; scroll-padding-left: 12px;
+  -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scrollbar-width: none; }
+.home-grid::-webkit-scrollbar { display: none; }
+.home-tile { flex: 0 0 108px; scroll-snap-align: start; background: var(--card); border: 1px solid var(--border2); border-radius: 12px; padding: 11px 11px 10px; cursor: pointer; position: relative; overflow: hidden; transition: background 0.15s; }
 .home-tile:active { background: var(--s2); }
 .home-tile::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--tile, transparent); opacity: 0.5; }
-.home-tile .ti { font-size: 20px; margin-bottom: 10px; }
-.home-tile .tn { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
-.home-tile .ts { font-family: var(--mono); font-size: 10px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.home-tile .ti { font-size: 18px; margin-bottom: 8px; }
+.home-tile .tn { font-size: 12.5px; font-weight: 600; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.home-tile .ts { font-family: var(--mono); font-size: 9px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.home-pages-hdr { display: flex; justify-content: space-between; align-items: center; margin: 2px 2px 8px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text2); }
+.home-pages-hdr span:last-child { letter-spacing: 0; text-transform: none; color: var(--sub2); }
 
 .home-card { background: var(--card); border: 1px solid var(--border2); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; cursor: pointer; }
 .home-card:active { background: var(--s2); }
 .home-card-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text2); }
 .home-strip { margin-bottom: 10px; }
-#homeCards .home-card { margin-bottom: 0; }
-.hb-list { max-height: 30vh; overflow-y: auto; overscroll-behavior: contain; }
+#homeCards .home-card { margin-bottom: 10px; }
+.hb-list { }
 .home-card-hdr span:last-child { letter-spacing: 0; text-transform: none; color: var(--sub); }
 .hb-row { display: grid; grid-template-columns: 50px minmax(0,1fr) 84px 72px; gap: 10px; align-items: center; padding: 6px 0; border-top: 1px solid var(--border); font-size: 13px; }
 .hb-row:first-child { border-top: none; }
@@ -713,6 +717,42 @@ textarea.inp { resize: none; }
 .rc-grade { font-family: var(--mono); font-size: 15px; font-weight: 500; color: var(--g); text-align: center; border-radius: 7px; padding: 4px 0;
   background: color-mix(in srgb, var(--g) 10%, transparent); border: 1px solid color-mix(in srgb, var(--g) 30%, transparent); }
 .rc-tip { font-family: var(--mono); font-size: 10px; color: var(--sub2); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ── LEVELS (Report Card + Home) ── */
+.lv-top { display: flex; align-items: center; gap: 12px; }
+.lv-grade { width: 44px; height: 44px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: var(--mono); font-size: 19px; font-weight: 500;
+  color: var(--g); background: color-mix(in srgb, var(--g) 10%, transparent); border: 1.5px solid color-mix(in srgb, var(--g) 45%, transparent); }
+.lv-name { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lc); }
+.lv-name b { font-weight: 500; color: var(--text); }
+.lv-sub { font-family: var(--mono); font-size: 10px; color: var(--sub); margin-top: 3px; line-height: 1.5; }
+.lv-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+.lv-seg .bar { height: 5px; border-radius: 99px; background: var(--s3); overflow: hidden; }
+.lv-seg .bar > div { height: 100%; background: var(--lc); border-radius: 99px; }
+.lv-seg .lbl { display: flex; justify-content: space-between; gap: 4px; font-family: var(--mono); font-size: 9px; color: var(--sub); margin-top: 4px; white-space: nowrap; }
+.lv-seg .lbl b { font-weight: 500; color: var(--g, var(--sub)); }
+.lv-seg.locked { opacity: 0.45; }
+.lv-seg.cur .lbl span:first-child { color: var(--text); }
+.lv-acts { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); }
+.lv-acts-h { font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sub); margin-bottom: 2px; }
+.lv-act { display: grid; grid-template-columns: 18px minmax(0,1fr) auto; gap: 9px; align-items: start; padding: 5px 0; font-size: 12.5px; line-height: 1.4; color: var(--text); cursor: pointer; }
+.lv-act .n { width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-top: 0; font-family: var(--mono); font-size: 9.5px;
+  color: var(--lc); border: 1px solid color-mix(in srgb, var(--lc) 45%, transparent); }
+.lv-act .c { font-family: var(--mono); font-size: 9.5px; color: var(--sub2); white-space: nowrap; padding-top: 2px; }
+.lv-act .c b { color: var(--g); font-weight: 500; }
+.lv-ladder { background: var(--card); border: 1px solid var(--border2); border-radius: 14px; margin: 0 0 12px; overflow: hidden; }
+.lv-step { display: grid; grid-template-columns: 26px minmax(0,1fr) 40px; gap: 12px; align-items: center; padding: 12px 14px; border-top: 1px solid var(--border); cursor: pointer; }
+.lv-step:first-child { border-top: none; }
+.lv-step.sel { background: color-mix(in srgb, var(--lc) 7%, transparent); box-shadow: inset 2px 0 0 var(--lc); }
+.lv-step .num { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 11px;
+  color: var(--lc); border: 1.5px solid color-mix(in srgb, var(--lc) 50%, transparent); }
+.lv-step.cleared .num { background: var(--lc); color: var(--bg); border-color: var(--lc); }
+.lv-step.locked .num, .lv-step.locked .lv-step-n { opacity: 0.55; }
+.lv-step-n { font-size: 14px; font-weight: 600; display: flex; gap: 8px; align-items: baseline; }
+.lv-step-n span { font-family: var(--mono); font-size: 9px; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sub2); }
+.lv-step .bar { height: 4px; border-radius: 99px; background: var(--s3); overflow: hidden; margin: 6px 0 4px; }
+.lv-step .bar > div { height: 100%; background: var(--lc); border-radius: 99px; }
+.lv-step .lv-sub { margin-top: 0; }
+.lv-step .rc-grade { font-size: 14px; }
 
 /* ── HOME BUTTON (in the title pane of every page but Home) ── */
 .hdr-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
@@ -1725,19 +1765,19 @@ html.mwwg-open #mwwBar { display: block; }
      PAGE: HOME
 ══════════════════════════════════════ -->
 <div class="page active" id="page-home">
-  <!-- stays put: greeting, pay period, bills this week -->
+  <!-- stays put: greeting -->
   <div class="expense-sticky" id="homeTop">
     <div class="hdr" style="padding-bottom:14px;border-bottom:none;">
       <div class="hdr-row"><div class="hdr-left"><h1 id="homeHello">Hello</h1><div class="period" id="homeDate"></div></div></div>
     </div>
-    <div style="padding:0 12px 12px;background:var(--bg);">
-      <div class="home-strip" id="homeStrip"></div>
-      <div id="homeCards"></div>
-    </div>
     <div style="height:2px;background:var(--gap);"></div>
   </div>
-  <!-- scrolls underneath -->
+  <!-- pay period, bills this week, level + focus, pages -->
   <div style="padding:12px 12px 20px;">
+    <div class="home-strip" id="homeStrip"></div>
+    <div id="homeCards"></div>
+    <div id="homeLevel"></div>
+    <div class="home-pages-hdr"><span>Pages</span><span>swipe →</span></div>
     <div class="home-grid" id="homeGrid"></div>
   </div>
 </div>
@@ -1749,7 +1789,7 @@ html.mwwg-open #mwwBar { display: block; }
   <div class="expense-sticky">
     <div class="hdr" style="border-bottom:none;padding-bottom:14px;">
       <div class="hdr-row">
-        <div class="hdr-left"><h1>Report Card</h1><div class="period">Graded only on what you've entered</div></div>
+        <div class="hdr-left"><h1>Report Card</h1><div class="period">Levels · grades · this period's focus</div></div>
         <div style="font-size:22px;cursor:pointer;padding-top:4px;" onclick="navTo(prevPage||'expense')">←</div>
       </div>
     </div>
@@ -1859,14 +1899,14 @@ html.mwwg-open #mwwBar { display: block; }
         <div class="about-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></div>
         <div class="about-info">
           <div class="about-title">Home</div>
-          <div class="about-desc">Where the app opens. Where you are in the pay period, plus a tile for every page.</div>
+          <div class="about-desc">Where the app opens. Where you are in the pay period, bills due this week, your current level with its grade and focus items, and a swipeable bar with every page — in the same order as the bottom bar, then the More menu.</div>
         </div>
       </div>
       <div class="about-card">
         <div class="about-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7.5l4 4v13H6.5z"/><path d="M14 3.5v4h4"/><path d="m9.5 13.5 1.8 1.8 3.4-3.6"/></svg></div>
         <div class="about-info">
           <div class="about-title">Report Card</div>
-          <div class="about-desc">Letter grades weighted toward cash flow, emergency fund and projects, with spending mix, debt load, goals and savings rate behind them. Tap any grade to see how it's figured — graded only on what you've entered, with the scale and weights shown.</div>
+          <div class="about-desc">Three levels — Foundation (all Tier 1 goals on track), Momentum (plus all Tier 2) and Optimization (the nice-to-have layer). Each level has its own letter grade, weighted toward what matters at that stage, and up to three focus items that would raise it most. Tap a level to see its grades; tap any grade to see how it's figured.</div>
         </div>
       </div>
       <div class="about-card">
@@ -6700,21 +6740,26 @@ function renderHome() {
     </div>`;
 
   document.getElementById('homeCards').innerHTML = billsHtml;
+  try { document.getElementById('homeLevel').innerHTML = homeLevelHtml(); }
+  catch (e) { console.error('Home level card', e); document.getElementById('homeLevel').innerHTML = ''; }
 
   const goalsOn = (goalsList || []).filter(g => g.status === 'green').length;
   const invNow = invGroup(getInv().funds.map(f => f.id));
+  // Same order as the bottom bar, then the More menu
   const tiles = [
-    [MWW_ICON('budget'), 'Budget',        'Your monthly plan',                                       "navTo('budget')",   'var(--yellow)'],
-    [MWW_ICON('plan'), 'Plan',          'This pay period',                                         "navTo('expense')",  'var(--green)'],
-    [MWW_ICON('projects'), 'Projects',      PROJ.projects.length + ' project' + (PROJ.projects.length === 1 ? '' : 's'), "navTo('projects')", 'var(--blue)'],
-    [MWW_ICON('invest'), 'Investments',   getInv().funds.length ? fmt(invNow.current || 0) + ' total' : 'Add an account', "navTo('investments')", '#b48cf5'],
-    [MWW_ICON('costs'), 'Costs',         ALL_BILLS.length + ' monthly bills',                        "navTo('monthly')",  'var(--blue)'],
-    [MWW_ICON('goals'), 'Goals',         goalsOn + ' of ' + (goalsList || []).length + ' on track', 'goToGoals()',       'var(--green)'],
-    [MWW_ICON('debt'), 'Debt',          getDebts().debts.length + ' loan' + (getDebts().debts.length === 1 ? '' : 's'), 'goToDebt()', 'var(--red)'],
-    [MWW_ICON('shield'), 'Emergency Fund', 'Milestones',                                             'goToEF()',          'var(--green)'],
-    [MWW_ICON('calendar'), 'Paychecks',     'Next: ' + p1.toLocaleDateString('en-US', { month:'short', day:'numeric' }), 'goToSchedule()', 'var(--yellow)'],
-    [MWW_ICON('report'), 'Report Card',   'See your grades',                                         'goToReport()',      'var(--teal)'],
-    [MWW_ICON('howto'), 'How To',        'Daily · weekly · monthly',                                'goToHowTo()',       'var(--blue)'],
+    [MWW_ICON('budget'),   'Budget',         'Monthly plan',                                            "navTo('budget')",   'var(--yellow)'],
+    [MWW_ICON('costs'),    'Costs',          ALL_BILLS.length + ' monthly bills',                        "navTo('monthly')",  'var(--blue)'],
+    [MWW_ICON('plan'),     'Plan',           'This pay period',                                          "navTo('expense')",  'var(--green)'],
+    [MWW_ICON('projects'), 'Projects',       PROJ.projects.length + ' project' + (PROJ.projects.length === 1 ? '' : 's'), "navTo('projects')", 'var(--blue)'],
+    [MWW_ICON('invest'),   'Investments',    getInv().funds.length ? fmt(invNow.current || 0) + ' total' : 'Add an account', 'goToInvest()', '#b48cf5'],
+    [MWW_ICON('shield'),   'Emergency Fund', 'Milestones',                                               'goToEF()',          'var(--green)'],
+    [MWW_ICON('calendar'), 'Paychecks',      'Next ' + p1.toLocaleDateString('en-US', { month:'short', day:'numeric' }), 'goToSchedule()', 'var(--yellow)'],
+    [MWW_ICON('debt'),     'Debt',           getDebts().debts.length + ' loan' + (getDebts().debts.length === 1 ? '' : 's'), 'goToDebt()', 'var(--red)'],
+    [MWW_ICON('goals'),    'Goals',          goalsOn + ' of ' + (goalsList || []).length + ' on track',  'goToGoals()',       'var(--green)'],
+    [MWW_ICON('report'),   'Report Card',    'Levels & grades',                                          'goToReport()',      'var(--teal)'],
+    [MWW_ICON('setup'),    'Setup',          'Questionnaire',                                            'goToSetup()',       'var(--sub)'],
+    [MWW_ICON('howto'),    'How To',         'Daily · weekly',                                           'goToHowTo()',       'var(--blue)'],
+    [MWW_ICON('settings'), 'Settings',       'Theme & more',                                             'goToSettings()',    'var(--sub)'],
   ];
   document.getElementById('homeGrid').innerHTML = tiles.map(([i, n, sub, js, c]) =>
     `<div class="home-tile" style="--tile:${c};" onclick="${js}"><div class="ti">${i}</div><div class="tn">${n}</div><div class="ts">${esc(sub)}</div></div>`).join('');
@@ -6770,41 +6815,75 @@ function bandsFor(pts, f, down) {
   return [['A', 93], ['B', 83], ['C', 73], ['D-', 60]].map(([l, y]) => [l, op + f(invAt(pts, y))]).concat([['F', down ? 'above' : 'below']]);
 }
 
-function computeReport() {
-  const R = [];
-  const add = (o) => R.push(o);
+// ── Levels ──
+// Each level has a gate (its tier of goals all green) and its own weighted letter grade.
+const RC_LEVELS = [
+  { n:1, name:'Foundation', tier:1, color:'var(--green)',
+    clear:'All Tier 1 goals on track', gateTxt:'clears when all are green',
+    desc:'The non-negotiables are handled — no credit-card debt, mid-range debt paid on time, emergency fund started or at target, Roth on pace.',
+    w:{ ef:25, cash:25, t1:20, debtLoad:15, mix:15 } },
+  { n:2, name:'Momentum', tier:2, color:'var(--blue)',
+    clear:'Level 1 + all Tier 2 goals on track', gateTxt:'clears after Level 1 + all green',
+    desc:"You're consistently executing — short-term debt cleaned up, extra mortgage payments happening, HSA contributions flowing.",
+    w:{ projects:25, debtAccel:25, t2:20, t1:10, cash:10, ef:10 } },
+  { n:3, name:'Optimization', tier:3, color:'#b48cf5',
+    clear:'Reached once Level 2 is cleared', gateTxt:'opens once Level 2 is cleared',
+    desc:'The core plan is solid — now the nice-to-have layer: brokerage, extra 401k, vacation fund, future expenses.',
+    w:{ goalsAll:25, savings:25, t3:25, projects:15, ef:10 } },
+];
+const GOAL_ORDER = { red:0, '':1, yellow:2 };
+function goalShort(t) { return String(t || '').replace(/\s*\(.*?\)/g, '').trim(); }
+function goalAct(g) { return g.status ? 'Get “' + goalShort(g.text) + '” to green' : 'Set a status on “' + goalShort(g.text) + '”'; }
+function sortBlockers(list) { return list.filter(g => g.status !== 'green').sort((a, b) => (GOAL_ORDER[a.status || ''] ?? 1) - (GOAL_ORDER[b.status || ''] ?? 1)); }
+
+function levelGate(tier) {
+  const gs = (goalsList || []).filter(g => (g.tier || 1) === tier);
+  const green = gs.filter(g => g.status === 'green').length, yellow = gs.filter(g => g.status === 'yellow').length;
+  return { total: gs.length, green, yellow,
+           pct: gs.length ? (green + yellow * 0.5) / gs.length * 100 : 100,
+           done: gs.length ? green === gs.length : true,
+           blockers: sortBlockers(gs) };
+}
+
+// Every gradeable category, scored 0–100, with what it would take to raise it (act)
+function computeMetrics() {
+  const M = {};
   const inc = budgetIncome || 0;
   const pctTxt = v => v.toFixed(1) + '%';
   const pctF = v => Math.round(v) + '%';
 
-  // 1 · Emergency fund — months of essential bills covered
+  // Emergency fund — months of essential bills covered
   {
     const ess = essentialMonthly();
     const pts = [[0,0],[0.5,45],[1,75],[2,85],[3,95],[6,95],[7,86],[8,83],[9,75],[24,75]];
     const about = 'How many months your emergency fund could cover your essential bills (bills marked Essential on Costs). 3–6 months is the sweet spot. Past 6 months the grade comes back down — that extra cash could be working somewhere else.';
     const bands = [['A', '3–6 mo'], ['B', '2 or 7–8 mo'], ['C', '1 or 9+ mo'], ['D-', '≈ 0.8 mo'], ['F', 'under that']];
+    const base = { name:'Emergency Fund', about, bands, go:'goToEF()' };
     if (ess > 0) {
       const m = efBalance / ess;
-      add({ name:'Emergency Fund', w:20, score: interp(m, pts), measure: m.toFixed(2) + ' months of essentials', about, bands,
-            inputs: [['EF balance', fmtD(efBalance)], ['Essential bills / mo', fmtD(ess)], ['Coverage', m.toFixed(2) + ' months']],
-            tip: m < 3 ? 'Each extra month is about ' + fmt(ess) : m <= 6 ? 'Right in the sweet spot' : 'More than 6 months — consider putting some to work' });
-    } else add({ name:'Emergency Fund', w:20, score:null, about, bands, missing:'Mark bills as Essential on Costs' });
+      M.ef = { ...base, score: interp(m, pts), measure: m.toFixed(2) + ' months of essentials',
+        inputs: [['EF balance', fmtD(efBalance)], ['Essential bills / mo', fmtD(ess)], ['Coverage', m.toFixed(2) + ' months']],
+        tip: m < 3 ? 'Each extra month is about ' + fmt(ess) : m <= 6 ? 'Right in the sweet spot' : 'More than 6 months — consider putting some to work',
+        act: m < 3 ? 'Add ' + fmt(ess * 3 - efBalance) + ' to the emergency fund to reach 3 months'
+           : m > 6 ? 'Move ' + fmt(efBalance - ess * 6) + ' past 6 months into investing or projects' : null };
+    } else M.ef = { ...base, score:null, missing:'Mark bills as Essential on Costs' };
   }
-  // 2 · Cash flow — can each standing on Plan cover its bills with something left over?
+  // Cash flow — can each standing on Plan cover its bills with something left over?
   {
     const st = planStandings();
     const parts = [['Current', st.current], ['Short', st.short], ['Long', st.long]];
     const met = parts.filter(([, v]) => v > 0).length;
     const SC = { 3: 96, 2: 85, 1: 65, 0: 40 };
-    const short = parts.filter(([, v]) => v <= 0).map(([n]) => n);
-    add({ name:'Cash Flow', w:25, score: SC[met],
-          measure: met + ' of 3 standings covered · ' + parts.map(([n, v]) => n + ' ' + fmt(v)).join(' · '),
-          about: 'Looks at the Current, Short and Long standings on the Plan page. A standing is covered when it stays above $0 after its bills and adjustments (like logging a transfer to your money market). The grade is simply how many of the three are covered.',
-          bands: [['A', '3 of 3'], ['B', '2 of 3'], ['D', '1 of 3'], ['F', '0 of 3']],
-          inputs: parts.map(([n, v]) => [n + ' standing', fmt(v) + (v > 0 ? '  ✓' : '  ✕')]).concat(bankBalance === null ? [['Bank balance', 'not set']] : []),
-          tip: met === 3 ? 'Every period covered' : met === 0 ? 'No period is covered yet' : short.join(' & ') + ' not covered' });
+    const short = parts.filter(([, v]) => v <= 0);
+    M.cash = { name:'Cash Flow', score: SC[met], go:"navTo('expense')",
+      measure: met + ' of 3 standings covered · ' + parts.map(([n, v]) => n + ' ' + fmt(v)).join(' · '),
+      about: 'Looks at the Current, Short and Long standings on the Plan page. A standing is covered when it stays above $0 after its bills and adjustments (like logging a transfer to your money market). The grade is simply how many of the three are covered.',
+      bands: [['A', '3 of 3'], ['B', '2 of 3'], ['D', '1 of 3'], ['F', '0 of 3']],
+      inputs: parts.map(([n, v]) => [n + ' standing', fmt(v) + (v > 0 ? '  ✓' : '  ✕')]).concat(bankBalance === null ? [['Bank balance', 'not set']] : []),
+      tip: met === 3 ? 'Every period covered' : met === 0 ? 'No period is covered yet' : short.map(([n]) => n).join(' & ') + ' not covered',
+      act: short.length ? 'Get the ' + short[0][0] + ' standing on Plan above $0 (now ' + fmt(short[0][1]) + ')' : null };
   }
-  // 3 · Projects — share of planned project budgets funded (+ plan length)
+  // Projects — share of planned project budgets funded (+ plan length)
   {
     if (!PROJ) loadProjects();
     const sp = projectStats();
@@ -6812,6 +6891,7 @@ function computeReport() {
     const pts = [[0,10],[25,55],[50,75],[75,88],[90,95],[100,100]];
     const about = 'How much of your planned (Saving) projects is already funded, from Pay History plus money saved elsewhere. Capped at 50 with no surplus set, and −10 if the plan runs past a year (26 paychecks).';
     const bands = bandsFor(pts, x => pctF(x) + ' funded');
+    const base = { name:'Projects', about, bands, go:"navTo('projects')" };
     if (rows.length) {
       const bud = rows.reduce((t, r) => t + r.p.budget, 0);
       const got = rows.reduce((t, r) => t + Math.min(r.attributed, r.p.budget), 0);
@@ -6820,116 +6900,254 @@ function computeReport() {
       const longPlan = sp.planned.pc !== null && sp.planned.pc > 26;
       if (!sp.surplus) sc = Math.min(sc, 50);
       if (longPlan) sc -= 10;
-      add({ name:'Projects', w:20, score: Math.max(0, sc), measure: Math.round(pct) + '% of planned projects funded' + (sp.planned.eta ? ' · ETA ' + fmtShortDate(sp.planned.eta) : ''),
-            about, bands,
-            inputs: [['Planned budget', fmt(bud)], ['Funded', fmt(got)], ['Surplus / paycheck', fmt(sp.surplus)], ['Plan length', sp.planned.pc !== null ? sp.planned.pc.toFixed(1) + ' paychecks' : '—']],
-            tip: !sp.surplus ? 'Set a surplus per paycheck' : longPlan ? 'Plan runs over a year' : 'On pace' });
-    } else add({ name:'Projects', w:20, score:null, about, bands, missing:'Mark a project as Saving on Projects' });
+      const need = bud * (invAt(pts, 93) || 86) / 100 - got;
+      M.projects = { ...base, score: Math.max(0, sc), measure: Math.round(pct) + '% of planned projects funded' + (sp.planned.eta ? ' · ETA ' + fmtShortDate(sp.planned.eta) : ''),
+        inputs: [['Planned budget', fmt(bud)], ['Funded', fmt(got)], ['Surplus / paycheck', fmt(sp.surplus)], ['Plan length', sp.planned.pc !== null ? sp.planned.pc.toFixed(1) + ' paychecks' : '—']],
+        tip: !sp.surplus ? 'Set a surplus per paycheck' : longPlan ? 'Plan runs over a year' : 'On pace',
+        act: !sp.surplus ? 'Set a surplus per paycheck on Projects'
+           : longPlan ? 'Trim or re-order projects so the plan finishes within 26 paychecks'
+           : need > 0 ? 'Put ' + fmt(need) + ' more toward planned projects' : null };
+    } else M.projects = { ...base, score:null, missing:'Mark a project as Saving on Projects' };
   }
-  // 4 · Spending mix — essentials share of income (and no deficit)
+  // Spending mix — essentials share of income (and no deficit)
   {
     const pts = [[40,100],[50,96],[60,86],[65,78],[70,68],[75,58],[80,45],[90,15],[100,0]];
     const about = 'Share of monthly income your Budget puts toward Essential / Fixed costs. The Budget page recommends 60%; leaner is better. If the whole budget is more than income, this is capped at an F.';
     const bands = bandsFor(pts, x => pctF(x) + ' of income', true);
     const ess = BUDGET_ESSENTIAL.reduce((t, g) => t + g.items.reduce((u, i) => u + (i.val || 0), 0), 0);
     const all = ess + BUDGET_DISC.reduce((t, i) => t + (i.val || 0), 0) + BUDGET_SAVING.reduce((t, i) => t + (i.val || 0), 0);
+    const base = { name:'Spending Mix', about, bands, go:"navTo('budget')" };
     if (inc > 0 && ess > 0) {
       const r = ess / inc * 100;
       let sc = interp(r, pts);
       const deficit = all > inc;
       if (deficit) sc = Math.min(sc, 55);
-      add({ name:'Spending Mix', w:10, score: sc, measure: pctTxt(r) + ' of income to essentials' + (deficit ? ' · over budget' : ''), about, bands,
-            inputs: [['Monthly income', fmt(inc)], ['Essential budget', fmt(ess)], ['Whole budget', fmt(all) + (deficit ? ' (over income)' : '')]],
-            tip: deficit ? 'Budget spends more than income' : r > 53 ? 'Recommended is 60% or less' : 'Lean essentials' });
-    } else add({ name:'Spending Mix', w:10, score:null, about, bands, missing:'Fill in income and essentials on Budget' });
+      const tA = invAt(pts, 93) || 53;
+      M.mix = { ...base, score: sc, measure: pctTxt(r) + ' of income to essentials' + (deficit ? ' · over budget' : ''),
+        inputs: [['Monthly income', fmt(inc)], ['Essential budget', fmt(ess)], ['Whole budget', fmt(all) + (deficit ? ' (over income)' : '')]],
+        tip: deficit ? 'Budget spends more than income' : r > 53 ? 'Recommended is 60% or less' : 'Lean essentials',
+        act: deficit ? 'Trim the budget ' + fmt(all - inc) + '/mo — it spends more than income'
+           : r > tA ? 'Trim essentials ' + fmt(ess - inc * tA / 100) + '/mo (to ' + Math.round(tA) + '% of income)' : null };
+    } else M.mix = { ...base, score:null, missing:'Fill in income and essentials on Budget' };
   }
-  // 5 · Debt load — monthly debt payments ÷ income
+  // Debt load — monthly debt payments ÷ income
   {
     const pts = [[0,100],[10,97],[20,90],[28,82],[36,72],[43,60],[50,45],[60,20],[70,0]];
     const about = 'Monthly debt payments (what you pay on the Debt page, mortgage included) as a share of monthly income. Lenders generally want 36% or less.';
     const bands = bandsFor(pts, x => pctF(x) + ' of income', true);
     const debts = getDebts().debts;
     const pay = debts.reduce((t, d) => t + (d.myPay || d.billed || 0), 0);
+    const base = { name:'Debt Load', about, bands, go:'goToDebt()' };
     if (inc > 0) {
       const r = pay / inc * 100;
-      add({ name:'Debt Load', w:10, score: interp(r, pts), measure: debts.length ? pctTxt(r) + ' of income to debt' : 'No debt entered', about, bands,
-            inputs: [['Debt payments / mo', fmt(pay)], ['Monthly income', fmt(inc)]],
-            tip: r > 36 ? 'Lenders like 36% or less' : r > 16 ? 'Healthy range' : 'Light' });
-    } else add({ name:'Debt Load', w:10, score:null, about, bands, missing:'Set Monthly Income on Budget' });
+      const tA = invAt(pts, 93) || 16;
+      M.debtLoad = { ...base, score: interp(r, pts), measure: debts.length ? pctTxt(r) + ' of income to debt' : 'No debt entered',
+        inputs: [['Debt payments / mo', fmt(pay)], ['Monthly income', fmt(inc)]],
+        tip: r > 36 ? 'Lenders like 36% or less' : r > 16 ? 'Healthy range' : 'Light',
+        act: r > tA ? 'Pay off a loan to free up ' + fmt(pay - inc * tA / 100) + '/mo in payments' : null };
+    } else M.debtLoad = { ...base, score:null, missing:'Set Monthly Income on Budget' };
   }
-  // 6 · Goals — core goals graded by tier; Post-Core goals can only add points; unset goals not graded
+  // Debt acceleration — paying above the billed minimum on open debt
   {
-    const gl = goalsList || [];
-    const core = gl.filter(g => g.cat !== 'peach' && g.status);
-    const post = gl.filter(g => g.cat === 'peach' && g.status);
-    const about = 'Core goals with a status set: green = full credit, yellow = 60%, red = none. Tier 1 counts 2×, Tier 2 1.5×, Tier 3 1×. Post-Core goals are never held against you — green adds +4, yellow +2. Goals without a status are skipped.';
-    const bands = [['A', '93+'], ['B', '83+'], ['C', '73+'], ['D-', '60+'], ['F', 'below']];
-    if (core.length) {
-      const W = { 1:2, 2:1.5, 3:1 }, V = { green:1, yellow:0.6, red:0 };
-      const max = core.reduce((t, g) => t + W[g.tier || 1], 0);
-      const got = core.reduce((t, g) => t + W[g.tier || 1] * V[g.status], 0);
-      const bonus = post.reduce((t, g) => t + (g.status === 'green' ? 4 : g.status === 'yellow' ? 2 : 0), 0);
-      const sc = Math.min(100, got / max * 100 + bonus);
-      const c = st => core.filter(g => g.status === st).length;
-      add({ name:'Goals', w:10, score: sc, measure: c('green') + ' of ' + core.length + ' core goals on track' + (bonus ? ' · +' + bonus + ' post-core' : ''), about, bands,
-            inputs: [['Core green / yellow / red', c('green') + ' / ' + c('yellow') + ' / ' + c('red')], ['Post-Core bonus', '+' + bonus]],
-            tip: 'Tier 1 counts double · Post-Core only adds' });
-    } else add({ name:'Goals', w:10, score:null, about, bands, missing:'Set a status on a non-Post-Core goal' });
+    const pts = [[0,75],[5,80],[10,86],[15,93],[25,100]];
+    const about = 'How much extra you pay above the billed amount on debt that still has a balance (My Pay vs Billed on the Debt page), as a share of what is billed. Paying exactly the minimum is a C — never a penalty, just room to grow. Every bit extra raises it, and 15%+ extra is an A. Paid-off debt counts as fully accelerated.';
+    const bands = bandsFor(pts, x => pctF(x) + ' extra');
+    const all = getDebts().debts;
+    const open = all.filter(d => (d.current || 0) > 0 && (d.billed || 0) > 0);
+    const base = { name:'Debt Acceleration', about, bands, go:'goToDebt()' };
+    if (open.length) {
+      const billed = open.reduce((t, d) => t + d.billed, 0);
+      const extra = open.reduce((t, d) => t + Math.max(0, (d.myPay || 0) - d.billed), 0);
+      const r = extra / billed * 100;
+      const top = [...open].sort((a, b) => (b.rate || 0) - (a.rate || 0))[0];
+      const need = billed * 0.15 - extra;
+      const n = open.filter(d => (d.myPay || 0) > d.billed).length;
+      M.debtAccel = { ...base, score: interp(r, pts), measure: pctTxt(r) + ' above billed · ' + n + ' of ' + open.length + ' loans getting extra',
+        inputs: [['Billed / mo (open debt)', fmt(billed)], ['Extra / mo', fmt(extra)], ['Highest rate', top.name + ' · ' + (top.rate || 0) + '%']],
+        tip: r >= 15 ? 'Strong extra payments' : 'Extra on ' + top.name + ' helps most',
+        act: need > 0 ? 'Add ' + fmt(need) + '/mo extra — start with ' + top.name + (top.rate ? ' (' + top.rate + '%)' : '') : null };
+    } else if (all.length) {
+      M.debtAccel = { ...base, score:100, measure:'All entered debt is paid off', inputs:[['Open loans', '0']], tip:'Debt-free', act:null };
+    } else M.debtAccel = { ...base, score:null, missing:'Add your loans on Debt' };
   }
-  // 7 · Savings rate — Budget saving & investing ÷ income
+  // Savings rate — Budget saving & investing ÷ income
   {
     const pts = [[0,0],[5,45],[10,65],[15,80],[20,92],[25,97],[30,100]];
-    const about = 'Share of monthly income your Budget sends to Saving & Investing (retirement, college, etc.). 20% is the classic target. Weighted lightly.';
+    const about = 'Share of monthly income your Budget sends to Saving & Investing (retirement, college, etc.). 20% is the classic target.';
     const bands = bandsFor(pts, x => pctF(x) + ' of income');
     const sav = BUDGET_SAVING.reduce((t, i) => t + (i.val || 0), 0);
+    const base = { name:'Savings Rate', about, bands, go:"navTo('budget')" };
     if (inc > 0) {
       const r = sav / inc * 100;
-      add({ name:'Savings Rate', w:5, score: interp(r, pts), measure: pctTxt(r) + ' of income to saving', about, bands,
-            inputs: [['Saving & investing / mo', fmt(sav)], ['Monthly income', fmt(inc)]],
-            tip: r < 21 ? '+' + fmt(Math.max(0, inc * 0.21 - sav)) + '/mo to reach an A' : 'Strong' });
-    } else add({ name:'Savings Rate', w:5, score:null, about, bands, missing:'Set Monthly Income on Budget' });
+      const tA = aTarget(pts) || 21;
+      M.savings = { ...base, score: interp(r, pts), measure: pctTxt(r) + ' of income to saving',
+        inputs: [['Saving & investing / mo', fmt(sav)], ['Monthly income', fmt(inc)]],
+        tip: r < tA ? '+' + fmt(Math.max(0, inc * tA / 100 - sav)) + '/mo to reach an A' : 'Strong',
+        act: r < tA ? 'Add ' + fmt(inc * tA / 100 - sav) + '/mo to Saving & Investing on Budget' : null };
+    } else M.savings = { ...base, score:null, missing:'Set Monthly Income on Budget' };
   }
-
-  const graded = R.filter(r => r.score !== null);
-  const wsum = graded.reduce((t, r) => t + r.w, 0);
-  const overall = wsum ? graded.reduce((t, r) => t + r.score * r.w, 0) / wsum : null;
-  return { rows: R, graded, overall };
+  // Goals — by tier, plus overall completion
+  {
+    const gl = goalsList || [];
+    const V = { green:1, yellow:0.6, red:0 };
+    const bands = [['A', '93+'], ['B', '83+'], ['C', '73+'], ['D-', '60+'], ['F', 'below']];
+    const goalCat = (key, name, list, about, missing) => {
+      const set = list.filter(g => g.status);
+      const next = sortBlockers(list)[0];
+      const base = { name, about, bands, go:'goToGoals()', act: next ? goalAct(next) : null };
+      if (!set.length) { M[key] = { ...base, score:null, missing }; return; }
+      const c = st => set.filter(g => g.status === st).length;
+      M[key] = { ...base, score: set.reduce((t, g) => t + V[g.status], 0) / set.length * 100,
+        measure: c('green') + ' of ' + list.length + ' on track',
+        inputs: [['Green / yellow / red', c('green') + ' / ' + c('yellow') + ' / ' + c('red')], ['No status yet', String(list.length - set.length)]],
+        tip: next ? 'Next: ' + goalShort(next.text) : 'All on track' };
+    };
+    const how = ' Green = full credit, yellow = 60%, red = none. Goals without a status are skipped for the grade (but still count against clearing the level).';
+    goalCat('t1', 'Tier 1 Goals', gl.filter(g => (g.tier || 1) === 1), 'Your Must-Do, non-negotiable goals.' + how, 'Set a status on your Tier 1 goals');
+    goalCat('t2', 'Tier 2 Goals', gl.filter(g => (g.tier || 1) === 2), 'Your Good-to-Have goals — the steady execution layer.' + how, 'Set a status on your Tier 2 goals');
+    goalCat('t3', 'Long-Term Goals', gl.filter(g => (g.tier || 1) === 3), 'Your Tier 3, nice-to-have goals — brokerage, extra 401k, vacation and future-expense funds.' + how, 'Set a status on your Tier 3 goals');
+    goalCat('goalsAll', 'Goal Completion', gl, 'Every goal across all three tiers.' + how, 'Set a status on your goals');
+  }
+  return M;
 }
 
-function goToReport() { closeMore(); renderReport(); showPage('report'); }
+function computeReport() {
+  const M = computeMetrics();
+  const levels = RC_LEVELS.map(cfg => {
+    const rows = Object.entries(cfg.w).map(([k, w]) => ({ key:k, w, ...M[k] }));
+    const graded = rows.filter(r => r.score !== null);
+    const wsum = graded.reduce((t, r) => t + r.w, 0);
+    const overall = wsum ? graded.reduce((t, r) => t + r.score * r.w, 0) / wsum : null;
+    return { ...cfg, rows, graded, overall, gate: levelGate(cfg.tier) };
+  });
+  // status: cleared / current / locked
+  const c1 = levels[0].gate.done, c2 = c1 && levels[1].gate.done, c3 = c2 && levels[2].gate.done;
+  levels[0].status = c1 ? 'cleared' : 'current';
+  levels[1].status = c2 ? 'cleared' : c1 ? 'current' : 'locked';
+  levels[2].status = c3 ? 'cleared' : c2 ? 'current' : 'locked';
+  const current = !c1 ? 0 : !c2 ? 1 : 2;
+  levels.forEach(lv => lv.actions = levelActions(lv));
+  return { M, levels, current, complete: c3 };
+}
+
+// Up to 3 focus items: what blocks the level, then the biggest weighted gaps to an A
+function levelActions(lv) {
+  const out = [], seen = new Set();
+  const push = a => { if (a && a.text && !seen.has(a.text) && out.length < 3) { seen.add(a.text); out.push(a); } };
+  const wsum = lv.graded.reduce((t, r) => t + r.w, 0) || 1;
+  if (!lv.gate.done && lv.gate.blockers[0]) {
+    const g = lv.gate.blockers[0];
+    push({ text: goalAct(g), cat: 'Tier ' + lv.tier + ' goal', letter: lv.n === 3 ? '' : 'to clear', go:'goToGoals()' });
+  }
+  lv.graded.filter(r => r.score < 93 && r.act)
+    .map(r => ({ r, gain: r.w * (93 - r.score) / wsum }))
+    .sort((a, b) => b.gain - a.gain)
+    .forEach(({ r, gain }) => push({ text: r.act, cat: r.name, letter: toLetter(r.score), gain, go: r.go }));
+  lv.rows.filter(r => r.score === null && r.w >= 15).sort((a, b) => b.w - a.w)
+    .forEach(r => push({ text: r.missing, cat: r.name, letter: '—', go: r.go }));
+  if (!out.length) push({ text: lv.status === 'cleared' ? 'Level cleared with straight A’s — keep it steady' : 'Every category is an A — clear the remaining goals to level up', cat: '', letter: '', go:'goToGoals()' });
+  return out;
+}
+
+function lvProgressTxt(lv) {
+  const g = lv.gate;
+  if (!g.total) return 'No Tier ' + lv.tier + ' goals';
+  return g.green + ' of ' + g.total + ' Tier ' + lv.tier + ' goals on track';
+}
+function lvGradeTxt(lv) { return lv.overall !== null ? toLetter(lv.overall) : '—'; }
+function lvGradeColor(lv) { return lv.overall !== null ? letterColor(toLetter(lv.overall)) : 'var(--sub)'; }
+
+function lvTrackHtml(rep) {
+  return `<div class="lv-track">${rep.levels.map(lv => `
+    <div class="lv-seg ${lv.status === 'locked' ? 'locked' : ''} ${lv.n - 1 === rep.current ? 'cur' : ''}" style="--lc:${lv.color};--g:${lvGradeColor(lv)};">
+      <div class="bar"><div style="width:${lv.status === 'cleared' ? 100 : Math.max(lv.gate.pct ? 3 : 0, lv.gate.pct)}%;"></div></div>
+      <div class="lbl"><span>${lv.status === 'cleared' ? '✓ ' : lv.status === 'locked' ? '🔒 ' : ''}${lv.name}</span><b>${lvGradeTxt(lv)}</b></div>
+    </div>`).join('')}</div>`;
+}
+function lvActsHtml(lv, title) {
+  return `<div class="lv-acts" style="--lc:${lv.color};">
+      <div class="lv-acts-h">${title}</div>
+      ${lv.actions.map((a, i) => `<div class="lv-act" onclick="event.stopPropagation();${a.go}">
+        <span class="n">${i + 1}</span><span>${esc(a.text)}</span>
+        <span class="c" style="--g:${a.letter && a.letter.length <= 2 && a.letter !== '—' ? letterColor(a.letter) : 'var(--sub2)'};">${esc(a.cat)}${a.letter ? ' · <b>' + esc(a.letter) + '</b>' : ''}</span></div>`).join('')}
+    </div>`;
+}
+
+// Home: level, grade, progress and focus — sits under Bills this week
+function homeLevelHtml() {
+  const rep = computeReport();
+  const lv = rep.levels[rep.current];
+  const nextName = rep.levels[rep.current + 1] ? rep.levels[rep.current + 1].name : null;
+  const sub = rep.complete ? 'All three levels cleared'
+    : lvProgressTxt(lv) + (nextName ? ' · clear to reach ' + nextName : '');
+  return `<div class="home-card" style="--lc:${lv.color};" onclick="goToReport()">
+      <div class="lv-top">
+        <div class="lv-grade" style="--g:${lvGradeColor(lv)};">${lvGradeTxt(lv)}</div>
+        <div style="min-width:0;flex:1;">
+          <div class="lv-name">Level ${lv.n} · <b>${lv.name}</b>${lv.overall !== null ? '<span style="color:var(--sub2);letter-spacing:0;"> · ' + Math.round(lv.overall) + '</span>' : ''}</div>
+          <div class="lv-sub">${esc(sub)}</div>
+        </div>
+      </div>
+      ${lvTrackHtml(rep)}
+      ${lvActsHtml(lv, 'Focus this period')}
+    </div>`;
+}
+
+let rcView = null;
+function goToReport() { closeMore(); rcView = null; renderReport(); showPage('report'); }
+function setRcView(i) { rcView = i; renderReport(); }
 
 function renderReport() {
   const rep = computeReport();
+  if (rcView === null) rcView = rep.current;
+  const cur = rep.levels[rep.current];
+  const view = rep.levels[rcView];
   const body = document.getElementById('reportBody');
-  const L = rep.overall !== null ? toLetter(rep.overall) : '—';
-  const best  = [...rep.graded].sort((a, b) => b.score - a.score)[0];
-  const worst = [...rep.graded].sort((a, b) => a.score - b.score)[0];
 
-  let html = `<div class="rc-hero" style="--g:${rep.overall !== null ? letterColor(L) : 'var(--sub)'};">
-      <div class="rc-big">${L}</div>
-      <div style="min-width:0;">
-        <div style="font-size:15px;font-weight:600;">Overall${rep.overall !== null ? ' · ' + Math.round(rep.overall) : ''}</div>
-        <div style="font-family:var(--mono);font-size:10px;color:var(--sub);margin-top:4px;line-height:1.6;">
-          ${rep.graded.length} of ${rep.rows.length} categories graded<br>
-          ${best ? 'Strongest: ' + best.name + ' · Weakest: ' + worst.name : 'Enter data to be graded'}
-        </div>
+  // hero — where you are now
+  const nextName = rep.levels[rep.current + 1] ? rep.levels[rep.current + 1].name : null;
+  let html = `<div class="rc-hero" style="--g:${lvGradeColor(cur)};--lc:${cur.color};">
+      <div class="rc-big">${lvGradeTxt(cur)}</div>
+      <div style="min-width:0;flex:1;">
+        <div class="lv-name">Level ${cur.n} of 3${rep.complete ? ' · complete' : ''}</div>
+        <div style="font-size:17px;font-weight:600;margin-top:2px;">${cur.name}${cur.overall !== null ? '<span style="font-family:var(--mono);font-size:11px;color:var(--sub);font-weight:400;"> · ' + Math.round(cur.overall) + '</span>' : ''}</div>
+        <div class="lv-sub">${esc(rep.complete ? 'Every tier of goals is on track' : lvProgressTxt(cur) + (nextName ? ' — clear to reach ' + nextName : ''))}</div>
       </div>
     </div>`;
 
-  // graded table
+  // ladder — tap a level to see its grades and focus
+  html += `<div class="lv-ladder">${rep.levels.map((lv, i) => `
+      <div class="lv-step ${lv.status} ${i === rcView ? 'sel' : ''}" style="--lc:${lv.color};" onclick="setRcView(${i})">
+        <div class="num">${lv.status === 'cleared' ? '✓' : lv.status === 'locked' ? '🔒' : lv.n}</div>
+        <div style="min-width:0;">
+          <div class="lv-step-n">${lv.name}<span>${lv.status === 'cleared' ? (lv.n === 3 ? 'optimized' : 'cleared') : lv.status === 'current' ? 'you are here' : 'locked'}</span></div>
+          <div class="bar"><div style="width:${lv.status === 'cleared' ? 100 : lv.gate.pct}%;"></div></div>
+          <div class="lv-sub">${esc(lvProgressTxt(lv))} · ${esc(lv.gateTxt)}</div>
+        </div>
+        <div class="rc-grade" style="--g:${lvGradeColor(lv)};">${lvGradeTxt(lv)}</div>
+      </div>`).join('')}</div>`;
+
+  // focus for the selected level
+  html += `<div class="home-card" style="cursor:default;margin-bottom:12px;--lc:${view.color};">
+      <div class="lv-name">Level ${view.n} · <b>${view.name}</b></div>
+      <div class="lv-sub" style="line-height:1.55;">${esc(view.desc)}</div>
+      ${lvActsHtml(view, view.n - 1 === rep.current ? 'Focus this period' : view.status === 'locked' ? 'To raise this grade (after you get here)' : 'To raise this grade')}
+    </div>`;
+
+  // graded table for the selected level
   const t = makeTable('minmax(0,1fr) 50px', [{t:'Category'}, {t:'Grade', style:'text-align:center;'}]);
-  rep.rows.forEach((r, k) => {
+  view.rows.forEach((r, k) => {
     const el = document.createElement('div');
     el.className = 'ctbl-row rc-row';
     el.dataset.k = k;
     if (r.score === null) {
-      el.innerHTML = `<div style="min-width:0;opacity:.5;"><div class="ctbl-name">${r.name}</div><div class="ctbl-co">Not graded · ${esc(r.missing)}</div></div>
+      el.innerHTML = `<div style="min-width:0;opacity:.5;"><div class="ctbl-name">${r.name} <span style="font-family:var(--mono);font-size:10px;color:var(--sub2);font-weight:400;">${r.w}%</span></div><div class="ctbl-co">Not graded · ${esc(r.missing)}</div></div>
         <div style="font-family:var(--mono);font-size:12px;color:var(--sub2);text-align:center;">—</div>`;
     } else {
       const l = toLetter(r.score);
       el.style.setProperty('--cat', letterColor(l));
       el.innerHTML = `<div style="min-width:0;">
-          <div class="ctbl-name">${r.name} <span style="font-family:var(--mono);font-size:10px;color:var(--sub2);font-weight:400;">${Math.round(r.score)}</span></div>
+          <div class="ctbl-name">${r.name} <span style="font-family:var(--mono);font-size:10px;color:var(--sub2);font-weight:400;">${Math.round(r.score)} · ${r.w}%</span></div>
           <div class="ctbl-co" style="color:var(--text2);">${esc(r.measure)}</div>
           <div class="ctbl-bar left" style="margin-top:5px;"><div style="width:${Math.max(2, r.score)}%;background:${letterColor(l)};"></div></div>
           <div class="rc-tip">${esc(r.tip)}</div>
@@ -6943,27 +7161,30 @@ function renderReport() {
     pop.innerHTML = `<div class="rc-pop-in">
         <div class="rc-pop-t">What it measures</div><div class="rc-pop-p">${esc(r.about)}</div>
         ${r.inputs ? `<div class="rc-pop-t">Your numbers</div>${r.inputs.map(([a, b]) => `<div class="rc-pop-l"><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('')}` : `<div class="rc-pop-t">To get graded</div><div class="rc-pop-p">${esc(r.missing)}</div>`}
+        ${r.act ? `<div class="rc-pop-t">To raise it</div><div class="rc-pop-p">${esc(r.act)}</div>` : ''}
         <div class="rc-pop-t">Cutoffs</div>
         <div class="rc-bands">${r.bands.map(([l, txt]) => `<span style="--g:${letterColor(l)};"><b>${l}</b> ${esc(txt)}</span>`).join('')}</div>
-        <div class="rc-pop-w">Weight in overall grade: ${r.w}%</div>
+        <div class="rc-pop-w">Weight in ${view.name} grade: ${r.w}%</div>
       </div>`;
     t.rows.appendChild(pop);
   });
   const wrap = document.createElement('div');
   wrap.appendChild(t.tbl);
-  html += `<div class="section" style="margin:0 0 12px;"><div class="sec-head"><div class="sec-head-left"><div class="sec-dot" style="background:var(--teal)"></div><span class="sec-label">Grades</span></div>
-           <span class="sec-right">weight</span></div><div class="sec-body">${wrap.innerHTML}</div></div>`;
+  html += `<div class="section" style="margin:0 0 12px;"><div class="sec-head"><div class="sec-head-left"><div class="sec-dot" style="background:${view.color}"></div><span class="sec-label">${view.name} Grades</span></div>
+           <span class="sec-right">${view.graded.length} of ${view.rows.length} graded</span></div><div class="sec-body">${wrap.innerHTML}</div></div>`;
 
-  // scale + weights
+  // scale + weights by level
   const scale = GRADE_SCALE.map(([m, l], i) => {
     const hi = i === 0 ? 100 : GRADE_SCALE[i - 1][0] - 1;
     return `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11px;">
       <span style="color:${letterColor(l)};width:30px;">${l}</span><span style="color:var(--sub);">${m}–${hi}</span></div>`;
   }).join('');
-  const weights = rep.rows.map(r => `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11px;">
-      <span style="color:var(--text2);">${r.name}</span><span style="color:var(--sub);">${r.w}%</span></div>`).join('');
+  const weights = rep.levels.map(lv => `<div style="font-family:var(--mono);font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:${lv.color};margin:${lv.n === 1 ? 0 : 10}px 0 2px;">${lv.n} · ${lv.name}</div>` +
+    lv.rows.map(r => `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11px;">
+      <span style="color:var(--text2);">${r.name}</span><span style="color:var(--sub);">${r.w}%</span></div>`).join('')).join('');
   html += `<div class="section" style="margin:0;"><div class="sec-head"><div class="sec-head-left"><div class="sec-dot" style="background:var(--sub)"></div><span class="sec-label">How It's Graded</span></div></div>
       <div class="sec-body">
+        <div style="font-size:12px;line-height:1.6;color:var(--text2);margin-bottom:12px;">A level is cleared when every goal in its tier is green on Goals. Each level has its own grade, weighted toward what matters at that stage. Focus items come from whatever blocks the level first, then the categories where an A would move the grade most.</div>
         <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:16px;">
           <div><div class="field-lbl" style="margin-bottom:4px;">Scale</div>${scale}</div>
           <div><div class="field-lbl" style="margin-bottom:4px;">Weight</div>${weights}
@@ -6978,8 +7199,6 @@ function renderReport() {
     body.querySelectorAll('.rc-row.open').forEach(p => p.classList.remove('open'));
     if (!open) { pop.classList.add('open'); row.classList.add('open'); }
   });
-  // weight column in the grade rows' header label
-  body.querySelectorAll('.sec-right').forEach(e => e.textContent = rep.graded.length + ' graded');
 }
 
 // ── Quick Saving toggle + reorder ──
