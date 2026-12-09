@@ -720,39 +720,75 @@ textarea.inp { resize: none; }
 
 /* ── LEVELS (Report Card + Home) ── */
 .lv-top { display: flex; align-items: center; gap: 12px; }
-.lv-grade { width: 44px; height: 44px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: var(--mono); font-size: 19px; font-weight: 500;
-  color: var(--g); background: color-mix(in srgb, var(--g) 10%, transparent); border: 1.5px solid color-mix(in srgb, var(--g) 45%, transparent); }
-.lv-name { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lc); }
-.lv-name b { font-weight: 500; color: var(--text); }
-.lv-sub { font-family: var(--mono); font-size: 10px; color: var(--sub); margin-top: 3px; line-height: 1.5; }
-.lv-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
-.lv-seg .bar { height: 5px; border-radius: 99px; background: var(--s3); overflow: hidden; }
-.lv-seg .bar > div { height: 100%; background: var(--lc); border-radius: 99px; }
-.lv-seg .lbl { display: flex; justify-content: space-between; gap: 4px; font-family: var(--mono); font-size: 9px; color: var(--sub); margin-top: 4px; white-space: nowrap; }
-.lv-seg .lbl b { font-weight: 500; color: var(--g, var(--sub)); }
-.lv-seg.locked { opacity: 0.45; }
-.lv-seg.cur .lbl span:first-child { color: var(--text); }
-.lv-acts { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border); }
-.lv-acts-h { font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sub); margin-bottom: 2px; }
-.lv-act { display: grid; grid-template-columns: 18px minmax(0,1fr) auto; gap: 9px; align-items: start; padding: 5px 0; font-size: 12.5px; line-height: 1.4; color: var(--text); cursor: pointer; }
-.lv-act .n { width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-top: 0; font-family: var(--mono); font-size: 9.5px;
-  color: var(--lc); border: 1px solid color-mix(in srgb, var(--lc) 45%, transparent); }
-.lv-act .c { font-family: var(--mono); font-size: 9.5px; color: var(--sub2); white-space: nowrap; padding-top: 2px; }
-.lv-act .c b { color: var(--g); font-weight: 500; }
+.lv-grade { width: 42px; height: 42px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-family: var(--mono); font-size: 18px; font-weight: 500;
+  color: var(--g); background: color-mix(in srgb, var(--g) 10%, transparent); border: 1px solid color-mix(in srgb, var(--g) 35%, transparent); }
+.lv-eyebrow { font-family: var(--mono); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--lc); }
+.lv-title { font-size: 16px; font-weight: 600; margin-top: 2px; }
+.lv-prog-txt { font-family: var(--mono); font-size: 10px; color: var(--sub); text-align: right; flex-shrink: 0; }
+.lv-track { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 12px; }
+.lv-seg { height: 3px; border-radius: 99px; background: var(--s3); overflow: hidden; }
+.lv-seg > div { height: 100%; background: var(--lc); opacity: 0.55; }
+.lv-seg.cur > div { opacity: 1; }
+.lv-seg.locked { opacity: 0.5; }
+.lv-focus { margin-top: 12px; }
+.lv-fi { display: grid; grid-template-columns: 6px minmax(0,1fr) 14px; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--border); font-size: 13px; line-height: 1.4; color: var(--text2); cursor: pointer; }
+.lv-fi .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--lc); }
+.chev { color: var(--sub2); display: flex; align-items: center; justify-content: flex-end; font-size: 13px; transition: transform 0.15s; }
+
+/* Report Card */
+.rc-hero .lv-eyebrow { color: var(--lc); }
 .lv-ladder { background: var(--card); border: 1px solid var(--border2); border-radius: 14px; margin: 0 0 12px; overflow: hidden; }
-.lv-step { display: grid; grid-template-columns: 26px minmax(0,1fr) 40px; gap: 12px; align-items: center; padding: 12px 14px; border-top: 1px solid var(--border); cursor: pointer; }
+.lv-step { display: grid; grid-template-columns: 24px minmax(0,1fr) 28px; gap: 12px; align-items: center; padding: 12px 14px; border-top: 1px solid var(--border); cursor: pointer; transition: background 0.15s; }
 .lv-step:first-child { border-top: none; }
-.lv-step.sel { background: color-mix(in srgb, var(--lc) 7%, transparent); box-shadow: inset 2px 0 0 var(--lc); }
-.lv-step .num { width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 11px;
-  color: var(--lc); border: 1.5px solid color-mix(in srgb, var(--lc) 50%, transparent); }
-.lv-step.cleared .num { background: var(--lc); color: var(--bg); border-color: var(--lc); }
-.lv-step.locked .num, .lv-step.locked .lv-step-n { opacity: 0.55; }
-.lv-step-n { font-size: 14px; font-weight: 600; display: flex; gap: 8px; align-items: baseline; }
-.lv-step-n span { font-family: var(--mono); font-size: 9px; font-weight: 400; letter-spacing: 0.06em; text-transform: uppercase; color: var(--sub2); }
-.lv-step .bar { height: 4px; border-radius: 99px; background: var(--s3); overflow: hidden; margin: 6px 0 4px; }
-.lv-step .bar > div { height: 100%; background: var(--lc); border-radius: 99px; }
-.lv-step .lv-sub { margin-top: 0; }
-.lv-step .rc-grade { font-size: 14px; }
+.lv-step.sel { background: color-mix(in srgb, var(--lc) 6%, transparent); box-shadow: inset 2px 0 0 var(--lc); }
+.lv-step .num { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 11px;
+  color: var(--lc); border: 1px solid color-mix(in srgb, var(--lc) 45%, transparent); }
+.lv-step .num .ic { width: 12px; height: 12px; stroke-width: 2; }
+.lv-step.cleared .num { background: color-mix(in srgb, var(--lc) 18%, transparent); }
+.lv-step.locked .num { color: var(--sub2); border-color: var(--border2); }
+.lv-step.locked .nm { color: var(--sub); }
+.lv-step-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.lv-step-top .nm { font-size: 14px; font-weight: 600; }
+.lv-step-top .lv-st { font-family: var(--mono); font-size: 10px; color: var(--sub); white-space: nowrap; }
+.lv-step .bar { height: 3px; border-radius: 99px; background: var(--s3); overflow: hidden; margin-top: 7px; }
+.lv-step .bar > div { height: 100%; background: var(--lc); }
+.lv-step.locked .bar > div { opacity: 0.5; }
+.lv-g { font-family: var(--mono); font-size: 14px; font-weight: 500; color: var(--g); text-align: right; }
+
+.rc-block { background: var(--card); border: 1px solid var(--border2); border-radius: 14px; padding: 12px 14px; margin: 0 0 12px; }
+.rc-block-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text2); }
+.rc-block-h span:last-child { letter-spacing: 0; text-transform: none; }
+.rc-info { color: var(--blue); cursor: pointer; }
+.lv-about { display: none; }
+.lv-about.open { display: block; animation: fadeUp 0.18s ease; }
+.lv-about .in, .rc-gr .in { background: var(--s2); border-radius: 10px; padding: 10px 12px; margin: 6px 0 4px; font-size: 12px; line-height: 1.55; color: var(--text2); }
+.rc-block .row { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; padding: 3px 0; color: var(--sub); }
+.rc-block .row span:first-child { flex-shrink: 0; white-space: nowrap; }
+.rc-block .row span:last-child { color: var(--text2); text-align: right; font-family: var(--mono); font-size: 11px; }
+.rc-fi { border-top: 1px solid var(--border); cursor: pointer; }
+.rc-block-h + .lv-about + .rc-fi { border-top: none; }
+.rc-fi .hd { display: grid; grid-template-columns: 18px minmax(0,1fr) 14px; gap: 10px; align-items: center; padding: 9px 0; font-size: 13px; line-height: 1.4; }
+.rc-fi .n { width: 18px; height: 18px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 9.5px;
+  color: var(--lc); border: 1px solid color-mix(in srgb, var(--lc) 45%, transparent); }
+.rc-fi .dt, .rc-gr .dt, .rc-how .dt { display: none; }
+.rc-fi.open .dt, .rc-gr.open .dt, .rc-how.open .dt { display: block; animation: fadeUp 0.18s ease; }
+.rc-fi .dt { padding: 0 0 10px 28px; }
+.rc-fi.open .chev, .rc-gr.open .chev, .rc-how.open .rc-block-h .chev { transform: rotate(90deg); }
+.rc-go { margin-top: 6px; background: none; border: 1px solid var(--border2); border-radius: 8px; color: var(--text2); font-family: var(--mono); font-size: 10.5px; padding: 6px 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
+.rc-gr { border-top: 1px solid var(--border); padding: 10px 0; cursor: pointer; }
+.rc-block-h + .rc-gr { border-top: none; }
+.rc-gr .hd { display: grid; grid-template-columns: minmax(0,1fr) auto 28px; gap: 10px; align-items: baseline; }
+.rc-gr .nm { font-size: 13.5px; }
+.rc-gr .w { font-family: var(--mono); font-size: 10px; color: var(--sub2); }
+.rc-gr .lt { font-family: var(--mono); font-size: 14px; font-weight: 500; color: var(--g); text-align: right; }
+.rc-gr .bar { height: 3px; border-radius: 99px; background: var(--s3); overflow: hidden; margin-top: 7px; }
+.rc-gr .bar > div { height: 100%; background: var(--g); opacity: 0.8; }
+.rc-gr.ng .nm { color: var(--sub); }
+.rc-gr .meas { font-family: var(--mono); font-size: 10.5px; color: var(--text); margin-bottom: 6px; }
+.rc-gr .p, .rc-how .p { margin-bottom: 6px; font-size: 12px; line-height: 1.55; color: var(--text2); }
+.rc-how .dt { padding-top: 10px; }
+.rc-how .wh { font-family: var(--mono); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sub); margin: 8px 0 2px; }
+.rc-how .wh:first-child { margin-top: 0; }
 
 /* ── HOME BUTTON (in the title pane of every page but Home) ── */
 .hdr-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
@@ -6832,8 +6868,9 @@ const RC_LEVELS = [
     w:{ goalsAll:25, savings:25, t3:25, projects:15, ef:10 } },
 ];
 const GOAL_ORDER = { red:0, '':1, yellow:2 };
-function goalShort(t) { return String(t || '').replace(/\s*\(.*?\)/g, '').trim(); }
-function goalAct(g) { return g.status ? 'Get “' + goalShort(g.text) + '” to green' : 'Set a status on “' + goalShort(g.text) + '”'; }
+// "3-6 Months Emergency Fund, and Maintain" → "3-6 Months Emergency Fund"
+function goalShort(t) { return String(t || '').replace(/\s*\(.*?\)/g, '').split(',')[0].trim(); }
+function goalAct(g) { return (g.status ? 'Get on track: ' : 'Rate this goal: ') + goalShort(g.text); }
 function sortBlockers(list) { return list.filter(g => g.status !== 'green').sort((a, b) => (GOAL_ORDER[a.status || ''] ?? 1) - (GOAL_ORDER[b.status || ''] ?? 1)); }
 
 function levelGate(tier) {
@@ -6864,8 +6901,8 @@ function computeMetrics() {
       M.ef = { ...base, score: interp(m, pts), measure: m.toFixed(2) + ' months of essentials',
         inputs: [['EF balance', fmtD(efBalance)], ['Essential bills / mo', fmtD(ess)], ['Coverage', m.toFixed(2) + ' months']],
         tip: m < 3 ? 'Each extra month is about ' + fmt(ess) : m <= 6 ? 'Right in the sweet spot' : 'More than 6 months — consider putting some to work',
-        act: m < 3 ? 'Add ' + fmt(ess * 3 - efBalance) + ' to the emergency fund to reach 3 months'
-           : m > 6 ? 'Move ' + fmt(efBalance - ess * 6) + ' past 6 months into investing or projects' : null };
+        act: m < 3 ? 'Save ' + fmt(ess * 3 - efBalance) + ' more in your emergency fund to cover 3 months'
+           : m > 6 ? 'You have ' + fmt(efBalance - ess * 6) + ' more than 6 months saved — consider investing it' : null };
     } else M.ef = { ...base, score:null, missing:'Mark bills as Essential on Costs' };
   }
   // Cash flow — can each standing on Plan cover its bills with something left over?
@@ -6881,7 +6918,8 @@ function computeMetrics() {
       bands: [['A', '3 of 3'], ['B', '2 of 3'], ['D', '1 of 3'], ['F', '0 of 3']],
       inputs: parts.map(([n, v]) => [n + ' standing', fmt(v) + (v > 0 ? '  ✓' : '  ✕')]).concat(bankBalance === null ? [['Bank balance', 'not set']] : []),
       tip: met === 3 ? 'Every period covered' : met === 0 ? 'No period is covered yet' : short.map(([n]) => n).join(' & ') + ' not covered',
-      act: short.length ? 'Get the ' + short[0][0] + ' standing on Plan above $0 (now ' + fmt(short[0][1]) + ')' : null };
+      act: short.length ? 'Make sure ' + ({ Current:'this pay period', Short:'next pay period', Long:'the pay period after next' })[short[0][0]] + ' ends above $0'
+                        + (short[0][1] < 0 ? ' (' + fmt(Math.abs(short[0][1])) + ' short)' : '') : null };
   }
   // Projects — share of planned project budgets funded (+ plan length)
   {
@@ -6904,9 +6942,9 @@ function computeMetrics() {
       M.projects = { ...base, score: Math.max(0, sc), measure: Math.round(pct) + '% of planned projects funded' + (sp.planned.eta ? ' · ETA ' + fmtShortDate(sp.planned.eta) : ''),
         inputs: [['Planned budget', fmt(bud)], ['Funded', fmt(got)], ['Surplus / paycheck', fmt(sp.surplus)], ['Plan length', sp.planned.pc !== null ? sp.planned.pc.toFixed(1) + ' paychecks' : '—']],
         tip: !sp.surplus ? 'Set a surplus per paycheck' : longPlan ? 'Plan runs over a year' : 'On pace',
-        act: !sp.surplus ? 'Set a surplus per paycheck on Projects'
-           : longPlan ? 'Trim or re-order projects so the plan finishes within 26 paychecks'
-           : need > 0 ? 'Put ' + fmt(need) + ' more toward planned projects' : null };
+        act: !sp.surplus ? 'Set how much you\'ll save toward projects each paycheck'
+           : longPlan ? 'Your project plan runs past a year — trim or reorder projects'
+           : need > 0 ? 'Save ' + fmt(need) + ' more toward your planned projects' : null };
     } else M.projects = { ...base, score:null, missing:'Mark a project as Saving on Projects' };
   }
   // Spending mix — essentials share of income (and no deficit)
@@ -6926,8 +6964,8 @@ function computeMetrics() {
       M.mix = { ...base, score: sc, measure: pctTxt(r) + ' of income to essentials' + (deficit ? ' · over budget' : ''),
         inputs: [['Monthly income', fmt(inc)], ['Essential budget', fmt(ess)], ['Whole budget', fmt(all) + (deficit ? ' (over income)' : '')]],
         tip: deficit ? 'Budget spends more than income' : r > 53 ? 'Recommended is 60% or less' : 'Lean essentials',
-        act: deficit ? 'Trim the budget ' + fmt(all - inc) + '/mo — it spends more than income'
-           : r > tA ? 'Trim essentials ' + fmt(ess - inc * tA / 100) + '/mo (to ' + Math.round(tA) + '% of income)' : null };
+        act: deficit ? 'Your budget spends ' + fmt(all - inc) + '/mo more than you earn — trim it'
+           : r > tA ? 'Lower essential spending by ' + fmt(ess - inc * tA / 100) + '/mo' : null };
     } else M.mix = { ...base, score:null, missing:'Fill in income and essentials on Budget' };
   }
   // Debt load — monthly debt payments ÷ income
@@ -6944,7 +6982,7 @@ function computeMetrics() {
       M.debtLoad = { ...base, score: interp(r, pts), measure: debts.length ? pctTxt(r) + ' of income to debt' : 'No debt entered',
         inputs: [['Debt payments / mo', fmt(pay)], ['Monthly income', fmt(inc)]],
         tip: r > 36 ? 'Lenders like 36% or less' : r > 16 ? 'Healthy range' : 'Light',
-        act: r > tA ? 'Pay off a loan to free up ' + fmt(pay - inc * tA / 100) + '/mo in payments' : null };
+        act: r > tA ? 'Lower your monthly debt payments by ' + fmt(pay - inc * tA / 100) + ' — paying off a loan does this fastest' : null };
     } else M.debtLoad = { ...base, score:null, missing:'Set Monthly Income on Budget' };
   }
   // Debt acceleration — paying above the billed minimum on open debt
@@ -6965,7 +7003,7 @@ function computeMetrics() {
       M.debtAccel = { ...base, score: interp(r, pts), measure: pctTxt(r) + ' above billed · ' + n + ' of ' + open.length + ' loans getting extra',
         inputs: [['Billed / mo (open debt)', fmt(billed)], ['Extra / mo', fmt(extra)], ['Highest rate', top.name + ' · ' + (top.rate || 0) + '%']],
         tip: r >= 15 ? 'Strong extra payments' : 'Extra on ' + top.name + ' helps most',
-        act: need > 0 ? 'Add ' + fmt(need) + '/mo extra — start with ' + top.name + (top.rate ? ' (' + top.rate + '%)' : '') : null };
+        act: need > 0 ? 'Pay ' + fmt(need) + '/mo extra on debt — start with ' + top.name + (top.rate ? ' (' + top.rate + '%)' : '') : null };
     } else if (all.length) {
       M.debtAccel = { ...base, score:100, measure:'All entered debt is paid off', inputs:[['Open loans', '0']], tip:'Debt-free', act:null };
     } else M.debtAccel = { ...base, score:null, missing:'Add your loans on Debt' };
@@ -6983,7 +7021,7 @@ function computeMetrics() {
       M.savings = { ...base, score: interp(r, pts), measure: pctTxt(r) + ' of income to saving',
         inputs: [['Saving & investing / mo', fmt(sav)], ['Monthly income', fmt(inc)]],
         tip: r < tA ? '+' + fmt(Math.max(0, inc * tA / 100 - sav)) + '/mo to reach an A' : 'Strong',
-        act: r < tA ? 'Add ' + fmt(inc * tA / 100 - sav) + '/mo to Saving & Investing on Budget' : null };
+        act: r < tA ? 'Save ' + fmt(inc * tA / 100 - sav) + '/mo more for savings and investing' : null };
     } else M.savings = { ...base, score:null, missing:'Set Monthly Income on Budget' };
   }
   // Goals — by tier, plus overall completion
@@ -7000,7 +7038,7 @@ function computeMetrics() {
       M[key] = { ...base, score: set.reduce((t, g) => t + V[g.status], 0) / set.length * 100,
         measure: c('green') + ' of ' + list.length + ' on track',
         inputs: [['Green / yellow / red', c('green') + ' / ' + c('yellow') + ' / ' + c('red')], ['No status yet', String(list.length - set.length)]],
-        tip: next ? 'Next: ' + goalShort(next.text) : 'All on track' };
+        tip: next ? 'Next up: ' + goalShort(next.text) : 'All on track' };
     };
     const how = ' Green = full credit, yellow = 60%, red = none. Goals without a status are skipped for the grade (but still count against clearing the level).';
     goalCat('t1', 'Tier 1 Goals', gl.filter(g => (g.tier || 1) === 1), 'Your Must-Do, non-negotiable goals.' + how, 'Set a status on your Tier 1 goals');
@@ -7044,8 +7082,8 @@ function levelActions(lv) {
     .sort((a, b) => b.gain - a.gain)
     .forEach(({ r, gain }) => push({ text: r.act, cat: r.name, letter: toLetter(r.score), gain, go: r.go }));
   lv.rows.filter(r => r.score === null && r.w >= 15).sort((a, b) => b.w - a.w)
-    .forEach(r => push({ text: r.missing, cat: r.name, letter: '—', go: r.go }));
-  if (!out.length) push({ text: lv.status === 'cleared' ? 'Level cleared with straight A’s — keep it steady' : 'Every category is an A — clear the remaining goals to level up', cat: '', letter: '', go:'goToGoals()' });
+    .forEach(r => push({ text: 'To get graded: ' + r.missing.charAt(0).toLowerCase() + r.missing.slice(1), cat: r.name, letter: '—', go: r.go }));
+  if (!out.length) push({ text: lv.status === 'cleared' ? 'All A’s and level cleared — keep it up' : 'All A’s — finish your remaining goals to level up', cat: '', letter: '', go:'goToGoals()' });
   return out;
 }
 
@@ -7057,45 +7095,52 @@ function lvProgressTxt(lv) {
 function lvGradeTxt(lv) { return lv.overall !== null ? toLetter(lv.overall) : '—'; }
 function lvGradeColor(lv) { return lv.overall !== null ? letterColor(toLetter(lv.overall)) : 'var(--sub)'; }
 
-function lvTrackHtml(rep) {
-  return `<div class="lv-track">${rep.levels.map(lv => `
-    <div class="lv-seg ${lv.status === 'locked' ? 'locked' : ''} ${lv.n - 1 === rep.current ? 'cur' : ''}" style="--lc:${lv.color};--g:${lvGradeColor(lv)};">
-      <div class="bar"><div style="width:${lv.status === 'cleared' ? 100 : Math.max(lv.gate.pct ? 3 : 0, lv.gate.pct)}%;"></div></div>
-      <div class="lbl"><span>${lv.status === 'cleared' ? '✓ ' : lv.status === 'locked' ? '🔒 ' : ''}${lv.name}</span><b>${lvGradeTxt(lv)}</b></div>
-    </div>`).join('')}</div>`;
+// ── Level UI (clean) ──
+const LV_CHECK = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4 4 9-9"/></svg>';
+const LV_CHEV  = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>';
+function lvStateIcon(lv) { return lv.status === 'cleared' ? LV_CHECK : lv.status === 'locked' ? MWW_ICON('lock') : String(lv.n); }
+function goLabel(go) {
+  return ({ 'goToEF()':'Emergency Fund', "navTo('expense')":'Plan', "navTo('projects')":'Projects', "navTo('budget')":'Budget',
+            'goToDebt()':'Debt', 'goToGoals()':'Goals' })[go] || 'Open';
 }
-function lvActsHtml(lv, title) {
-  return `<div class="lv-acts" style="--lc:${lv.color};">
-      <div class="lv-acts-h">${title}</div>
-      ${lv.actions.map((a, i) => `<div class="lv-act" onclick="event.stopPropagation();${a.go}">
-        <span class="n">${i + 1}</span><span>${esc(a.text)}</span>
-        <span class="c" style="--g:${a.letter && a.letter.length <= 2 && a.letter !== '—' ? letterColor(a.letter) : 'var(--sub2)'};">${esc(a.cat)}${a.letter ? ' · <b>' + esc(a.letter) + '</b>' : ''}</span></div>`).join('')}
-    </div>`;
+function lvShortProgress(lv) {
+  if (lv.status === 'cleared') return lv.n === 3 ? 'Optimized' : 'Cleared';
+  if (!lv.gate.total) return 'No Tier ' + lv.tier + ' goals';
+  return lv.gate.green + ' of ' + lv.gate.total + ' Tier ' + lv.tier + ' goals';
 }
 
-// Home: level, grade, progress and focus — sits under Bills this week
+// three thin segments — one per level
+function lvTrackHtml(rep) {
+  return `<div class="lv-track">${rep.levels.map((lv, i) => `
+    <div class="lv-seg${i === rep.current ? ' cur' : ''}${lv.status === 'locked' ? ' locked' : ''}" style="--lc:${lv.color};">
+      <div style="width:${lv.status === 'cleared' ? 100 : lv.gate.pct}%;"></div></div>`).join('')}</div>`;
+}
+
+// Home: grade, level, progress, focus — tap the card for the full Report Card, tap an item to go fix it
 function homeLevelHtml() {
   const rep = computeReport();
   const lv = rep.levels[rep.current];
-  const nextName = rep.levels[rep.current + 1] ? rep.levels[rep.current + 1].name : null;
-  const sub = rep.complete ? 'All three levels cleared'
-    : lvProgressTxt(lv) + (nextName ? ' · clear to reach ' + nextName : '');
-  return `<div class="home-card" style="--lc:${lv.color};" onclick="goToReport()">
+  return `<div class="home-card lv-home" style="--lc:${lv.color};" onclick="goToReport()">
       <div class="lv-top">
         <div class="lv-grade" style="--g:${lvGradeColor(lv)};">${lvGradeTxt(lv)}</div>
         <div style="min-width:0;flex:1;">
-          <div class="lv-name">Level ${lv.n} · <b>${lv.name}</b>${lv.overall !== null ? '<span style="color:var(--sub2);letter-spacing:0;"> · ' + Math.round(lv.overall) + '</span>' : ''}</div>
-          <div class="lv-sub">${esc(sub)}</div>
+          <div class="lv-eyebrow">Level ${lv.n} of 3</div>
+          <div class="lv-title">${lv.name}</div>
         </div>
+        <div class="lv-prog-txt">${esc(rep.complete ? 'All levels cleared' : lvShortProgress(lv))}</div>
       </div>
       ${lvTrackHtml(rep)}
-      ${lvActsHtml(lv, 'Focus this period')}
+      <div class="lv-focus">
+        ${lv.actions.map(a => `<div class="lv-fi" onclick="event.stopPropagation();${a.go}">
+          <span class="dot"></span><span class="t">${esc(a.text)}</span><span class="chev">${LV_CHEV}</span></div>`).join('')}
+      </div>
     </div>`;
 }
 
-let rcView = null;
+let rcView = null, rcHowOpen = false;
 function goToReport() { closeMore(); rcView = null; renderReport(); showPage('report'); }
 function setRcView(i) { rcView = i; renderReport(); }
+function toggleRcDetail(el) { el.classList.toggle('open'); }
 
 function renderReport() {
   const rep = computeReport();
@@ -7104,101 +7149,90 @@ function renderReport() {
   const view = rep.levels[rcView];
   const body = document.getElementById('reportBody');
 
-  // hero — where you are now
-  const nextName = rep.levels[rep.current + 1] ? rep.levels[rep.current + 1].name : null;
+  // Hero — where you are
   let html = `<div class="rc-hero" style="--g:${lvGradeColor(cur)};--lc:${cur.color};">
       <div class="rc-big">${lvGradeTxt(cur)}</div>
       <div style="min-width:0;flex:1;">
-        <div class="lv-name">Level ${cur.n} of 3${rep.complete ? ' · complete' : ''}</div>
-        <div style="font-size:17px;font-weight:600;margin-top:2px;">${cur.name}${cur.overall !== null ? '<span style="font-family:var(--mono);font-size:11px;color:var(--sub);font-weight:400;"> · ' + Math.round(cur.overall) + '</span>' : ''}</div>
-        <div class="lv-sub">${esc(rep.complete ? 'Every tier of goals is on track' : lvProgressTxt(cur) + (nextName ? ' — clear to reach ' + nextName : ''))}</div>
+        <div class="lv-eyebrow">Level ${cur.n} of 3</div>
+        <div class="lv-title" style="font-size:19px;">${cur.name}</div>
+        <div class="lv-prog-txt" style="margin-top:4px;text-align:left;">${esc(rep.complete ? 'All levels cleared' : lvShortProgress(cur) + ' on track')}</div>
       </div>
     </div>`;
 
-  // ladder — tap a level to see its grades and focus
+  // Levels — tap to view
   html += `<div class="lv-ladder">${rep.levels.map((lv, i) => `
-      <div class="lv-step ${lv.status} ${i === rcView ? 'sel' : ''}" style="--lc:${lv.color};" onclick="setRcView(${i})">
-        <div class="num">${lv.status === 'cleared' ? '✓' : lv.status === 'locked' ? '🔒' : lv.n}</div>
+      <div class="lv-step ${lv.status}${i === rcView ? ' sel' : ''}" style="--lc:${lv.color};" onclick="setRcView(${i})">
+        <div class="num">${lvStateIcon(lv)}</div>
         <div style="min-width:0;">
-          <div class="lv-step-n">${lv.name}<span>${lv.status === 'cleared' ? (lv.n === 3 ? 'optimized' : 'cleared') : lv.status === 'current' ? 'you are here' : 'locked'}</span></div>
+          <div class="lv-step-top"><span class="nm">${lv.name}</span><span class="lv-st">${esc(lvShortProgress(lv))}</span></div>
           <div class="bar"><div style="width:${lv.status === 'cleared' ? 100 : lv.gate.pct}%;"></div></div>
-          <div class="lv-sub">${esc(lvProgressTxt(lv))} · ${esc(lv.gateTxt)}</div>
         </div>
-        <div class="rc-grade" style="--g:${lvGradeColor(lv)};">${lvGradeTxt(lv)}</div>
+        <div class="lv-g" style="--g:${lvGradeColor(lv)};">${lvGradeTxt(lv)}</div>
       </div>`).join('')}</div>`;
 
-  // focus for the selected level
-  html += `<div class="home-card" style="cursor:default;margin-bottom:12px;--lc:${view.color};">
-      <div class="lv-name">Level ${view.n} · <b>${view.name}</b></div>
-      <div class="lv-sub" style="line-height:1.55;">${esc(view.desc)}</div>
-      ${lvActsHtml(view, view.n - 1 === rep.current ? 'Focus this period' : view.status === 'locked' ? 'To raise this grade (after you get here)' : 'To raise this grade')}
+  // Focus for the selected level — tap an item for why + where to fix it
+  const focusTitle = rcView === rep.current ? 'Focus this period' : view.status === 'locked' ? 'Raises this grade later' : 'Raises this grade';
+  html += `<div class="rc-block" style="--lc:${view.color};">
+      <div class="rc-block-h"><span>${focusTitle}</span>
+        <span class="rc-info" onclick="toggleRcDetail(this.closest('.rc-block').querySelector('.lv-about'))">About ${view.name}</span></div>
+      <div class="lv-about"><div class="in">
+        <div>${esc(view.desc)}</div>
+        <div class="row"><span>Clears when</span><span>${esc(view.clear)}</span></div>
+        <div class="row"><span>Progress</span><span>${esc(lvProgressTxt(view))}</span></div>
+      </div></div>
+      ${view.actions.map((a, i) => `<div class="rc-fi" onclick="toggleRcDetail(this)">
+          <div class="hd"><span class="n">${i + 1}</span><span class="t">${esc(a.text)}</span><span class="chev">${LV_CHEV}</span></div>
+          <div class="dt">
+            ${a.cat ? `<div class="row"><span>Category</span><span>${esc(a.cat)}${a.letter && a.letter !== 'to clear' ? ' · ' + esc(a.letter) : ''}</span></div>` : ''}
+            ${a.letter === 'to clear' ? `<div class="row"><span>Why</span><span>Required to clear ${view.name}</span></div>` : ''}
+            <button class="rc-go" onclick="event.stopPropagation();${a.go}">Open ${goLabel(a.go)} ${LV_CHEV}</button>
+          </div>
+        </div>`).join('')}
     </div>`;
 
-  // graded table for the selected level
-  const t = makeTable('minmax(0,1fr) 50px', [{t:'Category'}, {t:'Grade', style:'text-align:center;'}]);
-  view.rows.forEach((r, k) => {
-    const el = document.createElement('div');
-    el.className = 'ctbl-row rc-row';
-    el.dataset.k = k;
-    if (r.score === null) {
-      el.innerHTML = `<div style="min-width:0;opacity:.5;"><div class="ctbl-name">${r.name} <span style="font-family:var(--mono);font-size:10px;color:var(--sub2);font-weight:400;">${r.w}%</span></div><div class="ctbl-co">Not graded · ${esc(r.missing)}</div></div>
-        <div style="font-family:var(--mono);font-size:12px;color:var(--sub2);text-align:center;">—</div>`;
-    } else {
-      const l = toLetter(r.score);
-      el.style.setProperty('--cat', letterColor(l));
-      el.innerHTML = `<div style="min-width:0;">
-          <div class="ctbl-name">${r.name} <span style="font-family:var(--mono);font-size:10px;color:var(--sub2);font-weight:400;">${Math.round(r.score)} · ${r.w}%</span></div>
-          <div class="ctbl-co" style="color:var(--text2);">${esc(r.measure)}</div>
-          <div class="ctbl-bar left" style="margin-top:5px;"><div style="width:${Math.max(2, r.score)}%;background:${letterColor(l)};"></div></div>
-          <div class="rc-tip">${esc(r.tip)}</div>
+  // Grades for the selected level — tap a row for the numbers behind it
+  const rowsHtml = view.rows.map((r, k) => {
+    const l = r.score !== null ? toLetter(r.score) : null;
+    const c = l ? letterColor(l) : 'var(--sub2)';
+    return `<div class="rc-gr${l ? '' : ' ng'}" onclick="toggleRcDetail(this)" style="--g:${c};">
+        <div class="hd">
+          <span class="nm">${r.name}</span>
+          <span class="w">${r.w}%</span>
+          <span class="lt">${l || '—'}</span>
         </div>
-        <div class="rc-grade" style="--g:${letterColor(l)};">${l}</div>`;
-    }
-    t.rows.appendChild(el);
-    const pop = document.createElement('div');
-    pop.className = 'rc-pop';
-    pop.dataset.k = k;
-    pop.innerHTML = `<div class="rc-pop-in">
-        <div class="rc-pop-t">What it measures</div><div class="rc-pop-p">${esc(r.about)}</div>
-        ${r.inputs ? `<div class="rc-pop-t">Your numbers</div>${r.inputs.map(([a, b]) => `<div class="rc-pop-l"><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('')}` : `<div class="rc-pop-t">To get graded</div><div class="rc-pop-p">${esc(r.missing)}</div>`}
-        ${r.act ? `<div class="rc-pop-t">To raise it</div><div class="rc-pop-p">${esc(r.act)}</div>` : ''}
-        <div class="rc-pop-t">Cutoffs</div>
-        <div class="rc-bands">${r.bands.map(([l, txt]) => `<span style="--g:${letterColor(l)};"><b>${l}</b> ${esc(txt)}</span>`).join('')}</div>
-        <div class="rc-pop-w">Weight in ${view.name} grade: ${r.w}%</div>
+        <div class="bar"><div style="width:${l ? Math.max(2, r.score) : 0}%;"></div></div>
+        <div class="dt"><div class="in">
+          ${l ? `<div class="meas">${esc(r.measure)} · score ${Math.round(r.score)}</div>` : `<div class="meas">Not graded — ${esc(r.missing)}</div>`}
+          <div class="p">${esc(r.about)}</div>
+          ${r.inputs ? r.inputs.map(([a, b]) => `<div class="row"><span>${esc(a)}</span><span>${esc(b)}</span></div>`).join('') : ''}
+          ${r.act ? `<div class="row"><span>To raise it</span><span>${esc(r.act)}</span></div>` : ''}
+          <div class="rc-bands" style="margin-top:8px;">${r.bands.map(([bl, txt]) => `<span style="--g:${letterColor(bl)};"><b>${bl}</b> ${esc(txt)}</span>`).join('')}</div>
+        </div></div>
       </div>`;
-    t.rows.appendChild(pop);
-  });
-  const wrap = document.createElement('div');
-  wrap.appendChild(t.tbl);
-  html += `<div class="section" style="margin:0 0 12px;"><div class="sec-head"><div class="sec-head-left"><div class="sec-dot" style="background:${view.color}"></div><span class="sec-label">${view.name} Grades</span></div>
-           <span class="sec-right">${view.graded.length} of ${view.rows.length} graded</span></div><div class="sec-body">${wrap.innerHTML}</div></div>`;
+  }).join('');
+  html += `<div class="rc-block">
+      <div class="rc-block-h"><span>${view.name} grades</span><span style="color:var(--sub2);">${view.graded.length} of ${view.rows.length} graded</span></div>
+      ${rowsHtml}
+    </div>`;
 
-  // scale + weights by level
+  // How it's graded — collapsed
   const scale = GRADE_SCALE.map(([m, l], i) => {
     const hi = i === 0 ? 100 : GRADE_SCALE[i - 1][0] - 1;
-    return `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11px;">
-      <span style="color:${letterColor(l)};width:30px;">${l}</span><span style="color:var(--sub);">${m}–${hi}</span></div>`;
+    return `<div class="row"><span style="color:${letterColor(l)};">${l}</span><span>${m}–${hi}</span></div>`;
   }).join('');
-  const weights = rep.levels.map(lv => `<div style="font-family:var(--mono);font-size:9px;letter-spacing:0.08em;text-transform:uppercase;color:${lv.color};margin:${lv.n === 1 ? 0 : 10}px 0 2px;">${lv.n} · ${lv.name}</div>` +
-    lv.rows.map(r => `<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--border);font-family:var(--mono);font-size:11px;">
-      <span style="color:var(--text2);">${r.name}</span><span style="color:var(--sub);">${r.w}%</span></div>`).join('')).join('');
-  html += `<div class="section" style="margin:0;"><div class="sec-head"><div class="sec-head-left"><div class="sec-dot" style="background:var(--sub)"></div><span class="sec-label">How It's Graded</span></div></div>
-      <div class="sec-body">
-        <div style="font-size:12px;line-height:1.6;color:var(--text2);margin-bottom:12px;">A level is cleared when every goal in its tier is green on Goals. Each level has its own grade, weighted toward what matters at that stage. Focus items come from whatever blocks the level first, then the categories where an A would move the grade most.</div>
-        <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:16px;">
-          <div><div class="field-lbl" style="margin-bottom:4px;">Scale</div>${scale}</div>
-          <div><div class="field-lbl" style="margin-bottom:4px;">Weight</div>${weights}
-            <div style="font-family:var(--mono);font-size:9px;color:var(--sub2);line-height:1.6;margin-top:8px;">Ungraded categories are left out and the rest are re-weighted.</div></div>
+  const weights = rep.levels.map(lv => `<div class="wh" style="color:${lv.color};">${lv.name}</div>` +
+    lv.rows.map(r => `<div class="row"><span>${r.name}</span><span>${r.w}%</span></div>`).join('')).join('');
+  html += `<div class="rc-block rc-how${rcHowOpen ? ' open' : ''}">
+      <div class="rc-block-h" style="cursor:pointer;margin:0;" onclick="rcHowOpen=!rcHowOpen;this.parentNode.classList.toggle('open')"><span>How it's graded</span><span class="chev">${LV_CHEV}</span></div>
+      <div class="dt">
+        <div class="p">A level clears when every goal in its tier is green. Each level has its own grade, weighted toward what matters at that stage. Ungraded categories are left out and the rest re-weighted.</div>
+        <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:16px;margin-top:10px;">
+          <div><div class="wh">Scale</div>${scale}</div>
+          <div>${weights}</div>
         </div>
-      </div></div>`;
+      </div>
+    </div>`;
   body.innerHTML = html;
-  body.querySelectorAll('.rc-row').forEach(row => row.onclick = () => {
-    const pop = body.querySelector('.rc-pop[data-k="' + row.dataset.k + '"]');
-    const open = pop.classList.contains('open');
-    body.querySelectorAll('.rc-pop.open').forEach(p => p.classList.remove('open'));
-    body.querySelectorAll('.rc-row.open').forEach(p => p.classList.remove('open'));
-    if (!open) { pop.classList.add('open'); row.classList.add('open'); }
-  });
 }
 
 // ── Quick Saving toggle + reorder ──
