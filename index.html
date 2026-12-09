@@ -6951,7 +6951,7 @@ function computeMetrics() {
   // Spending mix — essentials share of income (and no deficit)
   {
     const pts = [[40,100],[50,97],[60,93],[65,85],[70,76],[75,65],[80,50],[90,20],[100,0]];
-    const about = 'Share of monthly income your Budget puts toward Essential / Fixed costs. 60% or less is an A — the Budget page's recommendation. Each 5 points above that drops about a letter. If the whole budget is more than income, this is capped at an F.';
+    const about = 'Share of monthly income your Budget puts toward Essential / Fixed costs. 60% or less is an A — the Budget page\'s recommendation. Each 5 points above that drops about a letter. If the whole budget is more than income, this is capped at an F.';
     const bands = bandsFor(pts, x => pctF(x) + ' of income', true);
     const ess = BUDGET_ESSENTIAL.reduce((t, g) => t + g.items.reduce((u, i) => u + (i.val || 0), 0), 0);
     const all = ess + BUDGET_DISC.reduce((t, i) => t + (i.val || 0), 0) + BUDGET_SAVING.reduce((t, i) => t + (i.val || 0), 0);
