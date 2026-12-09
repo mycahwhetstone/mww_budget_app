@@ -627,7 +627,8 @@ textarea.inp { resize: none; }
 .ctbl-head .dstick, .ctbl-foot .dstick { background: var(--s2); margin-top: -8px; margin-bottom: -7px; padding-top: 8px; padding-bottom: 7px; }
 .ctbl-foot .dstick { margin-top: -10px; margin-bottom: -10px; padding-top: 10px; padding-bottom: 10px; }
 .dcell { font-family: var(--mono); font-size: 12px; text-align: right; white-space: nowrap; }
-.dhint { font-family: var(--mono); font-size: 9px; color: var(--sub2); text-align: right; margin: 0 2px 6px; }
+.dhint { font-family: var(--mono); font-size: 11px; color: var(--sub2); text-align: right; margin: 0 2px 6px; letter-spacing: 0.1em; }
+.hint { color: var(--sub2); letter-spacing: 0.06em; }
 
 /* ── SETUP QUESTIONNAIRE ── */
 .setup-prog { height: 4px; background: var(--s3); border-radius: 99px; overflow: hidden; margin-top: 12px; }
@@ -1118,7 +1119,7 @@ html.mwwg-open #mwwBar { display: block; }
   <div class="expense-sticky" id="budgetSticky">
     <div class="hdr" style="border-bottom:none;padding-bottom:12px;">
       <div class="hdr-row">
-        <div class="hdr-left"><h1>Budget</h1><div class="period">Monthly overview · tap amounts to edit</div></div>
+        <div class="hdr-left"><h1>Budget</h1><div class="period">Monthly overview · <span class="hint">✎</span></div></div>
       </div>
     </div>
     <!-- OUTLOOK STRIP -->
@@ -1228,7 +1229,7 @@ html.mwwg-open #mwwBar { display: block; }
             <div class="st-meta-row"><span class="st-meta-lbl">in</span><span class="st-meta-val in" id="detCurrentIn">$0</span></div>
             <div class="st-meta-row"><span class="st-meta-lbl">out</span><span class="st-meta-val out" id="detCurrentOut">$0</span></div>
           </div>
-          <div style="margin-top:6px;font-family:var(--mono);font-size:8px;color:var(--sub2);" id="balanceBadge">tap to set balance</div>
+          <div style="margin-top:6px;font-family:var(--mono);font-size:8px;color:var(--sub2);" id="balanceBadge">✎ balance</div>
         </div>
         <div class="st y" id="cardShort">
           <div class="st-lbl">Short</div>
@@ -1344,7 +1345,7 @@ html.mwwg-open #mwwBar { display: block; }
   <!-- CATEGORY OVERVIEW -->
   <div class="hdr">
     <div class="hdr-row">
-      <div class="hdr-left"><h1>Goals</h1><div class="period">Tap status · ✎ edit · hold to reorder</div></div>
+      <div class="hdr-left"><h1>Goals</h1><div class="period"><span class="hint">●</span> status · <span class="hint">✎</span> details · <span class="hint">⋮⋮</span> reorder</div></div>
       <div style="font-size:22px;cursor:pointer;padding-top:4px;" onclick="navTo(prevPage||'expense')">←</div>
     </div>
   </div>
@@ -1394,7 +1395,7 @@ html.mwwg-open #mwwBar { display: block; }
 <div class="page" id="page-projects">
   <div class="expense-sticky">
     <div class="hdr" style="border-bottom:none;padding-bottom:12px;">
-      <div class="hdr-row"><div class="hdr-left"><h1>Projects</h1><div class="period">Prioritized savings plan · tap a row to edit</div></div></div>
+      <div class="hdr-row"><div class="hdr-left"><h1>Projects</h1><div class="period">Prioritized savings plan · <span class="hint">✎</span></div></div></div>
     </div>
     <div class="standings-wrap" style="border-bottom:none;">
       <div class="standings">
@@ -1402,7 +1403,7 @@ html.mwwg-open #mwwBar { display: block; }
           <div class="st-lbl">Surplus</div>
           <div class="st-val" id="projSurplus">$0</div>
           <div class="st-meta"><div class="st-meta-row"><span class="st-meta-lbl">per</span><span class="st-meta-val in">paycheck</span></div></div>
-          <div style="margin-top:6px;font-family:var(--mono);font-size:8px;color:var(--sub2);">tap to edit</div>
+          <div style="margin-top:6px;font-family:var(--mono);font-size:8px;color:var(--sub2);">✎</div>
         </div>
         <div class="st y">
           <div class="st-lbl">To Ess</div>
@@ -1496,7 +1497,7 @@ html.mwwg-open #mwwBar { display: block; }
     <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
       <div>
         <h1>Paycheck Schedule</h1>
-        <div class="pay-sub" id="schedSubtitle">Every 2 weeks · tap a paycheck to change just that one</div>
+        <div class="pay-sub" id="schedSubtitle">Every 2 weeks · <span class="hint">✎</span></div>
       </div>
       <div style="font-size:22px;cursor:pointer;padding-top:4px;" onclick="goBack()">←</div>
     </div>
@@ -1567,7 +1568,7 @@ html.mwwg-open #mwwBar { display: block; }
         <div style="font-family:var(--mono);font-size:28px;font-weight:500;color:var(--yellow);" id="efMonthsDisplay">— mo</div>
       </div>
     </div>
-    <div style="font-family:var(--mono);font-size:9px;color:var(--sub2);text-align:center;">tap to update balance</div>
+    <div style="font-family:var(--mono);font-size:9px;color:var(--sub2);text-align:center;">✎ balance</div>
   </div>
 
   <!-- EF MILESTONES -->
@@ -1771,7 +1772,7 @@ html.mwwg-open #mwwBar { display: block; }
 <div class="page" id="page-howto">
   <div class="hdr">
     <div class="hdr-row">
-      <div class="hdr-left"><h1>How To Use This</h1><div class="period">Your routine · tap a to-do to read more</div></div>
+      <div class="hdr-left"><h1>How To Use This</h1><div class="period">Your routine · <span class="hint">›</span></div></div>
     </div>
   </div>
   <div id="howtoBody"></div>
@@ -1813,7 +1814,7 @@ html.mwwg-open #mwwBar { display: block; }
     <div class="home-strip" id="homeStrip"></div>
     <div id="homeCards"></div>
     <div id="homeLevel"></div>
-    <div class="home-pages-hdr"><span>Pages</span><span>swipe →</span></div>
+    <div class="home-pages-hdr"><span>Pages</span><span class="hint">‹ ›</span></div>
     <div class="home-grid" id="homeGrid"></div>
   </div>
 </div>
@@ -2816,7 +2817,7 @@ function renderExpensePage() {
     badge.textContent = 'balance: ' + fmtD(bankBalance);
     badge.style.color = 'color-mix(in srgb, var(--green) 75%, var(--sub))';
   } else {
-    badge.textContent = 'tap to set balance';
+    badge.textContent = '✎ balance';
     badge.style.color = 'var(--sub2)';
   }
 
@@ -4854,14 +4855,14 @@ const DEFAULT_GOAL_DETAILS = {
   g11: 'Build a fund for trips and house projects — Projects tracks progress; Budget › Upcoming / Savings Funds holds the planned amount.',
   g12: 'Set money aside for big future costs (house, next car) so they don\'t become debt.',
 };
-const GOAL_STATUS_TXT = { green: 'On track', yellow: 'Partly there', red: 'Off track', '': 'Not set — tap the row to set a status' };
+const GOAL_STATUS_TXT = { green: 'On track', yellow: 'Partly there', red: 'Off track', '': 'Not set · ●' };
 let goalOpenId = null;
 function goalInfoHtml(goal) {
   const cat = goal.cat || 'blue', tier = TIER_CFG[goal.tier || 1];
   const details = (goal.details || '').trim() || DEFAULT_GOAL_DETAILS[goal.id] || '';
   return `<div class="rc-pop-in">
       <div class="rc-pop-t">Goal</div><div class="rc-pop-p" style="color:var(--text);">${esc(goal.text)}</div>
-      ${details ? `<div class="rc-pop-t">What's in it</div><div class="rc-pop-p">${esc(details)}</div>` : '<div class="rc-pop-t">What\'s in it</div><div class="rc-pop-p" style="color:var(--sub);">No details yet — tap ✎ to add some.</div>'}
+      ${details ? `<div class="rc-pop-t">What's in it</div><div class="rc-pop-p">${esc(details)}</div>` : '<div class="rc-pop-t">What\'s in it</div><div class="rc-pop-p" style="color:var(--sub);">No details yet · ✎</div>'}
       <div class="rc-pop-t">Category</div><div class="rc-pop-p">${esc(GOAL_CAT_DESC[cat])}</div>
       <div class="rc-pop-l"><span>Tier</span><span>${tier.label} · ${tier.desc}</span></div>
       <div class="rc-pop-l"><span>Status</span><span style="color:${goal.status ? 'var(--' + goal.status + ')' : 'var(--sub)'};">${GOAL_STATUS_TXT[goal.status || '']}</span></div>
@@ -5057,7 +5058,7 @@ function renderProjectsPage() {
 function renderProjectPlan(st) {
   const body = document.getElementById('projPlanBody');
   body.innerHTML = '';
-  if (!st.rows.length) { body.innerHTML = '<div class="ctbl-empty">No projects yet — tap + Add</div>'; return; }
+  if (!st.rows.length) { body.innerHTML = '<div class="ctbl-empty">No projects yet · ＋</div>'; return; }
   const { tbl, rows } = makeTable('16px 14px minmax(0,1fr) 72px 62px', [{t:'#'}, {t:''}, {t:'Project'}, {t:'Remaining', r:1}, {t:projReorder ? 'Move' : 'ETA', r:1}]);
   const M = 'font-family:var(--mono);font-size:12px;';
 
@@ -5112,7 +5113,7 @@ function renderPayHistory() {
   const body = document.getElementById('projHistBody');
   body.innerHTML = '';
   const list = [...PROJ.history].sort((a, b) => a.date.localeCompare(b.date));
-  if (!list.length) { body.innerHTML = '<div class="ctbl-empty">No payments yet — tap + Add</div>'; return; }
+  if (!list.length) { body.innerHTML = '<div class="ctbl-empty">No payments yet · ＋</div>'; return; }
   const today = ymd(new Date());
   const { tbl, rows } = makeTable('18px 60px minmax(0,1fr) 84px', [{t:'#'}, {t:'Date'}, {t:'Payment To'}, {t:'Amount', r:1}]);
   list.forEach((h, i) => {
@@ -5179,7 +5180,7 @@ function renderAccelerators(st) {
   const body = document.getElementById('projAccelBody');
   body.innerHTML = '';
   const list = [...PROJ.accel].sort((a, b) => (a.date || '9').localeCompare(b.date || '9'));
-  if (!list.length) { body.innerHTML = '<div class="ctbl-empty">No accelerators yet — tap + Add</div>'; return; }
+  if (!list.length) { body.innerHTML = '<div class="ctbl-empty">No accelerators yet · ＋</div>'; return; }
   const { tbl, rows } = makeTable('40px minmax(0,1fr) 78px', [{t:'Date'}, {t:'Accelerator'}, {t:'Amount', r:1}]);
   list.forEach(a => {
     const d = a.date ? parseYmd(a.date) : null;
@@ -5260,7 +5261,7 @@ function renderDebtPage() {
 
   const body = document.getElementById('debtBody');
   body.innerHTML = '';
-  if (!list.length) { body.innerHTML = '<div class="ctbl-empty">No debt — tap + Add</div>'; return; }
+  if (!list.length) { body.innerHTML = '<div class="ctbl-empty">No debt · ＋</div>'; return; }
 
   // One column per field; Debt name stays pinned while you swipe left/right
   const COLS = '150px' + (debtReorder ? ' 62px' : '') + ' 108px 66px 108px 86px 92px 96px 92px minmax(160px,1fr)';
@@ -5306,7 +5307,7 @@ function renderDebtPage() {
     <div></div><div></div>`;
 
   body.innerHTML = `
-    <div class="dhint">← swipe for all columns →</div>
+    <div class="dhint">‹ ›</div>
     <div class="ctbl dtbl">
       <div class="dscroll">
         <div class="dinner" style="--cols:${COLS};">
@@ -5460,7 +5461,7 @@ function invCard(title, sub, st, color, onclick) {
 }
 function renderInvSummary(cis) {
   const I = getInv(), body = document.getElementById('invSummaryBody');
-  if (!I.funds.length) { body.innerHTML = '<div class="ctbl-empty">No accounts yet — tap + Account</div>'; return; }
+  if (!I.funds.length) { body.innerHTML = '<div class="ctbl-empty">No accounts yet · ＋ Account</div>'; return; }
   const ret = I.funds.filter(f => f.retire);
   // Account name pinned on the left; Current and YTD on screen; swipe the table sideways for ITD
   const cell = (v, base) => `<div class="dcell"><div style="color:${invCol(v)};">${v === null ? '—' : fmtD(v)}</div><div class="inv-p">${v === null ? '' : invPct(v, base)}</div></div>`;
@@ -5471,7 +5472,7 @@ function renderInvSummary(cis) {
   const tot = invGroup(I.funds.map(f => f.id), cis);
   const COLS = '120px 94px 86px 90px';
   body.innerHTML = `
-    <div class="dhint">swipe for ITD →</div>
+    <div class="dhint">ITD ›</div>
     <div class="ctbl dtbl inv-tbl">
       <div class="dscroll">
         <div class="dinner" style="--cols:${COLS};">
@@ -5496,7 +5497,7 @@ function renderInvContribs() {
   let html = `<div class="chip-grid" style="margin-bottom:10px;">${I.funds.map(x =>
     `<button class="sign-btn inv-fund-chip${x.id === f.id ? ' sp' : ''}" style="--fc:${invFC(x.color)};" onclick="invSelFund='${x.id}';renderInvContribs();">${esc(x.name)}</button>`).join('')}</div>`;
   body.innerHTML = html;
-  if (!list.length) { body.insertAdjacentHTML('beforeend', '<div class="ctbl-empty">No contributions for this account — tap + Add</div>'); return; }
+  if (!list.length) { body.insertAdjacentHTML('beforeend', '<div class="ctbl-empty">No contributions for this account · ＋</div>'); return; }
   const { tbl, rows } = makeTable('20px 62px 92px minmax(0,1fr)', [{t:'#'}, {t:'Date'}, {t:'Amount', r:1}, {t:'Notes'}]);
   list.forEach((c, i) => {
     const el = document.createElement('div');
@@ -5517,7 +5518,7 @@ function renderInvContribs() {
 // Growth Table — same blocks as the spreadsheet: Overall $, Market $, $ +/-, % +/-, Market $ +/-, Market % +/-
 function renderInvGrowth(cis) {
   const I = getInv(), body = document.getElementById('invGrowthBody');
-  if (!I.funds.length || !cis.length) { body.innerHTML = '<div class="ctbl-empty">No check-ins yet — tap + Check-In to log balances</div>'; return; }
+  if (!I.funds.length || !cis.length) { body.innerHTML = '<div class="ctbl-empty">No check-ins yet · ＋ Check-In</div>'; return; }
   const F = I.funds, nF = F.length + 1; // + Total
   const MONEY = 84, PCT = 60;
   const cols = ['112px'];
@@ -5560,7 +5561,7 @@ function renderInvGrowth(cis) {
 
   body.innerHTML = `
     <div style="font-family:var(--mono);font-size:9.5px;color:var(--sub);line-height:1.6;margin:0 2px 8px;">Log a check-in (each account's balance) about once a month. Market $ is growth: balance − contributions to date.</div>
-    <div class="dhint">← swipe for all columns → · tap a row to edit</div>
+    <div class="dhint">‹ ›  ·  ✎</div>
     <div class="ctbl dtbl"><div class="dscroll inv-gscroll" id="invGScroll"><div class="dinner" style="--cols:${COLS};">${ghead}${head}<div class="ctbl-rows">${rowsHtml}</div></div></div></div>`;
   body.querySelectorAll('.ctbl-row').forEach(el => { el.onclick = () => openCheckinSheet(el.dataset.id); });
   const sc = document.getElementById('invGScroll');
@@ -6437,7 +6438,7 @@ const SETUP_RENDER = {
   goals() {
     const tierOpts = [[1,'Tier 1'], [2,'Tier 2'], [3,'Tier 3']];
     const catOpts = [['blue','Short-Term Safety'], ['green','Long-Term'], ['yellow','Mid-Range'], ['peach','Post-Core']];
-    return `<div class="field-lbl" style="margin:0 2px 6px;">Starter goals — tap to keep or drop</div>
+    return `<div class="field-lbl" style="margin:0 2px 6px;">Starter goals · ✓ keep</div>
       <div class="setup-card" style="padding:0;">${DEFAULT_GOALS.map(g => {
         const on = SETUP.goals.keep.includes(g.id);
         return `<div class="setup-check" onclick="setupToggleGoal('${g.id}')"><div class="setup-box${on ? ' on' : ''}">${on ? '✓' : ''}</div>
@@ -6968,21 +6969,25 @@ function computeMetrics() {
            : r > tA ? 'Lower essential spending by ' + fmt(ess - inc * tA / 100) + '/mo' : null };
     } else M.mix = { ...base, score:null, missing:'Fill in income and essentials on Budget' };
   }
-  // Debt load — monthly debt payments ÷ income
+  // Debt load — non-mortgage debt payments ÷ income (the mortgage is housing, already in Spending Mix)
   {
-    const pts = [[0,100],[10,97],[20,90],[28,82],[36,72],[43,60],[50,45],[60,20],[70,0]];
-    const about = 'Monthly debt payments (what you pay on the Debt page, mortgage included) as a share of monthly income. Lenders generally want 36% or less.';
+    const pts = [[0,100],[5,97],[10,92],[15,85],[20,77],[25,68],[30,58],[40,35],[50,15]];
+    const about = 'Monthly payments on debt other than your mortgage (car, student loans, cards, payment plans) as a share of monthly income. Your mortgage is left out — it\'s housing, not something you can just pay off, and it\'s already counted in Spending Mix. Under 10% is an A.';
     const bands = bandsFor(pts, x => pctF(x) + ' of income', true);
     const debts = getDebts().debts;
-    const pay = debts.reduce((t, d) => t + (d.myPay || d.billed || 0), 0);
+    const isHome = d => /mortgage|home loan/i.test(d.name || '');
+    const other = debts.filter(d => !isHome(d) && (d.current || 0) > 0);
+    const homePay = debts.filter(isHome).reduce((t, d) => t + (d.myPay || d.billed || 0), 0);
+    const pay = other.reduce((t, d) => t + (d.myPay || d.billed || 0), 0);
     const base = { name:'Debt Load', about, bands, go:'goToDebt()' };
     if (inc > 0) {
       const r = pay / inc * 100;
-      const tA = invAt(pts, 93) || 16;
-      M.debtLoad = { ...base, score: interp(r, pts), measure: debts.length ? pctTxt(r) + ' of income to debt' : 'No debt entered',
-        inputs: [['Debt payments / mo', fmt(pay)], ['Monthly income', fmt(inc)]],
-        tip: r > 36 ? 'Lenders like 36% or less' : r > 16 ? 'Healthy range' : 'Light',
-        act: r > tA ? 'Lower your monthly debt payments by ' + fmt(pay - inc * tA / 100) + ' — paying off a loan does this fastest' : null };
+      const sc = interp(r, pts);
+      const easiest = [...other].sort((x, y) => (x.current || 0) - (y.current || 0))[0];
+      M.debtLoad = { ...base, score: sc, measure: other.length ? pctTxt(r) + ' of income to non-mortgage debt' : 'No non-mortgage debt',
+        inputs: [['Non-mortgage payments / mo', fmt(pay)], ['Mortgage (not counted)', fmt(homePay)], ['Monthly income', fmt(inc)]],
+        tip: r > 20 ? 'Heavy for non-mortgage debt' : r > 10 ? 'Manageable' : 'Light',
+        act: sc < 93 && easiest ? 'Pay off ' + easiest.name + ' (' + fmt(easiest.current) + ' left) to free up ' + fmt(easiest.myPay || easiest.billed || 0) + '/mo' : null };
     } else M.debtLoad = { ...base, score:null, missing:'Set Monthly Income on Budget' };
   }
   // Debt acceleration — paying above the billed minimum on open debt
@@ -7032,7 +7037,7 @@ function computeMetrics() {
     const goalCat = (key, name, list, about, missing) => {
       const set = list.filter(g => g.status);
       const next = sortBlockers(list)[0];
-      const base = { name, about, bands, go:'goToGoals()', act: next ? goalAct(next) : null };
+      const base = { name, about, bands, go:'goToGoals()', act: next ? goalAct(next) : null, goal: next || null };
       if (!set.length) { M[key] = { ...base, score:null, missing }; return; }
       const c = st => set.filter(g => g.status === st).length;
       M[key] = { ...base, score: set.reduce((t, g) => t + V[g.status], 0) / set.length * 100,
@@ -7064,25 +7069,41 @@ function computeReport() {
   levels[1].status = c2 ? 'cleared' : c1 ? 'current' : 'locked';
   levels[2].status = c3 ? 'cleared' : c2 ? 'current' : 'locked';
   const current = !c1 ? 0 : !c2 ? 1 : 2;
-  levels.forEach(lv => lv.actions = levelActions(lv));
+  levels.forEach(lv => lv.actions = levelActions(lv, M));
   return { M, levels, current, complete: c3 };
 }
 
-// Up to 3 focus items: what blocks the level, then the biggest weighted gaps to an A
-function levelActions(lv) {
-  const out = [], seen = new Set();
-  const push = a => { if (a && a.text && !seen.has(a.text) && out.length < 3) { seen.add(a.text); out.push(a); } };
+// A goal that's really about one of the graded categories (so we don't say the same thing twice)
+const GOAL_TOPICS = [
+  ['ef',        /emergency/i],
+  ['savings',   /roth|401k|hsa|brokerage|invest|retire/i],
+  ['debtAccel', /extra.*(mortgage|loan|debt)|student loan|short.?term debt|pay.?off|reduction/i],
+  ['projects',  /vacation|travel|project|future expense/i],
+];
+function goalTopic(g) { const m = GOAL_TOPICS.find(([, re]) => re.test(g.text || '')); return m ? m[0] : null; }
+
+// Up to 3 focus items: what blocks the level, then the biggest weighted gaps to an A.
+// When a goal and a category cover the same thing, they become one item with the concrete step.
+function levelActions(lv, M) {
+  const out = [], seen = new Set(), topics = new Set();
+  const push = a => {
+    if (!a || !a.text || out.length >= 3 || seen.has(a.text) || (a.topic && topics.has(a.topic))) return;
+    seen.add(a.text); if (a.topic) topics.add(a.topic); out.push(a);
+  };
+  const goalItem = (g, letter) => {
+    const tp = goalTopic(g), r = tp && M[tp];
+    if (r && r.act) return { text: r.act, cat: r.name, letter, goal: goalShort(g.text), go: r.go, topic: tp };
+    return { text: goalAct(g), cat: 'Tier ' + (g.tier || 1) + ' goal', letter, go:'goToGoals()', topic: tp || 'goal:' + g.id };
+  };
   const wsum = lv.graded.reduce((t, r) => t + r.w, 0) || 1;
-  if (!lv.gate.done && lv.gate.blockers[0]) {
-    const g = lv.gate.blockers[0];
-    push({ text: goalAct(g), cat: 'Tier ' + lv.tier + ' goal', letter: lv.n === 3 ? '' : 'to clear', go:'goToGoals()' });
-  }
+  if (!lv.gate.done && lv.gate.blockers[0]) push(goalItem(lv.gate.blockers[0], 'to clear'));
   lv.graded.filter(r => r.score < 93 && r.act)
     .map(r => ({ r, gain: r.w * (93 - r.score) / wsum }))
     .sort((a, b) => b.gain - a.gain)
-    .forEach(({ r, gain }) => push({ text: r.act, cat: r.name, letter: toLetter(r.score), gain, go: r.go }));
+    .forEach(({ r }) => push(r.goal ? goalItem(r.goal, toLetter(r.score))
+                                    : { text: r.act, cat: r.name, letter: toLetter(r.score), go: r.go, topic: r.key }));
   lv.rows.filter(r => r.score === null && r.w >= 15).sort((a, b) => b.w - a.w)
-    .forEach(r => push({ text: 'To get graded: ' + r.missing.charAt(0).toLowerCase() + r.missing.slice(1), cat: r.name, letter: '—', go: r.go }));
+    .forEach(r => push({ text: 'To get graded: ' + r.missing.charAt(0).toLowerCase() + r.missing.slice(1), cat: r.name, letter: '—', go: r.go, topic: r.key }));
   if (!out.length) push({ text: lv.status === 'cleared' ? 'All A’s and level cleared — keep it up' : 'All A’s — finish your remaining goals to level up', cat: '', letter: '', go:'goToGoals()' });
   return out;
 }
@@ -7184,6 +7205,7 @@ function renderReport() {
           <div class="hd"><span class="n">${i + 1}</span><span class="t">${esc(a.text)}</span><span class="chev">${LV_CHEV}</span></div>
           <div class="dt">
             ${a.cat ? `<div class="row"><span>Category</span><span>${esc(a.cat)}${a.letter && a.letter !== 'to clear' ? ' · ' + esc(a.letter) : ''}</span></div>` : ''}
+            ${a.goal ? `<div class="row"><span>Goal</span><span>${esc(a.goal)}</span></div>` : ''}
             ${a.letter === 'to clear' ? `<div class="row"><span>Why</span><span>Required to clear ${view.name}</span></div>` : ''}
             <button class="rc-go" onclick="event.stopPropagation();${a.go}">Open ${goLabel(a.go)} ${LV_CHEV}</button>
           </div>
@@ -7941,7 +7963,7 @@ applyHideNums();
   var QUIET_MS = 6000, MAX_WAIT_MS = 60000, MIN_GAP_MS = 20000, RETRY_MS = 30000;
   var status = 'saved', autoPaused = false, lastSeen = null, changedAt = 0, dirtySince = 0, lastSaveAt = 0, retryAt = 0, autoTimer = null;
   var STATUS_TEXT = { saved: 'All changes saved', pending: 'Unsaved changes — saving shortly', saving: 'Saving…',
-    error: 'Couldn’t save — tap to retry', conflict: 'Not saved — someone else saved. Tap to choose' };
+    error: 'Couldn’t save · ↻ retry', conflict: 'Someone else saved · › choose' };
   function setStatus(st) {
     var was = status;
     status = st;
