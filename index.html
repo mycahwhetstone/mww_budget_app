@@ -72,6 +72,7 @@ body {
 /* ── STANDINGS ── */
 .standings-wrap { background: var(--bg2); padding: 14px 16px; border-bottom: 2px solid var(--gap); }
 .standings { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.st-pencil { position: absolute; top: 8px; right: 10px; font-size: 11px; line-height: 1; color: var(--sub2); pointer-events: none; }
 .st { background: var(--s1); border: 1px solid var(--border); border-radius: 12px; padding: 12px 10px 10px; position: relative; overflow: hidden; transition: border-color 0.25s; }
 .st::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; }
 .st.g { border-color: rgba(45,221,130,0.25); }
@@ -250,7 +251,7 @@ body {
 .section .preset-row:active, .section .adj-item:active, .section .bill-reg:active { background: var(--s2); }
 
 /* ── COLLAPSIBLE SECTIONS ── */
-.sec-chev { display: inline-block; width: 12px; font-size: 11px; color: var(--sub); margin-right: 2px; transition: transform 0.2s; }
+.sec-chev { display: none; } /* headers still collapse on tap — no arrow */
 .section.collapsed .sec-chev { transform: rotate(-90deg); }
 .section.collapsed > :not(.sec-head) { display: none !important; }
 
@@ -306,6 +307,9 @@ body {
 
 .goal-row.reorder-mode { cursor: grab; }
 .goal-row.dragging { opacity: 0.5; border-style: dashed; }
+.hd-row { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.hd-drag { position: relative; z-index: 6; background: var(--s2) !important; box-shadow: 0 10px 28px rgba(0,0,0,0.45); border-radius: 8px; }
+.hd-active .hd-row:not(.hd-drag) { transition: transform 0.15s; }
 
 .goal-status {
   width: 12px; height: 12px;
@@ -561,7 +565,7 @@ body {
   font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--text); }
 .ctbl-group-total { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--text2); }
 .ctbl-rows > .ctbl-group:first-child { border-top: none; }
-.ctbl-group-edit { font-family: var(--mono); font-weight: 400; font-size: 10px; color: var(--sub); padding: 1px 6px; border-radius: 5px; border: 1px solid var(--border2); letter-spacing: 0; }
+.ctbl-group-edit { font-family: var(--mono); font-weight: 400; font-size: 12px; color: var(--sub2); letter-spacing: 0; }
 .ctbl-chk .chk { width: 18px; height: 18px; }
 .ctbl-row.paid > *:not(.ctbl-chk) { opacity: 0.35; }
 .ctbl-row.paid .ctbl-name { text-decoration: line-through; text-decoration-color: var(--sub2); }
@@ -1119,7 +1123,7 @@ html.mwwg-open #mwwBar { display: block; }
   <div class="expense-sticky" id="budgetSticky">
     <div class="hdr" style="border-bottom:none;padding-bottom:12px;">
       <div class="hdr-row">
-        <div class="hdr-left"><h1>Budget</h1><div class="period">Monthly overview · <span class="hint">✎</span></div></div>
+        <div class="hdr-left"><h1>Budget</h1><div class="period">Monthly overview</div></div>
       </div>
     </div>
     <!-- OUTLOOK STRIP -->
@@ -1223,13 +1227,14 @@ html.mwwg-open #mwwBar { display: block; }
     <div class="standings-wrap" style="border-bottom:none;">
       <div class="standings">
         <div class="st g" id="cardCurrent" onclick="openBalanceSheet()" style="cursor:pointer;">
+          <span class="st-pencil">✎</span>
           <div class="st-lbl">Current</div>
           <div class="st-val" id="stCurrent">$0</div>
           <div class="st-meta">
             <div class="st-meta-row"><span class="st-meta-lbl">in</span><span class="st-meta-val in" id="detCurrentIn">$0</span></div>
             <div class="st-meta-row"><span class="st-meta-lbl">out</span><span class="st-meta-val out" id="detCurrentOut">$0</span></div>
           </div>
-          <div style="margin-top:6px;font-family:var(--mono);font-size:8px;color:var(--sub2);" id="balanceBadge">✎ balance</div>
+          <div style="margin-top:6px;font-family:var(--mono);font-size:8px;color:var(--sub2);" id="balanceBadge"></div>
         </div>
         <div class="st y" id="cardShort">
           <div class="st-lbl">Short</div>
@@ -1313,14 +1318,14 @@ html.mwwg-open #mwwBar { display: block; }
 <div class="page" id="page-monthly">
   <div class="hdr">
     <div class="hdr-row">
-      <div class="hdr-left"><h1>Monthly Fixed</h1><div class="period" id="monthlyTotals">Loading...</div></div>
+      <div class="hdr-left"><h1>Fixed Costs</h1><div class="period" id="monthlyTotals">Loading...</div></div>
     </div>
   </div>
 
   <!-- FIXED COSTS (every bill, by due day) -->
   <div class="section">
     <div class="sec-head sec-head-sticky">
-      <div class="sec-head-left"><div class="sec-dot" style="background:var(--blue)"></div><span class="sec-label">Fixed Costs</span></div>
+      <div class="sec-head-left"><div class="sec-dot" style="background:var(--blue)"></div><span class="sec-label">Monthly Fixed Costs</span></div>
       <span style="display:flex;align-items:center;gap:14px;"><span class="sec-right" id="fixedCostsTotal">$0.00</span><span class="sec-action" onclick="openBillEdit(null)">+ Add</span></span>
     </div>
     <div class="sec-body" id="fixedCostsBody"></div>
@@ -1329,9 +1334,18 @@ html.mwwg-open #mwwBar { display: block; }
   <!-- SUMMARY -->
   <div class="section">
     <div class="sec-head sec-head-sticky">
-      <div class="sec-head-left"><div class="sec-dot" style="background:var(--green)"></div><span class="sec-label">Summary</span></div>
+      <div class="sec-head-left"><div class="sec-dot" style="background:var(--green)"></div><span class="sec-label">Monthly Summary</span></div>
     </div>
     <div class="sec-body" id="monthlySummaryBody"></div>
+  </div>
+
+  <!-- ONE-TIME / IRREGULAR COSTS -->
+  <div class="section">
+    <div class="sec-head sec-head-sticky">
+      <div class="sec-head-left"><div class="sec-dot" style="background:var(--orange)"></div><span class="sec-label">One-Time / Irregular Costs</span></div>
+      <span class="sec-action" onclick="openIrrEdit(null)" style="white-space:nowrap;">+ Add</span>
+    </div>
+    <div class="sec-body" id="irrCostsBody"></div>
   </div>
 
 
@@ -1345,7 +1359,7 @@ html.mwwg-open #mwwBar { display: block; }
   <!-- CATEGORY OVERVIEW -->
   <div class="hdr">
     <div class="hdr-row">
-      <div class="hdr-left"><h1>Goals</h1><div class="period"><span class="hint">●</span> status · <span class="hint">✎</span> details · <span class="hint">⋮⋮</span> reorder</div></div>
+      <div class="hdr-left"><h1>Goals</h1><div class="period"><span class="hint">●</span> status · <span class="hint">⋯</span> details · <span class="hint">⋮⋮</span> hold to move</div></div>
       <div style="font-size:22px;cursor:pointer;padding-top:4px;" onclick="navTo(prevPage||'expense')">←</div>
     </div>
   </div>
@@ -1380,7 +1394,6 @@ html.mwwg-open #mwwBar { display: block; }
     <div class="sec-head sec-head-sticky">
       <div class="sec-head-left"><div class="sec-dot" style="background:var(--text2)"></div><span class="sec-label">Individual Goals</span></div>
       <div style="display:flex;align-items:center;gap:12px;">
-        <span class="goal-reorder-btn" id="reorderBtn" onclick="toggleReorder()">Reorder</span>
         <span class="sec-action" onclick="openAddGoal()">+ Add</span>
       </div>
     </div>
@@ -1395,15 +1408,15 @@ html.mwwg-open #mwwBar { display: block; }
 <div class="page" id="page-projects">
   <div class="expense-sticky">
     <div class="hdr" style="border-bottom:none;padding-bottom:12px;">
-      <div class="hdr-row"><div class="hdr-left"><h1>Projects</h1><div class="period">Prioritized savings plan · <span class="hint">✎</span></div></div></div>
+      <div class="hdr-row"><div class="hdr-left"><h1>Projects</h1><div class="period">Prioritized savings plan</div></div></div>
     </div>
     <div class="standings-wrap" style="border-bottom:none;">
       <div class="standings">
         <div class="st g tappable" onclick="openSurplusSheet()">
+          <span class="st-pencil">✎</span>
           <div class="st-lbl">Surplus</div>
           <div class="st-val" id="projSurplus">$0</div>
           <div class="st-meta"><div class="st-meta-row"><span class="st-meta-lbl">per</span><span class="st-meta-val in">paycheck</span></div></div>
-          <div style="margin-top:6px;font-family:var(--mono);font-size:8px;color:var(--sub2);">✎</div>
         </div>
         <div class="st y">
           <div class="st-lbl">To Ess</div>
@@ -1427,7 +1440,6 @@ html.mwwg-open #mwwBar { display: block; }
     <div class="sec-head">
       <div class="sec-head-left"><div class="sec-dot" style="background:var(--blue)"></div><span class="sec-label">Planning</span></div>
       <div style="display:flex;align-items:center;gap:12px;">
-        <span class="goal-reorder-btn" id="projReorderBtn" onclick="toggleProjReorder()">Reorder</span>
         <span class="sec-action" onclick="openProjectSheet(null)">+ Add</span>
       </div>
     </div>
@@ -1497,7 +1509,7 @@ html.mwwg-open #mwwBar { display: block; }
     <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px;">
       <div>
         <h1>Paycheck Schedule</h1>
-        <div class="pay-sub" id="schedSubtitle">Every 2 weeks · <span class="hint">✎</span></div>
+        <div class="pay-sub" id="schedSubtitle">Every 2 weeks</div>
       </div>
       <div style="font-size:22px;cursor:pointer;padding-top:4px;" onclick="goBack()">←</div>
     </div>
@@ -1568,7 +1580,6 @@ html.mwwg-open #mwwBar { display: block; }
         <div style="font-family:var(--mono);font-size:28px;font-weight:500;color:var(--yellow);" id="efMonthsDisplay">— mo</div>
       </div>
     </div>
-    <div style="font-family:var(--mono);font-size:9px;color:var(--sub2);text-align:center;">✎ balance</div>
   </div>
 
   <!-- EF MILESTONES -->
@@ -1630,7 +1641,6 @@ html.mwwg-open #mwwBar { display: block; }
     <div class="sec-head">
       <div class="sec-head-left"><div class="sec-dot" style="background:var(--red)"></div><span class="sec-label">All Debt</span></div>
       <div style="display:flex;align-items:center;gap:12px;">
-        <span class="goal-reorder-btn" id="debtReorderBtn" onclick="toggleDebtReorder()">Reorder</span>
         <span class="sec-action" onclick="openDebtSheet(null)">+ Add</span>
       </div>
     </div>
@@ -1963,8 +1973,8 @@ html.mwwg-open #mwwBar { display: block; }
       <div class="about-card">
         <div class="about-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4.5l8 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></div>
         <div class="about-info">
-          <div class="about-title">Costs</div>
-          <div class="about-desc">Your fixed costs — the exact bills. Every bill lives here — name, company, due date, amount, pay method, autopay, and essential status. Edits here automatically update Expense Planning. Includes a summary breakdown by pay method, priority, and week.</div>
+          <div class="about-title">Fixed Costs</div>
+          <div class="about-desc">Your exact bills. Monthly Fixed Costs hold every monthly bill — name, company, due day, amount, pay method, autopay and essential status — with a Monthly Summary by pay method, priority and week. One-Time / Irregular Costs hold anything that isn't monthly: a one-time date or date range, or a repeat (weekly, every 2 weeks, quarterly, every 6 months, yearly). Each one lands in the pay period it falls in on Plan.</div>
         </div>
       </div>
       <div class="about-card">
@@ -1978,7 +1988,7 @@ html.mwwg-open #mwwBar { display: block; }
         <div class="about-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6"/></svg></div>
         <div class="about-info">
           <div class="about-title">Goals</div>
-          <div class="about-desc">Track your financial goals across three tiers — Must-Do, Good to Have, and Nice to Have. Tap any goal to cycle its status (green/yellow/red); tap ✎ to see what's in it. Long press to reorder. Add new goals with a tier, category and details.</div>
+          <div class="about-desc">Track your financial goals across three tiers — Must-Do, Good to Have, and Nice to Have. Tap any goal to cycle its status (green/yellow/red); tap ⋯ to see what's in it. Press and hold a goal, then drag, to move it. Add new goals with a tier, category and details.</div>
         </div>
       </div>
       <div class="about-card">
@@ -2209,9 +2219,19 @@ html.mwwg-open #mwwBar { display: block; }
       <div class="field-lbl" style="font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--sub);margin-bottom:6px;">Amount</div>
       <input class="inp" id="billAmt" type="number" inputmode="decimal" placeholder="0.00" min="0" step="0.01">
     </div>
-    <div style="flex:1;">
+    <div style="flex:1;" id="billDueWrap">
       <div class="field-lbl" style="font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--sub);margin-bottom:6px;">Due Day</div>
       <input class="inp" id="billDueDay" type="number" inputmode="numeric" placeholder="1-28" min="1" max="28">
+    </div>
+  </div>
+  <div id="billIrrFields" style="display:none;">
+    <div style="padding:0 18px;margin-bottom:14px;">
+      <div class="field-lbl" style="font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--sub);margin-bottom:6px;">Repeats</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;" id="irrCadenceBtns"></div>
+    </div>
+    <div style="display:flex;gap:10px;padding:0 18px;margin-bottom:14px;">
+      <div style="flex:1;min-width:0;"><div class="field-lbl" style="font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--sub);margin-bottom:6px;" id="irrDateLbl">Date</div><input class="inp" id="irrDate" type="date"></div>
+      <div style="flex:1;min-width:0;"><div class="field-lbl" style="font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--sub);margin-bottom:6px;" id="irrEndLbl">Through (optional)</div><input class="inp" id="irrEnd" type="date"></div>
     </div>
   </div>
   <div class="field">
@@ -2317,7 +2337,7 @@ html.mwwg-open #mwwBar { display: block; }
 <!-- NAV -->
 <nav class="nav">
   <div class="ni" id="nav-budget" onclick="navTo('budget')"><div class="ni-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-5"/><path d="M12 16V7"/><path d="M17 16v-8"/></svg></div><div class="ni-lbl">Budget</div></div>
-  <div class="ni" id="nav-monthly" onclick="navTo('monthly')"><div class="ni-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4.5l8 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></div><div class="ni-lbl">Costs</div></div>
+  <div class="ni" id="nav-monthly" onclick="navTo('monthly')"><div class="ni-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4.5l8 6.5"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></div><div class="ni-lbl">Fixed Costs</div></div>
   <div class="ni" id="nav-expense" onclick="navTo('expense')"><div class="ni-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4.5" width="13" height="16" rx="2"/><path d="M9.5 3.5h5v3h-5z"/><path d="M9 11.5h6M9 15.5h4"/></svg></div><div class="ni-lbl">Plan</div></div>
   <div class="ni" id="nav-projects" onclick="navTo('projects')"><div class="ni-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 3.5 8 12 12.5 20.5 8z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5"/><path d="m3.5 16.5 8.5 4.5 8.5-4.5"/></svg></div><div class="ni-lbl">Projects</div></div>
   <div class="ni" id="nav-more" onclick="openMore()"><div class="ni-icon">⋯</div><div class="ni-lbl">More</div></div>
@@ -2341,6 +2361,42 @@ function saveBills(bills) {
   localStorage.setItem('mww_bills', JSON.stringify(bills));
 }
 let ALL_BILLS = getBills();
+
+// One-time / irregular costs — { id, name, company, category, amt, budgeted, method, autopay, essential,
+//   date:'YYYY-MM-DD', endDate:'YYYY-MM-DD'|'', cadence:''(one-time)|weekly|biweekly|monthly|quarterly|semiannual|annual }
+const IRR_CADENCE = [['', 'One-time'], ['weekly', 'Weekly'], ['biweekly', 'Every 2 weeks'], ['monthly', 'Monthly'], ['quarterly', 'Quarterly'], ['semiannual', 'Every 6 months'], ['annual', 'Yearly']];
+const IRR_PER_YEAR = { weekly:52, biweekly:26, monthly:12, quarterly:4, semiannual:2, annual:1 };
+const IRR_SHORT = { '':'1×', weekly:'WK', biweekly:'2 WK', monthly:'MO', quarterly:'QTR', semiannual:'6 MO', annual:'YR' };
+function getIrregular() { try { return JSON.parse(localStorage.getItem('mww_irregular') || '[]') || []; } catch (e) { return []; } }
+function saveIrregular() { localStorage.setItem('mww_irregular', JSON.stringify(IRR_COSTS)); }
+let IRR_COSTS = getIrregular();
+function irrCadenceLabel(c) { const m = IRR_CADENCE.find(x => x[0] === (c || '')); return m ? m[1] : 'One-time'; }
+// Every date an irregular cost lands on between from and to (inclusive, by calendar day)
+function irrDates(it, from, to) {
+  if (!it || !it.date) return [];
+  const a = ymd(from), b = ymd(to), start = parseYmd(it.date), stop = it.cadence && it.endDate ? it.endDate : null;
+  if (!it.cadence) { const k = it.date; return k >= a && k <= b ? [start] : []; }
+  const days = { weekly:7, biweekly:14 }[it.cadence], months = { monthly:1, quarterly:3, semiannual:6, annual:12 }[it.cadence];
+  if (!days && !months) return [];
+  const out = [];
+  for (let n = 0; n < 3000; n++) {
+    let d;
+    if (days) d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + n * days, 12);
+    else { const m = start.getMonth() + n * months, last = new Date(start.getFullYear(), m + 1, 0).getDate(); d = new Date(start.getFullYear(), m, Math.min(start.getDate(), last), 12); }
+    const k = ymd(d);
+    if (k > b || (stop && k > stop)) break;
+    if (k >= a) out.push(d);
+  }
+  return out;
+}
+// Bill-like entries (one per date) so Plan and Home treat them like any other bill
+function irrInRange(from, to) {
+  const out = [];
+  IRR_COSTS.forEach(it => irrDates(it, from, to).forEach(d =>
+    out.push({ ...it, id: it.id + '@' + ymd(d), srcId: it.id, dueDay: d.getDate(), when: d, irregular: true })));
+  return out;
+}
+function irrNext(it, from) { const d = irrDates(it, from, new Date(from.getFullYear() + 30, 0, 1, 12)); return d.length ? d[0] : null; }
 
 // Pay schedule (Fridays) — generated every 14 days from the first payday,
 // always running at least ~13 months past today
@@ -2592,7 +2648,7 @@ function getBillsForPeriod(paydayDate, nextPaydayDate) {
       // period spans two months
       return bill.dueDay >= startDay || bill.dueDay <= endDay;
     }
-  });
+  }).concat(irrInRange(start, end));
 }
 
 function totalBills(bills) {
@@ -2817,7 +2873,7 @@ function renderExpensePage() {
     badge.textContent = 'balance: ' + fmtD(bankBalance);
     badge.style.color = 'color-mix(in srgb, var(--green) 75%, var(--sub))';
   } else {
-    badge.textContent = '✎ balance';
+    badge.textContent = '';
     badge.style.color = 'var(--sub2)';
   }
 
@@ -2869,7 +2925,7 @@ function renderPlanBills(body, bills, checkable, periodStart) {
       </div>
       <div class="ctbl-amt-cell">
         <div class="ctbl-amt">${fmtD(bill.amt)}</div>
-        <div class="bill-reg-tags">${methodTag(bill.method)}</div>
+        <div class="bill-reg-tags">${methodTag(bill.method)}${bill.irregular ? `<span class="tag" style="background:color-mix(in srgb, var(--orange) 14%, transparent);color:var(--orange);">${IRR_SHORT[bill.cadence || '']}</span>` : ''}</div>
       </div>`;
     rows.appendChild(el);
   });
@@ -3185,7 +3241,7 @@ function renderSchedule() {
     el.onclick = () => openPeriodOverride(dateKey, date, info.amt, info, hh);
     el.innerHTML = `
       <div style="${M}white-space:nowrap;color:var(--text);overflow:hidden;">
-        ${date.toLocaleDateString('en-US', opts)}${isCurrent ? '<span class="pay-badge" style="margin-left:6px;">NOW</span>' : ''}${srcTag}${info.src === 'override' ? '<span style="font-size:9px;color:var(--yellow);margin-left:4px;">✎</span>' : ''}${locks[dateKey] ? '<span style="font-size:10px;margin-left:3px;color:var(--sub);">' + MWW_ICON('lock') + '</span>' : ''}
+        ${date.toLocaleDateString('en-US', opts)}${isCurrent ? '<span class="pay-badge" style="margin-left:6px;">NOW</span>' : ''}${srcTag}${info.src === 'override' ? '<span style="font-size:9px;color:var(--yellow);margin-left:4px;">●</span>' : ''}${locks[dateKey] ? '<span style="font-size:10px;margin-left:3px;color:var(--sub);">' + MWW_ICON('lock') + '</span>' : ''}
       </div>
       <div class="r" style="${M}color:var(--green);">+${fmt(pay)}${hh.total ? `<div style="font-size:8px;color:var(--sub);margin-top:2px;white-space:nowrap;" title="${esc(hh.items.map(x => (x.s.name || 'Income') + ' ' + fmtShortDate(x.d)).join(', '))}">+${fmt(hh.total)} other</div>` : ''}</div>
       <div class="r" style="${M}color:var(--red);">-${fmt(owed)}</div>
@@ -3218,7 +3274,7 @@ function renderPayPlan(ctx) {
   const rules = [...ctx.rules].filter(r => !r.to || r.to >= today).sort((a, b) => a.from.localeCompare(b.from));
   const oneOffs = Object.keys(ctx.ov).filter(k => k >= today).length;
   box.innerHTML = `
-    <div class="pp-head"><span>Pay Plan${getHousehold().on ? ' · ' + esc(hhMeName()) : ''}</span><span class="pp-edit">✎ Edit pay</span></div>
+    <div class="pp-head"><span>Pay Plan${getHousehold().on ? ' · ' + esc(hhMeName()) : ''}</span><span class="pp-edit">Edit pay ›</span></div>
     <div class="pp-tiles">
       ${tile('p1', 'Paycheck 1', 'covers the 1st', 'p1')}
       ${tile('p2', 'Paycheck 2', 'covers mid-month', 'p2')}
@@ -3226,7 +3282,7 @@ function renderPayPlan(ctx) {
     </div>
     <div class="pp-line"><span>Date rules</span><span class="xs" style="white-space:nowrap;">${rules.length ? rules.map(r => { const s = ruleSummary(r); return s.when + ': ' + s.amts; }).join(' | ') : 'None — raises or a stretch of different pay'}</span></div>
     ${getHousehold().on ? (() => { const a = hhActive(); return `<div class="pp-line"><span>Household</span><span class="xs" style="white-space:nowrap;">${a.length ? a.map(x => esc(x.name || 'Income') + ' ' + fmt(+x.amt) + ' ' + esc(hhSchedText(x))).join(' | ') + ' · ≈ ' + fmt(hhMonthly(a)) + '/mo' : 'On — no income added yet'}</span></div>`; })() : ''}
-    ${oneOffs ? `<div class="pp-line"><span>One-offs</span><span>${oneOffs} upcoming paycheck${oneOffs > 1 ? 's' : ''} changed by hand ✎</span></div>` : ''}`;
+    ${oneOffs ? `<div class="pp-line"><span>One-offs</span><span>${oneOffs} upcoming paycheck${oneOffs > 1 ? 's' : ''} changed by hand</span></div>` : ''}`;
 }
 
 let PAYED = null;  // working copy while the editor is open
@@ -3441,6 +3497,35 @@ function closeMore() {
   document.getElementById('moreTray').classList.remove('open');
   document.getElementById('moreOverlay').classList.remove('show');
 }
+// Pull the More tray down to close it
+(function () {
+  const tray = document.getElementById('moreTray');
+  if (!tray) return;
+  const inner = tray.querySelector(':scope > div[style*="overflow-y"]');
+  let y0 = 0, t0 = 0, dy = 0, pulling = false, armed = false;
+  tray.addEventListener('touchstart', e => {
+    y0 = e.touches[0].clientY; t0 = Date.now(); dy = 0; pulling = false;
+    armed = !inner || inner.scrollTop <= 0 || !inner.contains(e.target);
+  }, { passive: true });
+  tray.addEventListener('touchmove', e => {
+    if (!armed) return;
+    dy = e.touches[0].clientY - y0;
+    if (!pulling && dy > 6) { pulling = true; tray.style.transition = 'none'; }
+    if (!pulling) return;
+    if (e.cancelable) e.preventDefault();
+    tray.style.transform = 'translateX(-50%) translateY(' + Math.max(0, dy) + 'px)';
+  }, { passive: false });
+  const end = () => {
+    if (!pulling) return;
+    pulling = false;
+    tray.style.transition = '';
+    const fast = dy > 30 && dy / Math.max(1, Date.now() - t0) > 0.5;
+    if (dy > 80 || fast) closeMore();
+    tray.style.transform = '';
+  };
+  tray.addEventListener('touchend', end);
+  tray.addEventListener('touchcancel', end);
+})();
 
 // ══════════════════════════════════════
 // TOAST
@@ -3496,6 +3581,49 @@ function renderMonthlyPage() {
 
   renderBillGroup('fixedCostsBody', bills);
   renderMonthlySummary(bills, grandTotal, w12, w34);
+  const yr = renderIrrCosts();
+  if (yr) document.getElementById('monthlyTotals').textContent += ' · + ' + fmt(yr) + ' irregular / yr';
+}
+
+function renderIrrCosts() {
+  const body = document.getElementById('irrCostsBody');
+  body.innerHTML = '';
+  const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12);
+  const yearOut = new Date(today.getFullYear() + 1, today.getMonth(), today.getDate() - 1, 12);
+  const yrTotal = irrInRange(today, yearOut).reduce((t, b) => t + b.amt, 0);
+  if (!IRR_COSTS.length) { body.innerHTML = '<div class="ctbl-empty">No one-time or irregular costs · ＋</div>'; return 0; }
+  const list = IRR_COSTS.map(it => ({ it, next: irrNext(it, today) }))
+    .sort((a, b) => (a.next ? 0 : 1) - (b.next ? 0 : 1) || (a.next && b.next ? a.next - b.next : (b.it.date || '').localeCompare(a.it.date || '')));
+  const max = Math.max(...IRR_COSTS.map(i => i.amt || 0), 1);
+  const { tbl, rows } = makeTable('46px minmax(0,1fr) 88px', [{t:'Next'}, {t:'Expense'}, {t:'Amount', r:1}]);
+  list.forEach(({ it, next }) => {
+    const el = document.createElement('div');
+    el.className = 'ctbl-row' + (next ? '' : ' paid');
+    el.style.setProperty('--cat', catColor(it.category));
+    el.onclick = () => openIrrEdit(it.id);
+    const md = d => (d.getMonth() + 1) + '/' + d.getDate();
+    const range = it.endDate ? ' – ' + fmtShortDate(parseYmd(it.endDate)) : '';
+    const when = (it.cadence ? irrCadenceLabel(it.cadence) + ' from ' : '') + (it.date ? fmtShortDate(parseYmd(it.date)) : '') + (it.cadence ? (it.endDate ? ' until ' + fmtShortDate(parseYmd(it.endDate)) : '') : range);
+    el.innerHTML = `
+      <div class="ctbl-date"><span class="ctbl-day" style="font-size:11px;">${next ? md(next) : 'done'}</span></div>
+      <div style="min-width:0;">
+        <div class="ctbl-name">${it.autopay ? '<span class="autopay-dot"></span>' : ''}${esc(it.name)}</div>
+        <div class="ctbl-sub">${it.category ? catPill(it.category, catColor(it.category)) : ''}<span class="ctbl-co">${esc(when)}</span></div>
+      </div>
+      <div class="ctbl-amt-cell">
+        <div class="ctbl-amt">${fmtD(it.amt)}</div>
+        <div class="ctbl-bar"><div style="width:${Math.max(4, it.amt / max * 100)}%;background:${methodColor(it.method)};"></div></div>
+        <div class="bill-reg-tags">
+          ${methodTag(it.method)}
+          <span class="tag" style="background:color-mix(in srgb, var(--orange) 14%, transparent);color:var(--orange);">${IRR_SHORT[it.cadence || '']}</span>
+          ${it.essential ? '<span class="tag" style="background:var(--gdim);color:var(--green);">ESS</span>' : '<span class="tag" style="background:var(--s3);color:var(--sub);">NON</span>'}
+        </div>
+      </div>`;
+    rows.appendChild(el);
+  });
+  tableFoot(tbl, `Next 12 months <span style="font-size:10px;color:var(--sub2);margin-left:6px;">≈ ${fmtD(yrTotal / 12)} / mo to set aside</span>`, fmtD(yrTotal), 2);
+  body.appendChild(tbl);
+  return yrTotal;
 }
 
 // Category colors — known categories fixed, anything new gets a stable color from the palette
@@ -3653,7 +3781,17 @@ let billEditMethod = null;
 let billEditAutopay = false;
 let billEditEssential = false;
 
+let billKind = 'fixed', irrEditCadence = '';
+function setBillKind(kind) {
+  billKind = kind;
+  document.getElementById('billDueWrap').style.display = kind === 'irr' ? 'none' : '';
+  document.getElementById('billIrrFields').style.display = kind === 'irr' ? '' : 'none';
+  document.getElementById('billSaveBtn').textContent = kind === 'irr' ? 'Save Cost' : 'Save Bill';
+}
 function openBillEdit(id) {
+  if (id && String(id).includes('@')) return openIrrEdit(String(id).split('@')[0]);
+  if (id && IRR_COSTS.some(x => x.id === id)) return openIrrEdit(id);
+  setBillKind('fixed');
   const bill = id ? ALL_BILLS.find(b=>b.id===id) : null;
   editingBillId = id || null;
 
@@ -3707,7 +3845,64 @@ function updateBillToggleBtns() {
   esBtn.className   = 'sign-btn' + (billEditEssential ? ' sp' : '');
 }
 
+function openIrrEdit(id) {
+  const it = id ? IRR_COSTS.find(x => x.id === id) : null;
+  editingBillId = it ? it.id : null;
+  setBillKind('irr');
+  document.getElementById('billSheetTitle').textContent = it ? 'Edit Irregular Cost' : 'Add One-Time / Irregular Cost';
+  document.getElementById('billDeleteBtn').classList.toggle('vis', !!it);
+  document.getElementById('billName').value     = it ? it.name : '';
+  document.getElementById('billCompany').value  = it ? (it.company || '') : '';
+  document.getElementById('billCategory').value = it ? (it.category || '') : '';
+  document.getElementById('billAmt').value      = it ? it.amt.toFixed(2) : '';
+  document.getElementById('billBudgeted').value = it && it.budgeted ? it.budgeted.toFixed(2) : '';
+  document.getElementById('irrDate').value = it ? (it.date || '') : '';
+  document.getElementById('irrEnd').value  = it ? (it.endDate || '') : '';
+  irrEditCadence    = it ? (it.cadence || '') : '';
+  billEditMethod    = it ? it.method : getPayMethods()[0].id;
+  billEditAutopay   = it ? !!it.autopay : false;
+  billEditEssential = it ? !!it.essential : false;
+  updateBillMethodBtns();
+  updateBillToggleBtns();
+  updateIrrCadenceBtns();
+  openSheetEl('sheetBill');
+  setTimeout(() => document.getElementById('billName').focus(), 340);
+}
+function setIrrCadence(c) { irrEditCadence = c; updateIrrCadenceBtns(); }
+function updateIrrCadenceBtns() {
+  document.getElementById('irrCadenceBtns').innerHTML = IRR_CADENCE.map(([v, t]) => {
+    const on = v === irrEditCadence, c = 'var(--orange)';
+    return `<button class="t-btn" style="flex:1 1 28%;min-width:80px;${on ? `background:color-mix(in srgb, ${c} 14%, transparent);border-color:color-mix(in srgb, ${c} 45%, transparent);color:${c};` : ''}" onclick='setIrrCadence(${JSON.stringify(v)})'>${t}</button>`;
+  }).join('');
+  document.getElementById('irrDateLbl').textContent = irrEditCadence ? 'First date' : 'Date';
+  document.getElementById('irrEndLbl').textContent  = irrEditCadence ? 'Ends (optional)' : 'Through (optional)';
+}
+function saveIrrEdit() {
+  const name     = document.getElementById('billName').value.trim();
+  const company  = document.getElementById('billCompany').value.trim();
+  const category = document.getElementById('billCategory').value.trim();
+  const amt      = parseFloat(document.getElementById('billAmt').value);
+  const budgeted = parseFloat(document.getElementById('billBudgeted').value) || 0;
+  const date     = document.getElementById('irrDate').value;
+  let endDate    = document.getElementById('irrEnd').value;
+  if (!name)            { showToast('Enter a name'); return; }
+  if (!amt || amt <= 0) { showToast('Enter an amount'); return; }
+  if (!date)            { showToast('Pick a date'); return; }
+  if (endDate && endDate < date) { showToast('The end date is before the start'); return; }
+  const rec = { name, company, category, amt, budgeted, date, endDate: endDate || '', cadence: irrEditCadence,
+                method: billEditMethod, autopay: billEditAutopay, essential: billEditEssential };
+  const idx = editingBillId ? IRR_COSTS.findIndex(x => x.id === editingBillId) : -1;
+  if (idx > -1) IRR_COSTS[idx] = { ...IRR_COSTS[idx], ...rec };
+  else IRR_COSTS.push({ id: 'i' + Date.now(), ...rec });
+  saveIrregular();
+  closeSheet();
+  renderMonthlyPage();
+  renderExpensePage();
+  showToast(idx > -1 ? 'Cost updated' : 'Cost added');
+}
+
 function saveBillEdit() {
+  if (billKind === 'irr') return saveIrrEdit();
   const name    = document.getElementById('billName').value.trim();
   const company = document.getElementById('billCompany').value.trim();
   const category= document.getElementById('billCategory').value.trim();
@@ -3740,6 +3935,11 @@ function saveBillEdit() {
 
 function deleteBill() {
   if (!editingBillId) return;
+  if (billKind === 'irr') {
+    IRR_COSTS = IRR_COSTS.filter(x => x.id !== editingBillId);
+    saveIrregular(); closeSheet(); renderMonthlyPage(); renderExpensePage(); showToast('Cost deleted');
+    return;
+  }
   ALL_BILLS = ALL_BILLS.filter(b => b.id !== editingBillId);
   saveBills(ALL_BILLS);
   closeSheet();
@@ -4115,7 +4315,7 @@ function renderBudgetSection(bodyId, data, hasGroups, sectionKey) {
       const g = document.createElement('div');
       g.className = 'ctbl-group';
       g.onclick = () => openBudgetCatEditSheet(sectionKey, gi);
-      g.innerHTML = `<span>${esc(grp.group)}</span><span style="display:flex;align-items:center;gap:8px;"><span id="gt-${gi}" class="ctbl-group-total"></span><span class="ctbl-group-edit">✎</span></span>`;
+      g.innerHTML = `<span>${esc(grp.group)}</span><span style="display:flex;align-items:center;gap:8px;"><span id="gt-${gi}" class="ctbl-group-total"></span><span class="ctbl-group-edit">›</span></span>`;
       rows.appendChild(g);
       grp.items.forEach((item, ii) => rows.appendChild(makeBudgetRow(item, sectionKey, gi, ii, accent)));
       body.appendChild(tbl);
@@ -4454,7 +4654,7 @@ function renderPayMethodSettings() {
   const body = document.getElementById('payMethodsBody');
   if (!body) return;
   const list = getPayMethods();
-  const used = id => ALL_BILLS.filter(b => b.method === id).length;
+  const used = id => [...ALL_BILLS, ...IRR_COSTS].filter(b => b.method === id).length;
   body.innerHTML = list.map((m, i) => `
     <div class="pm-row" style="--pm:${m.color || 'var(--sub)'};">
       <span class="pm-dot"></span>
@@ -4505,7 +4705,7 @@ function removePayMethod(i) {
   const list = getPayMethods(), m = list[i];
   if (!m) return;
   if (list.length <= 1) { showToast('Keep at least one payment method'); return; }
-  const n = ALL_BILLS.filter(b => b.method === m.id).length;
+  const n = [...ALL_BILLS, ...IRR_COSTS].filter(b => b.method === m.id).length;
   if (n) { showToast('Move the ' + n + ' bill' + (n > 1 ? 's' : '') + ' paid from ' + m.label + ' to another method on Costs first'); return; }
   if (!cardAmountOk(m, 'Removing')) return;
   if (!confirm('Remove "' + m.label + '"?')) return;
@@ -4811,25 +5011,13 @@ function renderGoals() {
           <div class="goal-text">${esc(goal.text)}</div>
           <div style="margin-top:5px;">${catPill(GOAL_CAT_NAMES[cat], CAT_COLORS[cat])}</div>
         </div>
-        <div class="goal-edit" onclick="event.stopPropagation();openEditGoal(${i})">✎</div>`;
+        <div class="goal-edit" onclick="event.stopPropagation();openEditGoal(${i})">⋯</div>`;
 
-      if (!goalsReorderMode) {
-        let pressTimer;
-        el.addEventListener('touchstart', () => { pressTimer = setTimeout(() => toggleReorder(), 600); }, {passive:true});
-        el.addEventListener('touchend',   () => clearTimeout(pressTimer));
-        el.addEventListener('touchmove',  () => clearTimeout(pressTimer), {passive:true});
-        el.addEventListener('mousedown',  () => { pressTimer = setTimeout(() => toggleReorder(), 600); });
-        el.addEventListener('mouseup',    () => clearTimeout(pressTimer));
-        el.onclick = () => { if (!goalsReorderMode) cycleGoalStatus(i); };
-      } else {
-        el.draggable = true;
-        el.addEventListener('dragstart', e => { dragSrcIdx = i; el.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; });
-        el.addEventListener('dragend',   () => el.classList.remove('dragging'));
-        el.addEventListener('dragover',  e => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; });
-        el.addEventListener('drop',      e => { e.preventDefault(); if (dragSrcIdx !== i) { const moved = goalsList.splice(dragSrcIdx,1)[0]; goalsList.splice(i,0,moved); saveGoalsState(); renderGoals(); } });
-      }
+      el.dataset.key = goal.id;
+      el.onclick = () => cycleGoalStatus(i);
       rows.appendChild(el);
     });
+    enableHoldDrag([...rows.querySelectorAll('.goal-r')], keys => { reorderSlots(goalsList, g => g.id, keys); saveGoalsState(); renderGoals(); });
     body.appendChild(tbl);
   });
 }
@@ -4862,7 +5050,7 @@ function goalInfoHtml(goal) {
   const details = (goal.details || '').trim() || DEFAULT_GOAL_DETAILS[goal.id] || '';
   return `<div class="rc-pop-in">
       <div class="rc-pop-t">Goal</div><div class="rc-pop-p" style="color:var(--text);">${esc(goal.text)}</div>
-      ${details ? `<div class="rc-pop-t">What's in it</div><div class="rc-pop-p">${esc(details)}</div>` : '<div class="rc-pop-t">What\'s in it</div><div class="rc-pop-p" style="color:var(--sub);">No details yet · ✎</div>'}
+      ${details ? `<div class="rc-pop-t">What's in it</div><div class="rc-pop-p">${esc(details)}</div>` : '<div class="rc-pop-t">What\'s in it</div><div class="rc-pop-p" style="color:var(--sub);">No details yet · ⋯</div>'}
       <div class="rc-pop-t">Category</div><div class="rc-pop-p">${esc(GOAL_CAT_DESC[cat])}</div>
       <div class="rc-pop-l"><span>Tier</span><span>${tier.label} · ${tier.desc}</span></div>
       <div class="rc-pop-l"><span>Status</span><span style="color:${goal.status ? 'var(--' + goal.status + ')' : 'var(--sub)'};">${GOAL_STATUS_TXT[goal.status || '']}</span></div>
@@ -4881,13 +5069,7 @@ function cycleGoalStatus(idx) {
   renderGoals();
 }
 
-function toggleReorder() {
-  goalsReorderMode = !goalsReorderMode;
-  const btn = document.getElementById('reorderBtn');
-  btn.textContent = goalsReorderMode ? 'Done' : 'Reorder';
-  btn.classList.toggle('active', goalsReorderMode);
-  renderGoals();
-}
+function toggleReorder() { renderGoals(); }
 
 // Add/edit goal sheet
 function openAddGoal() {
@@ -5059,7 +5241,7 @@ function renderProjectPlan(st) {
   const body = document.getElementById('projPlanBody');
   body.innerHTML = '';
   if (!st.rows.length) { body.innerHTML = '<div class="ctbl-empty">No projects yet · ＋</div>'; return; }
-  const { tbl, rows } = makeTable('16px 14px minmax(0,1fr) 72px 62px', [{t:'#'}, {t:''}, {t:'Project'}, {t:'Remaining', r:1}, {t:projReorder ? 'Move' : 'ETA', r:1}]);
+  const { tbl, rows } = makeTable('16px 14px minmax(0,1fr) 72px 62px', [{t:'#'}, {t:''}, {t:'Project'}, {t:'Remaining', r:1}, {t:'ETA', r:1}]);
   const M = 'font-family:var(--mono);font-size:12px;';
 
   st.rows.forEach((r, i) => {
@@ -5067,8 +5249,8 @@ function renderProjectPlan(st) {
     const el = document.createElement('div');
     el.className = 'ctbl-row' + (r.done ? ' proj-done' : '') + (!p.saving && !r.done ? ' proj-off' : '');
     el.style.setProperty('--cat', r.done ? 'var(--green)' : p.saving ? 'var(--blue)' : 'transparent');
-    if (!projReorder) el.onclick = () => openProjectSheet(i);
-    else el.style.cursor = 'default';
+    el.onclick = () => openProjectSheet(i);
+    el.dataset.key = String(i);
     const tags = p.ess ? '<span class="tag po" style="background:var(--gdim);color:var(--green);">ESS</span>' : '';
     const dot  = `<div class="sav-cell" onclick="event.stopPropagation();toggleProjectSaving(${i})"><span class="sav-dot${p.saving ? ' on' : ''}"></span></div>`;
     const eta = r.done
@@ -5077,9 +5259,7 @@ function renderProjectPlan(st) {
         ? `<div style="${M}color:var(--text);">${fmtShortDate(r.eta)}</div><div class="ctbl-co">${r.cumPc.toFixed(1)} pay</div>`
         : `<div style="${M}color:var(--sub2);">—</div>`;
     const last = st.rows.length - 1;
-    const right = projReorder
-      ? `<div class="reorder-btns"><button onclick="event.stopPropagation();moveProjectAt(${i},-1)" ${i === 0 ? 'disabled' : ''}>↑</button><button onclick="event.stopPropagation();moveProjectAt(${i},1)" ${i === last ? 'disabled' : ''}>↓</button></div>`
-      : `<div class="po">${eta}</div>`;
+    const right = `<div class="po">${eta}</div>`;
     el.innerHTML = `
       <div class="ctbl-num po">${i + 1}</div>
       ${dot}
@@ -5095,6 +5275,7 @@ function renderProjectPlan(st) {
       <div class="r">${right}</div>`;
     rows.appendChild(el);
   });
+  enableHoldDrag([...rows.querySelectorAll(':scope > .ctbl-row')], keys => { reorderSlots(PROJ.projects, (x, k) => String(k), keys); saveProjects(); renderProjectsPage(); });
 
   const foot = (label, sub, rem, eta, etaSub) => `
     <div class="ctbl-foot">
@@ -5264,21 +5445,17 @@ function renderDebtPage() {
   if (!list.length) { body.innerHTML = '<div class="ctbl-empty">No debt · ＋</div>'; return; }
 
   // One column per field; Debt name stays pinned while you swipe left/right
-  const COLS = '150px' + (debtReorder ? ' 62px' : '') + ' 108px 66px 108px 86px 92px 96px 92px minmax(160px,1fr)';
-  const H = ['Debt', ...(debtReorder ? ['Move'] : []), 'Loan Amount', 'Rate', 'Current', 'Paid Off', 'Billed / Mo', 'My Pay / Mo', 'Maturity', 'Notes'];
+  const COLS = '150px' + ' 108px 66px 108px 86px 92px 96px 92px minmax(160px,1fr)';
+  const H = ['Debt', 'Loan Amount', 'Rate', 'Current', 'Paid Off', 'Billed / Mo', 'My Pay / Mo', 'Maturity', 'Notes'];
   const head = H.map((h, k) => k === 0 ? `<div class="dstick">${h}</div>` : `<div class="${h === 'Notes' || h === 'Move' ? '' : 'r'}" ${h === 'Move' ? 'style="text-align:center;"' : ''}>${h}</div>`).join('');
 
   const rowsHtml = list.map((d, i) => {
     const pct = d.loan > 0 ? Math.min(100, Math.max(0, (d.loan - d.current) / d.loan * 100)) : 0;
     const mat = d.maturity ? parseYmd(d.maturity) : null;
     const rate = (d.rate || 0).toFixed(3).replace(/0+$/, '').replace(/\.$/, '') + '%';
-    const move = debtReorder
-      ? `<div class="reorder-btns" style="justify-content:center;"><button onclick="event.stopPropagation();moveDebtAt(${i},-1)" ${i === 0 ? 'disabled' : ''}>↑</button><button onclick="event.stopPropagation();moveDebtAt(${i},1)" ${i === list.length - 1 ? 'disabled' : ''}>↓</button></div>`
-      : '';
     return `
-      <div class="ctbl-row" data-id="${d.id}" style="--cat:var(--red);${debtReorder ? 'cursor:default;' : ''}">
+      <div class="ctbl-row" data-id="${d.id}" data-key="${d.id}" style="--cat:var(--red);">
         <div class="dstick"><span class="ctbl-num">${i + 1}</span><span class="ctbl-name">${esc(d.name)}</span></div>
-        ${move}
         <div class="dcell">${fmtD(d.loan || 0)}</div>
         <div class="dcell" style="color:var(--text2);">${rate}</div>
         <div class="dcell" style="color:var(--text);font-weight:500;font-size:13px;">${fmtD(d.current)}</div>
@@ -5297,7 +5474,6 @@ function renderDebtPage() {
   const F = 'font-family:var(--mono);text-align:right;white-space:nowrap;';
   const foot = `
     <div class="dstick" style="color:var(--sub);">Total</div>
-    ${debtReorder ? '<div></div>' : ''}
     <div style="${F}color:var(--text);">${fmtD(loanT)}</div>
     <div></div>
     <div style="${F}color:var(--text);font-weight:500;font-size:13px;">${fmtD(curT)}</div>
@@ -5317,7 +5493,8 @@ function renderDebtPage() {
         </div>
       </div>
     </div>`;
-  if (!debtReorder) body.querySelectorAll('.ctbl-row').forEach(el => { el.onclick = () => openDebtSheet(el.dataset.id); });
+  body.querySelectorAll('.ctbl-row').forEach(el => { el.onclick = () => openDebtSheet(el.dataset.id); });
+  enableHoldDrag([...body.querySelectorAll('.ctbl-rows > .ctbl-row')], keys => { reorderSlots(getDebts().debts, d => d.id, keys); saveDebts(); renderDebtPage(); });
 }
 
 let debtEditId = null;
@@ -5561,7 +5738,7 @@ function renderInvGrowth(cis) {
 
   body.innerHTML = `
     <div style="font-family:var(--mono);font-size:9.5px;color:var(--sub);line-height:1.6;margin:0 2px 8px;">Log a check-in (each account's balance) about once a month. Market $ is growth: balance − contributions to date.</div>
-    <div class="dhint">‹ ›  ·  ✎</div>
+    <div class="dhint">‹ ›</div>
     <div class="ctbl dtbl"><div class="dscroll inv-gscroll" id="invGScroll"><div class="dinner" style="--cols:${COLS};">${ghead}${head}<div class="ctbl-rows">${rowsHtml}</div></div></div></div>`;
   body.querySelectorAll('.ctbl-row').forEach(el => { el.onclick = () => openCheckinSheet(el.dataset.id); });
   const sc = document.getElementById('invGScroll');
@@ -5771,6 +5948,7 @@ function setupFill() {
     F['@methods:prev'] = blankMethods;
   }
   fillList('bills', ALL_BILLS.map(b => ({ name: b.name, company: b.company || '', category: b.category || '', amt: r2(b.amt), budgeted: b.budgeted ? r2(b.budgeted) : '', dueDay: String(b.dueDay), method: b.method, autopay: !!b.autopay, essential: !!b.essential })));
+  fillList('irregular', IRR_COSTS.map(b => ({ name: b.name, company: b.company || '', category: b.category || '', amt: r2(b.amt), budgeted: b.budgeted ? r2(b.budgeted) : '', date: b.date || '', endDate: b.endDate || '', cadence: b.cadence || '', method: b.method, autopay: !!b.autopay, essential: !!b.essential })));
   const hhCur = getHousehold();
   if (hhCur.on && !SETUP.household.on && !SETUP.household.sources.length) { SETUP.household.on = true; F['@household.on'] = '1'; }
   if (hhCur.me) put('household.me', hhCur.me);
@@ -5820,7 +5998,7 @@ function setupFill() {
 function setupUnfill() {
   const F = SETUP.filled || {};
   // lists: remove only entries still exactly as filled
-  ['bills', 'debts', 'projects.payments', 'projects.list', 'accel', 'funds', 'invest.contribs', 'invest.funds', 'household.sources'].forEach(path => {
+  ['bills', 'irregular', 'debts', 'projects.payments', 'projects.list', 'accel', 'funds', 'invest.contribs', 'invest.funds', 'household.sources'].forEach(path => {
     if (!F['@' + path]) return;
     const orig = JSON.parse(F['@' + path]);
     const list = getPath(SETUP, path);
@@ -5834,7 +6012,7 @@ function setupUnfill() {
   if (F['@goals'] && JSON.stringify(SETUP.goals) === F['@goals']) SETUP.goals = JSON.parse(F['@goals:prev']);
   // single fields
   Object.keys(F).forEach(path => {
-    if (path[0] === '@' || /^(bills|debts|projects\.list|projects\.payments|accel|funds|invest\.funds|invest\.contribs|household\.sources)\.\d/.test(path)) return;
+    if (path[0] === '@' || /^(bills|irregular|debts|projects\.list|projects\.payments|accel|funds|invest\.funds|invest\.contribs|household\.sources)\.\d/.test(path)) return;
     if (String(getPath(SETUP, path) ?? '') === F[path]) setPath(SETUP, path, '');
   });
   SETUP.filled = {};
@@ -5847,6 +6025,7 @@ function blankSetup() {
     step: 0,
     pay: { amount: '', lastPayday: '', balance: '', p1: '', p2: '', p3: '' },
     bills: [],
+    irregular: [],
     budget: {
       income: '',
       essential: DEFAULT_BUDGET_ESSENTIAL.map(g => ({ group: g.group, items: zero(g.items) })),
@@ -5879,6 +6058,7 @@ function loadSetup() {
   if (SETUP.pay.p2 === undefined) SETUP.pay.p2 = '';
   if (SETUP.pay.p3 === undefined) SETUP.pay.p3 = '';
   SETUP.bills.forEach(b => { if (b.budgeted === undefined) b.budgeted = ''; });
+  SETUP.irregular = SETUP.irregular || [];
   SETUP.invest = SETUP.invest || { funds: [], contribs: [] };
   SETUP.invest.funds = SETUP.invest.funds || []; SETUP.invest.contribs = SETUP.invest.contribs || [];
   SETUP.goals.custom.forEach(g => { if (g.details === undefined) g.details = ''; });
@@ -5957,6 +6137,7 @@ function setupMethodOpts() { return SETUP.methods.map((m, k) => [m.id, (m.label 
 function setupFixBillMethods() {   // a bill pointing at a removed method moves to the default one
   const ids = new Set(SETUP.methods.map(m => m.id)), def = defaultMethodId(SETUP.methods);
   SETUP.bills.forEach(b => { if (!ids.has(b.method)) b.method = def; });
+  (SETUP.irregular || []).forEach(b => { if (!ids.has(b.method)) b.method = def; });
 }
 function setupAddMethod() {
   SETUP.methods.push({ id: newMethodId(), label: '', kind: 'card', color: nextMethodColor(SETUP.methods) });
@@ -5965,7 +6146,7 @@ function setupAddMethod() {
 function setupRemoveMethod(i) {
   const M = SETUP.methods, m = M[i];
   if (!m || M.length <= 1) { showToast('Keep at least one payment method'); return; }
-  const n = SETUP.bills.filter(b => b.method === m.id).length;
+  const n = [...SETUP.bills, ...(SETUP.irregular || [])].filter(b => b.method === m.id).length;
   const rest = M.filter((x, k) => k !== i), to = rest.find(x => x.id === defaultMethodId(rest));
   if (n && !confirm('Remove "' + (m.label || 'Method ' + (i + 1)) + '"? Its ' + n + ' bill' + (n > 1 ? 's' : '') + ' will move to ' + ((to.label || '').trim() || 'the first method') + '.')) return;
   M.splice(i, 1);
@@ -6144,6 +6325,7 @@ function setupSteps() {
     ['billsAmt','Fixed Costs',    'plan',   'Exactly how much is each, and when?',    SR.billsAmt],
     ['methods', 'Fixed Costs',    'plan',   'How many ways do you pay bills?',        SR.methods],
     ['billsHow','Fixed Costs',    'plan',   'How does each one get paid?',            SR.billsHow],
+    ['irregular','Fixed Costs',   'plan',   'Any one-time or irregular costs?',       () => SETUP_RENDER.irregular()],
     ['income',  'Budget',         'budget', 'What’s your monthly take-home?',         SR.income],
     ...SETUP.budget.essential.map((g, gi) => ['ess' + gi, 'Budget', 'budget', g.group + ' — monthly costs', () => SR.essGroup(gi)]),
     ['disc',    'Budget',         'budget', 'What do you spend on the fun stuff?',    SR.disc],
@@ -6246,6 +6428,25 @@ const SETUP_RENDER = {
         </div>`)).join('')}
       <button class="add-btn" onclick="setupAdd('bills', {name:'',company:'',category:'',amt:'',dueDay:'',method:defaultMethodId(SETUP.methods),autopay:false,essential:true})">+ Add a bill</button>
       <div class="setup-help" style="margin-top:12px;">${SETUP.bills.length} bill${SETUP.bills.length === 1 ? '' : 's'} · ${fmtD(total)} / month. Bills without an amount or due day are skipped.</div>`;
+  },
+  irregular() {
+    const L = SETUP.irregular;
+    const cad = IRR_CADENCE.map(([v, t]) => [v, t]);
+    return `
+      <div class="setup-help" style="margin-bottom:12px;">Anything that isn't a monthly bill — car registration, insurance paid twice a year, a trip, tuition. Pick a date (or a date range), and whether it repeats. Each one lands in the pay period it falls in on Plan.</div>
+      ${L.map((b, i) => sCard(`Cost ${i + 1}${b.name ? ' · ' + esc(b.name) : ''}`, `setupRemove('irregular', ${i})`, `<div class="setup-grid">
+          ${sField(`irregular.${i}.name`, 'Name', { ph:'e.g. Car registration' })}
+          ${sField(`irregular.${i}.company`, 'Company', { ph:'Optional' })}
+          ${sField(`irregular.${i}.amt`, 'Amount', { type:'number', ph:'0.00' })}
+          ${sField(`irregular.${i}.category`, 'Category', { ph:'e.g. Car' })}
+          ${sChips(`irregular.${i}.cadence`, cad, 'Repeats', true)}
+          ${sField(`irregular.${i}.date`, b.cadence ? 'First date' : 'Date', { type:'date' })}
+          ${sField(`irregular.${i}.endDate`, b.cadence ? 'Ends (optional)' : 'Through (optional)', { type:'date' })}
+          ${sChips(`irregular.${i}.method`, setupMethodOpts(), 'Paid from', true)}
+          <div class="full" style="display:flex;gap:8px;">${sToggle(`irregular.${i}.autopay`, 'AutoPay')}${sToggle(`irregular.${i}.essential`, 'Essential')}</div>
+        </div>`)).join('')}
+      <button class="add-btn" onclick="setupAdd('irregular', {name:'',company:'',category:'',amt:'',budgeted:'',date:'',endDate:'',cadence:'',method:defaultMethodId(SETUP.methods),autopay:false,essential:false})">+ Add a cost</button>
+      <div class="setup-help" style="margin-top:12px;">${setupValidIrregular().length} of ${L.length} ready. Costs without a name, amount or date are skipped. None? Just tap Next.</div>`;
   },
   budget() {
     const rows = (list, base) => list.map((it, ii) => `<div class="setup-brow"><div style="min-width:0;"><div style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(it.lbl)}</div></div>
@@ -6471,6 +6672,7 @@ const SETUP_RENDER = {
         ${line('Most recent payday', SETUP.pay.lastPayday ? fmtShortDate(parseYmd(SETUP.pay.lastPayday)) : '— (keeps current schedule)')}
         ${line('Payment methods', SETUP.methods.filter(m => (m.label || '').trim()).length + ' · ' + SETUP.methods.filter(m => m.kind === 'card' && (m.label || '').trim()).length + ' card' + (SETUP.methods.filter(m => m.kind === 'card' && (m.label || '').trim()).length === 1 ? '' : 's'))}
         ${line('Bills', bills.length + ' · ' + fmtD(bills.reduce((t, b) => t + n(b.amt), 0)) + '/mo')}
+        ${line('One-time / irregular costs', String(setupValidIrregular().length))}
         ${line('Budget income', fmt(n(SETUP.budget.income)) + '/mo')}
         ${line('Budget planned', fmt(essB) + ' ess · ' + fmt(discB) + ' disc · ' + fmt(savB) + ' save')}
         ${line('Savings funds', SETUP.funds.filter(f => f.name.trim()).length)}
@@ -6493,6 +6695,9 @@ const SETUP_RENDER = {
 const setupRows = (list, base) => list.map((it, ii) => `<div class="setup-brow"><div style="min-width:0;"><div class="xs" style="font-size:13px;white-space:nowrap;">${esc(it.lbl)}</div></div>
       <input class="inp${isCurVal(base + '.' + ii + '.val') ? ' is-cur' : ''}" data-path="${base}.${ii}.val" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0" value="${esc(it.val)}">${setupBillHint(it.id, base + '.' + ii + '.val')}</div>`).join('');
 
+function setupValidIrregular() {
+  return (SETUP.irregular || []).filter(b => (b.name || '').trim() && parseFloat(b.amt) > 0 && /^\d{4}-\d{2}-\d{2}$/.test(b.date || ''));
+}
 function setupValidBills() {
   return SETUP.bills.filter(b => b.name.trim() && parseFloat(b.amt) > 0 && parseInt(b.dueDay) >= 1 && parseInt(b.dueDay) <= 28);
 }
@@ -6604,6 +6809,13 @@ function applySetup() {
     id: 'b' + (i + 1), name: b.name.trim(), company: b.company.trim(), category: b.category.trim(),
     amt: n(b.amt), dueDay: parseInt(b.dueDay), method: methodIds.has(b.method) ? b.method : defMethod, autopay: !!b.autopay, essential: !!b.essential,
     ...(n(b.budgeted) ? { budgeted: n(b.budgeted) } : {}),
+  })));
+
+  // One-time / irregular costs
+  out.mww_irregular = JSON.stringify(setupValidIrregular().map((b, i) => ({
+    id: 'i' + (i + 1), name: b.name.trim(), company: (b.company || '').trim(), category: (b.category || '').trim(),
+    amt: n(b.amt), budgeted: n(b.budgeted), date: b.date, endDate: b.endDate && b.endDate >= b.date ? b.endDate : '', cadence: b.cadence || '',
+    method: methodIds.has(b.method) ? b.method : defMethod, autopay: !!b.autopay, essential: !!b.essential,
   })));
 
   // Budget + funds
@@ -6762,7 +6974,7 @@ function renderHome() {
     let d = new Date(today.getFullYear(), today.getMonth(), b.dueDay, 12);
     if (d < today) d = new Date(today.getFullYear(), today.getMonth() + 1, b.dueDay, 12);
     return { b, d };
-  }).filter(x => x.d <= end).sort((a, c) => a.d - c.d || c.b.amt - a.b.amt);
+  }).filter(x => x.d <= end).concat(irrInRange(today, end).map(b => ({ b, d: b.when }))).sort((a, c) => a.d - c.d || c.b.amt - a.b.amt);
   const weekTotal = week.reduce((t, x) => t + x.b.amt, 0);
   const billsHtml = `<div class="home-card" onclick="navTo('expense')">
       <div class="home-card-hdr"><span>Bills this week</span><span>${week.length ? fmtD(weekTotal) : ''}</span></div>
@@ -6785,7 +6997,7 @@ function renderHome() {
   // Same order as the bottom bar, then the More menu
   const tiles = [
     [MWW_ICON('budget'),   'Budget',         'Monthly plan',                                            "navTo('budget')",   'var(--yellow)'],
-    [MWW_ICON('costs'),    'Costs',          ALL_BILLS.length + ' monthly bills',                        "navTo('monthly')",  'var(--blue)'],
+    [MWW_ICON('costs'),    'Fixed Costs',    ALL_BILLS.length + ' monthly' + (IRR_COSTS.length ? ' · ' + IRR_COSTS.length + ' irregular' : ''),                        "navTo('monthly')",  'var(--blue)'],
     [MWW_ICON('plan'),     'Plan',           'This pay period',                                          "navTo('expense')",  'var(--green)'],
     [MWW_ICON('projects'), 'Projects',       PROJ.projects.length + ' project' + (PROJ.projects.length === 1 ? '' : 's'), "navTo('projects')", 'var(--blue)'],
     [MWW_ICON('invest'),   'Investments',    getInv().funds.length ? fmt(invNow.current || 0) + ' total' : 'Add an account', 'goToInvest()', '#b48cf5'],
@@ -7245,7 +7457,7 @@ function renderReport() {
   const weights = rep.levels.map(lv => `<div class="wh" style="color:${lv.color};">${lv.name}</div>` +
     lv.rows.map(r => `<div class="row"><span>${r.name}</span><span>${r.w}%</span></div>`).join('')).join('');
   html += `<div class="rc-block rc-how${rcHowOpen ? ' open' : ''}">
-      <div class="rc-block-h" style="cursor:pointer;margin:0;" onclick="rcHowOpen=!rcHowOpen;this.parentNode.classList.toggle('open')"><span>How it's graded</span><span class="chev">${LV_CHEV}</span></div>
+      <div class="rc-block-h" style="cursor:pointer;margin:0;" onclick="rcHowOpen=!rcHowOpen;this.parentNode.classList.toggle('open')"><span>How it's graded</span></div>
       <div class="dt">
         <div class="p">A level clears when every goal in its tier is green. Each level has its own grade, weighted toward what matters at that stage. Ungraded categories are left out and the rest re-weighted.</div>
         <div style="display:grid;grid-template-columns:1fr 1.4fr;gap:16px;margin-top:10px;">
@@ -7439,6 +7651,93 @@ function collapseKey(section) {
   const label = section.querySelector('.sec-label');
   return (page ? page.id : 'x') + '|' + (label ? label.textContent.trim() : '');
 }
+// ══════════════════════════════════════
+// PRESS-AND-HOLD TO DRAG (reorder rows)
+// Hold a row ~0.45s, then drag it up or down. Rows only move among their siblings.
+// onDrop(keys) gets the rows' data-key values in their new order.
+// ══════════════════════════════════════
+let HD_SWALLOW_CLICK = 0;
+document.addEventListener('click', e => { if (Date.now() < HD_SWALLOW_CLICK) { e.stopPropagation(); e.preventDefault(); } }, true);
+
+function enableHoldDrag(rowsEls, onDrop) {
+  rowsEls.forEach(row => {
+    row.classList.add('hd-row');
+    let timer = null, startY = 0, startX = 0, dragging = false, baseTop = 0, lastY = 0;
+    const sibs = () => [...row.parentNode.children].filter(c => c.classList.contains('hd-row'));
+    const pt = e => e.touches ? e.touches[0] : e;
+
+    const start = e => {
+      if (e.button) return;
+      if (e.target.closest('button,input,select,textarea,.sav-cell,.goal-edit')) return;
+      const p = pt(e); startY = lastY = p.clientY; startX = p.clientX;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        dragging = true;
+        if (navigator.vibrate) try { navigator.vibrate(12); } catch (_) {}
+        row.classList.add('hd-drag');
+        row.parentNode.classList.add('hd-active');
+        baseTop = row.getBoundingClientRect().top; row.dataset.hdOff = 0;
+        move(lastY);
+      }, 450);
+    };
+    const move = y => {
+      lastY = y;
+      if (!dragging) return;
+      // swap with a neighbour once the finger passes its middle
+      const list = sibs(), i = list.indexOf(row);
+      const prev = list[i - 1], next = list[i + 1];
+      if (next) { const r = next.getBoundingClientRect(); if (y > r.top + r.height / 2) { next.after(row); } }
+      if (prev) { const r = prev.getBoundingClientRect(); if (y < r.top + r.height / 2) { prev.before(row); } }
+      const nowTop = row.getBoundingClientRect().top - (parseFloat(row.dataset.hdOff) || 0);
+      const off = (baseTop + (y - startY)) - nowTop;
+      row.dataset.hdOff = off;
+      row.style.transform = 'translateY(' + off + 'px)';
+    };
+    const onMove = e => {
+      const p = pt(e);
+      if (!dragging) {
+        if (Math.abs(p.clientY - startY) > 8 || Math.abs(p.clientX - startX) > 8) clearTimeout(timer);
+        return;
+      }
+      if (e.cancelable) e.preventDefault();
+      // nudge the page when dragging near the top or the bottom bar
+      if (p.clientY > innerHeight - 120) window.scrollBy(0, 8); else if (p.clientY < 110) window.scrollBy(0, -8);
+      move(p.clientY);
+    };
+    const end = () => {
+      clearTimeout(timer);
+      if (!dragging) return;
+      dragging = false;
+      row.classList.remove('hd-drag');
+      row.parentNode.classList.remove('hd-active');
+      row.style.transform = ''; row.dataset.hdOff = 0;
+      HD_SWALLOW_CLICK = Date.now() + 350;
+      onDrop(sibs().map(r => r.dataset.key));
+    };
+    row.addEventListener('touchstart', start, { passive: true });
+    row.addEventListener('touchmove', onMove, { passive: false });
+    row.addEventListener('touchend', end);
+    row.addEventListener('touchcancel', end);
+    row.addEventListener('mousedown', e => {
+      start(e);
+      const mm = ev => onMove(ev);
+      const mu = () => { end(); document.removeEventListener('mousemove', mm); document.removeEventListener('mouseup', mu); };
+      document.addEventListener('mousemove', mm);
+      document.addEventListener('mouseup', mu);
+    });
+    row.addEventListener('contextmenu', e => { if (dragging || timer) e.preventDefault(); });
+  });
+}
+// Put items back into the same slots they came from, in a new order
+function reorderSlots(arr, keyOf, keys) {
+  const slots = [], items = [];
+  arr.forEach((x, i) => { const k = keyOf(x, i); if (keys.includes(k)) { slots.push(i); } });
+  keys.forEach(k => { const i = arr.findIndex((x, j) => keyOf(x, j) === k); if (i >= 0) items.push(arr[i]); });
+  const copy = arr.slice();
+  slots.forEach((s, n) => { copy[s] = items[n]; });
+  arr.splice(0, arr.length, ...copy);
+}
+
 function initCollapsibles() {
   const saved = JSON.parse(localStorage.getItem('mww_collapsed') || '{}');
   document.querySelectorAll('.section').forEach(sec => {
