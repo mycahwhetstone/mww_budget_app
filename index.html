@@ -2619,7 +2619,9 @@ function hhSchedText(s) {
 // Period = Friday (payday) through Thursday before next payday
 // ══════════════════════════════════════
 function getCurrentPeriodIdx() {
-  const now = new Date();
+  // Compare by calendar day: pay dates are stored at noon, so use today at noon too —
+  // otherwise payday mornings still count as the old period.
+  const d = new Date(), now = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12);
   for (let i = 0; i < PAY_DATES.length - 1; i++) {
     const start = PAY_DATES[i];
     const end   = new Date(PAY_DATES[i+1].getTime() - 86400000); // Thursday before next payday
@@ -2719,12 +2721,14 @@ function readPeriod(idx) {
   return raw ? JSON.parse(raw) : null;
 }
 
+let LOADED_PERIOD = null;   // the period whose data is in memory right now
 function saveState() {
-  localStorage.setItem(periodKey(currentPeriodIdx), JSON.stringify({ billsPaid, extraItems, presets, presetSigns, bankBalance, shortAdjs, longAdjs }));
+  localStorage.setItem(periodKey(LOADED_PERIOD !== null ? LOADED_PERIOD : currentPeriodIdx), JSON.stringify({ billsPaid, extraItems, presets, presetSigns, bankBalance, shortAdjs, longAdjs }));
 }
 
 function loadState() {
   const idx     = currentPeriodIdx;
+  LOADED_PERIOD = idx;
   const thisKey = ymd(PAY_DATES[idx]);
   const d       = readPeriod(idx);
 
@@ -2825,7 +2829,7 @@ function renderExpensePage() {
 
   // Period progress — how far through the 14-day period we are
   const totalDays = Math.round((periodEndDate - p0) / 86400000) + 1; // e.g. 14
-  const dayNum    = Math.max(1, Math.floor((now - p0) / 86400000) + 1);
+  const dayNum    = Math.max(1, Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12) - p0) / 86400000) + 1);   // whole days (pay dates are at noon)
   const pct       = Math.min(100, Math.max(0, ((dayNum - 1) / totalDays) * 100));
   document.getElementById('dayBadge').textContent = 'Day ' + Math.min(dayNum, totalDays) + ' of ' + totalDays;
   document.getElementById('progFill').style.width = pct + '%';
@@ -6957,8 +6961,9 @@ function renderHome() {
   document.getElementById('homeDate').textContent = now.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
 
   const p0 = PAY_DATES[currentPeriodIdx], p1 = PAY_DATES[currentPeriodIdx + 1];
-  const day = Math.max(1, Math.floor((now - p0) / 86400000) + 1);
-  const toPay = Math.max(0, Math.ceil((p1 - now) / 86400000));
+  const noon = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12);   // pay dates are stored at noon — count whole days
+  const day = Math.max(1, Math.round((noon - p0) / 86400000) + 1);
+  const toPay = Math.max(0, Math.round((p1 - noon) / 86400000));
   document.getElementById('homeStrip').outerHTML = `<div class="home-strip" id="homeStrip" style="display:block;">
       <div style="display:flex;justify-content:space-between;"><span>Pay period · <b>day ${day} of 14</b></span><span>payday in <b>${toPay} day${toPay === 1 ? '' : 's'}</b></span></div>
       <div class="home-prog"><div style="width:${Math.min(100, (day - 1) / 14 * 100)}%;"></div></div>
@@ -6966,26 +6971,36 @@ function renderHome() {
 
   if (!PROJ) loadProjects();
 
-  // Bills this week — next 7 days, today included
+  // Bills this week — the calendar week, Sunday through Saturday
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12);
-  const end = new Date(today.getTime() + 6 * 86400000);
+  const wkStart = new Date(today.getFullYear(), today.getMonth(), today.getDate() - today.getDay(), 12);
+  const end = new Date(wkStart.getFullYear(), wkStart.getMonth(), wkStart.getDate() + 6, 12);
   const curIds = new Set(getBillsForPeriod(p0, p1).map(b => b.id));
-  const week = ALL_BILLS.map(b => {
-    let d = new Date(today.getFullYear(), today.getMonth(), b.dueDay, 12);
-    if (d < today) d = new Date(today.getFullYear(), today.getMonth() + 1, b.dueDay, 12);
-    return { b, d };
-  }).filter(x => x.d <= end).concat(irrInRange(today, end).map(b => ({ b, d: b.when }))).sort((a, c) => a.d - c.d || c.b.amt - a.b.amt);
+  const prevPaid = (readPeriod(currentPeriodIdx - 1) || {}).billsPaid || {};
+  const isPaid = (b, d) => d < p0 ? !!prevPaid[b.id] : curIds.has(b.id) && !!billsPaid[b.id];   // days before payday belong to last period
+  const monthly = [];
+  [wkStart, end].forEach((ref, k) => {
+    if (k === 1 && ref.getMonth() === wkStart.getMonth()) return;     // week inside one month — check it once
+    ALL_BILLS.forEach(b => {
+      const last = new Date(ref.getFullYear(), ref.getMonth() + 1, 0).getDate();
+      const d = new Date(ref.getFullYear(), ref.getMonth(), Math.min(b.dueDay, last), 12);
+      if (d >= wkStart && d <= end) monthly.push({ b, d });
+    });
+  });
+  const week = monthly.concat(irrInRange(wkStart, end).map(b => ({ b, d: b.when }))).sort((a, c) => a.d - c.d || c.b.amt - a.b.amt);
+  const md = d => d.toLocaleDateString('en-US', { month:'short', day:'numeric' });
+  const wkLabel = md(wkStart) + ' – ' + (end.getMonth() === wkStart.getMonth() ? end.getDate() : md(end));
   const weekTotal = week.reduce((t, x) => t + x.b.amt, 0);
   const billsHtml = `<div class="home-card" onclick="navTo('expense')">
-      <div class="home-card-hdr"><span>Bills this week</span><span>${week.length ? fmtD(weekTotal) : ''}</span></div>
+      <div class="home-card-hdr"><span>Bills this week</span><span>${wkLabel}${week.length ? ' · ' + fmtD(weekTotal) : ''}</span></div>
       <div class="hb-list">${week.length ? week.map(({ b, d }) => {
-        const done = curIds.has(b.id) && !!billsPaid[b.id];
+        const done = isPaid(b, d);
         return `<div class="hb-row${done ? ' done' : ''}">
           <span class="hb-date">${d.toLocaleDateString('en-US', { weekday:'short' })} ${d.getDate()}</span>
           <span class="hb-name">${esc(b.name)}</span>
           <span>${b.category ? catPill(b.category, catColor(b.category)) : ''}</span>
           <span class="hb-amt">${fmtD(b.amt)}</span></div>`;
-      }).join('') : '<div style="font-family:var(--mono);font-size:11px;color:var(--sub2);padding:4px 0;">Nothing due in the next 7 days</div>'}</div>
+      }).join('') : '<div style="font-family:var(--mono);font-size:11px;color:var(--sub2);padding:4px 0;">Nothing due this week</div>'}</div>
     </div>`;
 
   document.getElementById('homeCards').innerHTML = billsHtml;
@@ -7768,6 +7783,18 @@ document.addEventListener('click', function(e) {
   if (sec.classList.contains('collapsed')) saved[key] = true; else delete saved[key];
   localStorage.setItem('mww_collapsed', JSON.stringify(saved));
 });
+
+// If the app stays open (or sits in the background) across payday, switch to the new period when it's next seen
+function checkPeriodRollover() {
+  if (LOADED_PERIOD === null || getCurrentPeriodIdx() === LOADED_PERIOD) return;
+  loadState();
+  try { renderExpensePage(); renderPresetRows(); renderExtras(); renderPeriodAdjs(); renderMonthlyPage(); renderHome(); }
+  catch (e) { console.error('Period rollover', e); }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkPeriodRollover(); });
+window.addEventListener('focus', checkPeriodRollover);
+window.addEventListener('pageshow', checkPeriodRollover);
+setInterval(checkPeriodRollover, 60000);
 
 initSettings();
 migratePeriodKeys();
