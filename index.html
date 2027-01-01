@@ -902,7 +902,7 @@ html.hide-nums input[type=number], html.hide-nums .budget-row-val input { -webki
 .pay-plan { background: var(--s2); border: 1px solid var(--border2); border-radius: 12px; padding: 10px 12px 8px; cursor: pointer; }
 .pay-plan:active { opacity: 0.85; }
 .pp-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sub); }
-.pp-edit { color: var(--blue); letter-spacing: 0; text-transform: none; font-size: 11px; }
+.pp-edit { white-space: nowrap; flex-shrink: 0; color: var(--blue); letter-spacing: 0; text-transform: none; font-size: 11px; }
 .pp-tiles { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 6px; }
 .pp-tile { background: var(--s1); border: 1px solid var(--border); border-radius: 9px; padding: 7px 8px; min-width: 0; border-top: 2px solid var(--pc); }
 .pp-tile.p1, .pp-tile.p2 { --pc: var(--blue); }
@@ -1029,6 +1029,74 @@ html.light .page .section > .sec-head { box-shadow: 0 3px 12px rgba(15,20,35,0.1
 .inv-tbl .inv-c { font-family: var(--mono); font-size: 12px; white-space: nowrap; }
 .inv-tbl .ctbl-row, .inv-tbl .ctbl-head, .inv-tbl .ctbl-foot { column-gap: 6px; }
 .inv-tbl .dcell { font-size: 12px; }
+</style>
+<style id="mwwV65Css">
+.plan-by { cursor: pointer; }
+.plan-by b { color: var(--blue); font-weight: 500; }
+/* income lines on Plan */
+.ctbl-row.in-bal .ctbl-name { text-decoration: none; }
+.ctbl-row.in-bal > *:not(.ctbl-chk), html.light .ctbl-row.in-bal > *:not(.ctbl-chk) { opacity: 0.62; }
+.inc-line { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; padding: 10px 18px 0; font-family: var(--mono); font-size: 10.5px; color: var(--sub); }
+.inc-line .il-t { color: var(--green); font-weight: 500; font-size: 11.5px; }
+.section.collapsed > .inc-line { display: none; }
+.inc-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; padding: 9px 12px; }
+.ir-t { font-size: 12.5px; font-weight: 500; }
+.ir-s { font-family: var(--mono); font-size: 10px; color: var(--sub); margin-top: 2px; }
+.bi-note { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 2px 0; font-size: 12.5px; color: var(--text2); }
+.bi-note button { flex: none; font-family: var(--mono); font-size: 11px; padding: 6px 11px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--green) 35%, transparent); background: var(--gdim); color: var(--green); cursor: pointer; }
+/* plan-period choices */
+.plan-opt { display: grid; grid-template-columns: 16px minmax(0,1fr); gap: 11px; padding: 12px; margin-bottom: 8px; border: 1px solid var(--border2); border-radius: 12px; background: var(--card); cursor: pointer; }
+.plan-opt .po-dot { width: 16px; height: 16px; margin-top: 2px; border-radius: 50%; border: 1.5px solid var(--border2); }
+.plan-opt.on { border-color: color-mix(in srgb, var(--green) 60%, transparent); background: color-mix(in srgb, var(--green) 7%, var(--card)); }
+.plan-opt.on .po-dot { border: 5px solid var(--green); }
+.plan-opt.off { opacity: 0.5; }
+.po-t { font-size: 14px; font-weight: 600; }
+.po-s { font-size: 12px; line-height: 1.5; color: var(--text2); margin-top: 2px; }
+.po-n { font-family: var(--mono); font-size: 10.5px; color: var(--green); margin-top: 5px; }
+/* goals setup */
+.gcfg { border-left: 3px solid var(--fc); }
+.gdot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: var(--fc); margin-right: 8px; vertical-align: -1px; cursor: pointer; }
+.gs-tiers { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 6px; }
+.gs-tiers .sign-btn, .gs-stat .sign-btn { padding: 8px 2px; font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gs-stat { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 5px; }
+.pickd { background: color-mix(in srgb, var(--fc) 15%, transparent) !important; border-color: color-mix(in srgb, var(--fc) 50%, transparent) !important; color: var(--fc) !important; }
+.gs-name { font-size: 13px; font-weight: 500; line-height: 1.4; margin-bottom: 8px; }
+.gs-h { display: flex; align-items: baseline; gap: 8px; margin: 16px 2px 8px; font-size: 13px; font-weight: 600; color: var(--fc); }
+.gs-h span { font-family: var(--mono); font-size: 10.5px; font-weight: 400; color: var(--sub); }
+.gs-h:first-child { margin-top: 0; }
+/* questionnaire: where each answer goes */
+.setup-segs { display: flex; gap: 3px; height: 5px; margin-top: 12px; }
+.setup-segs > div { background: var(--s3); border-radius: 99px; overflow: hidden; }
+.setup-segs > div > i { display: block; height: 100%; background: var(--for); border-radius: 99px; }
+.dest { border: 1px solid color-mix(in srgb, var(--for) 35%, transparent); border-left-width: 3px; border-radius: 4px 12px 12px 4px; background: color-mix(in srgb, var(--for) 8%, transparent); padding: 10px 12px; margin: 8px 0 16px; }
+.dest-r { display: grid; grid-template-columns: 88px minmax(0,1fr); gap: 8px; font-size: 12.5px; line-height: 1.5; color: var(--text2); padding: 2px 0; }
+.dest-r > span:first-child { color: var(--for); font-weight: 500; }
+.dest-r.no > span:first-child { color: var(--sub); }
+.rv-h { display: flex; align-items: center; gap: 8px; margin: 14px 0 2px; font-size: 12px; font-weight: 600; color: var(--for); }
+.rv-h:first-child { margin-top: 2px; }
+.rv-h::before { content: ''; width: 8px; height: 8px; border-radius: 3px; background: var(--for); }
+.setup-sum.tap { cursor: pointer; }
+.setup-sum.tap span:last-child::after { content: ' ›'; color: var(--sub2); }
+/* how it fits together */
+.flow { margin: 4px 0 14px; }
+.fl-node { border: 1px solid color-mix(in srgb, var(--fc) 45%, transparent); background: color-mix(in srgb, var(--fc) 9%, var(--card)); border-radius: 14px; padding: 12px 13px; }
+.flow.links .fl-node, .flow.links .fl-mini { cursor: pointer; }
+.fl-top { display: flex; align-items: center; gap: 10px; }
+.fl-n { flex: none; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--fc); color: #0a0a0a; font-size: 13px; font-weight: 600; }
+html.light .fl-n { color: #fff; }
+.fl-t { font-size: 15px; font-weight: 600; color: var(--fc); }
+.fl-q { margin-left: auto; font-size: 11.5px; color: var(--sub); text-align: right; }
+.fl-d { font-size: 12.5px; line-height: 1.5; color: var(--text2); margin-top: 7px; }
+.fl-in { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 9px; font-size: 11.5px; color: var(--sub); }
+.fl-in b { font-weight: 500; color: var(--text); padding: 3px 8px; border-radius: 7px; background: color-mix(in srgb, var(--fc) 15%, transparent); }
+.fl-c { display: grid; grid-template-columns: 24px minmax(0,1fr); gap: 10px; align-items: center; padding-left: 13px; min-height: 42px; }
+.fl-c i { justify-self: center; align-self: stretch; width: 0; border-left: 2px dashed var(--sub); position: relative; }
+.fl-c i::after { content: ''; position: absolute; left: -6px; bottom: 1px; width: 8px; height: 8px; border-right: 2px solid var(--sub); border-bottom: 2px solid var(--sub); transform: rotate(45deg); }
+.fl-c span { font-size: 12px; line-height: 1.45; color: var(--text2); padding: 7px 0; }
+.fl-row { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 7px; }
+.fl-mini { border: 1px solid color-mix(in srgb, var(--fc) 45%, transparent); background: color-mix(in srgb, var(--fc) 9%, var(--card)); border-radius: 12px; padding: 10px 9px; min-width: 0; }
+.fl-mini .fl-t { font-size: 12.5px; line-height: 1.25; }
+.fl-mini .fl-d { font-size: 11.5px; line-height: 1.45; margin-top: 4px; }
 </style>
 <style id="mwwIconCss">
 .ic { width: 1em; height: 1em; vertical-align: -0.14em; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
@@ -1166,6 +1234,15 @@ html.mwwg-open #mwwBar { display: block; }
     </div>
   </div>
 
+  <!-- INCOME: how the monthly number is made up -->
+  <div class="section" style="background:color-mix(in srgb, var(--green) 6%, var(--sec-body));border:1.5px solid color-mix(in srgb, var(--green) 45%, transparent);border-radius:14px;margin:12px 10px;">
+    <div class="sec-head budget-sec-sticky" style="background:color-mix(in srgb, var(--green) 10%, var(--sec-head));border-bottom:1px solid color-mix(in srgb, var(--green) 30%, transparent);">
+      <div class="sec-head-left"><div class="sec-dot" style="background:var(--green)"></div><span class="sec-label" style="color:var(--green);">Income</span></div>
+      <span class="sec-right" style="color:var(--green);" id="total-income">$0</span>
+    </div>
+    <div class="sec-body" id="budget-income-body"></div>
+  </div>
+
   <!-- ESSENTIAL/FIXED -->
   <div class="section" style="background:color-mix(in srgb, #6aa3f5 8%, var(--sec-body));border:1.5px solid color-mix(in srgb, #6aa3f5 50%, transparent);border-radius:14px;margin:12px 10px;">
     <div class="sec-head budget-sec-sticky" style="background:color-mix(in srgb, #6aa3f5 15%, var(--sec-head));border-bottom:1px solid rgba(106,163,245,0.3);">
@@ -1214,7 +1291,7 @@ html.mwwg-open #mwwBar { display: block; }
     <!-- HEADER -->
     <div class="hdr" style="border-bottom:none;padding-bottom:12px;">
       <div class="hdr-row" style="align-items:center;">
-        <div class="hdr-left"><h1 style="margin-bottom:0;">Expense Planning</h1></div>
+        <div class="hdr-left"><h1 style="margin-bottom:3px;">Expense Planning</h1><div class="period plan-by" onclick="openPlanBasis()">Planning by <b id="planByLbl">paycheck</b> ›</div></div>
         <div class="day-badge" style="cursor:pointer;color:var(--sub);font-size:10px;" onclick="confirmResetPeriod()" title="Reset this period">↺</div>
       </div>
       <div class="prog-wrap plan-prog">
@@ -1237,7 +1314,7 @@ html.mwwg-open #mwwBar { display: block; }
           <div style="margin-top:6px;font-family:var(--mono);font-size:8px;color:var(--sub2);" id="balanceBadge"></div>
         </div>
         <div class="st y" id="cardShort">
-          <div class="st-lbl">Short</div>
+          <div class="st-lbl">Next</div>
           <div class="st-val" id="stShort">$0</div>
           <div class="st-meta">
             <div class="st-meta-row"><span class="st-meta-lbl">in</span><span class="st-meta-val in" id="detShortIn">$0</span></div>
@@ -1245,7 +1322,7 @@ html.mwwg-open #mwwBar { display: block; }
           </div>
         </div>
         <div class="st r" id="cardLong">
-          <div class="st-lbl">Long</div>
+          <div class="st-lbl">Two Out</div>
           <div class="st-val" id="stLong">$0</div>
           <div class="st-meta">
             <div class="st-meta-row"><span class="st-meta-lbl">in</span><span class="st-meta-val in" id="detLongIn">$0</span></div>
@@ -1275,10 +1352,22 @@ html.mwwg-open #mwwBar { display: block; }
     </div>
   </div>
 
+  <!-- INCOME THIS PERIOD -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-head-left"><div class="sec-dot" style="background:var(--green)"></div><span class="sec-label">Income</span></div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="sec-right" id="incomeCurrentTotal">$0</span>
+        <span class="sec-action" onclick="openIncomeEdit(null)">+ Add</span>
+      </div>
+    </div>
+    <div class="sec-body" id="incomeCurrentBody"></div>
+  </div>
+
   <!-- THIS PAYCHECK -->
   <div class="section">
     <div class="sec-head">
-      <div class="sec-head-left"><div class="sec-dot" style="background:var(--blue)"></div><span class="sec-label">This Paycheck</span></div>
+      <div class="sec-head-left"><div class="sec-dot" style="background:var(--blue)"></div><span class="sec-label" id="secLblCur">This Paycheck</span></div>
       <span class="sec-right" id="paidCount">0 / 0 paid</span>
     </div>
     <div class="sec-body" id="billsCurrentBody"></div>
@@ -1287,12 +1376,13 @@ html.mwwg-open #mwwBar { display: block; }
   <!-- NEXT PAYCHECK -->
   <div class="section">
     <div class="sec-head">
-      <div class="sec-head-left"><div class="sec-dot" style="background:var(--yellow)"></div><span class="sec-label">Next Paycheck</span></div>
+      <div class="sec-head-left"><div class="sec-dot" style="background:var(--yellow)"></div><span class="sec-label" id="secLblNext">Next Paycheck</span></div>
       <div style="display:flex;align-items:center;gap:12px;">
         <span class="sec-right" id="shortLabel">Next period</span>
         <span class="sec-action" onclick="openPeriodAdj('short', null)">+ Add</span>
       </div>
     </div>
+    <div class="inc-line" id="incomeShortLine"></div>
     <div class="sec-body" id="billsShortBody"></div>
     <div class="sec-body" style="padding-top:0;" id="shortAdjBody"></div>
   </div>
@@ -1300,12 +1390,13 @@ html.mwwg-open #mwwBar { display: block; }
   <!-- TWO PAYCHECKS OUT -->
   <div class="section">
     <div class="sec-head">
-      <div class="sec-head-left"><div class="sec-dot" style="background:var(--red)"></div><span class="sec-label">Two Paychecks Out</span></div>
+      <div class="sec-head-left"><div class="sec-dot" style="background:var(--red)"></div><span class="sec-label" id="secLblTwo">Two Paychecks Out</span></div>
       <div style="display:flex;align-items:center;gap:12px;">
         <span class="sec-right" id="longLabel">Period after next</span>
         <span class="sec-action" onclick="openPeriodAdj('long', null)">+ Add</span>
       </div>
     </div>
+    <div class="inc-line" id="incomeLongLine"></div>
     <div class="sec-body" id="billsLongBody"></div>
     <div class="sec-body" style="padding-top:0;" id="longAdjBody"></div>
   </div>
@@ -1366,26 +1457,10 @@ html.mwwg-open #mwwBar { display: block; }
   <div class="section">
     <div class="sec-head sec-head-sticky">
       <div class="sec-head-left"><div class="sec-dot" style="background:var(--blue)"></div><span class="sec-label">Categories</span></div>
+      <span class="sec-action" onclick="openGoalCfg()">Edit</span>
     </div>
     <div class="sec-body">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <div class="goal-cat-card" style="background:rgba(106,163,245,0.12);border-color:rgba(106,163,245,0.25);">
-          <div class="goal-cat-title" style="color:var(--blue);">Short-Term Safety</div>
-          <div class="goal-cat-items">No CC Debt · 3-6 Mo EF · Remove ST Debt</div>
-        </div>
-        <div class="goal-cat-card" style="background:rgba(45,221,130,0.1);border-color:rgba(45,221,130,0.25);">
-          <div class="goal-cat-title" style="color:var(--green);">Long-Term Goals</div>
-          <div class="goal-cat-items">Max Roth · Brokerage Accounts</div>
-        </div>
-        <div class="goal-cat-card" style="background:rgba(245,200,74,0.1);border-color:rgba(245,200,74,0.25);">
-          <div class="goal-cat-title" style="color:var(--yellow);">Mid-Range Flexibility</div>
-          <div class="goal-cat-items">Loan Reduction · Debt On Time · Mortgage+</div>
-        </div>
-        <div class="goal-cat-card" style="background:rgba(240,120,80,0.1);border-color:rgba(240,120,80,0.25);">
-          <div class="goal-cat-title" style="color:var(--peach);">Post-Core Goals</div>
-          <div class="goal-cat-items">HSA · 401k · Vacation · Future Expenses</div>
-        </div>
-      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;" id="goalCatCards"></div>
     </div>
   </div>
 
@@ -1485,18 +1560,9 @@ html.mwwg-open #mwwBar { display: block; }
   </div>
   <div style="padding:0 18px;margin-bottom:14px;">
     <div class="field-lbl" style="font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--sub);margin-bottom:8px;">Tier</div>
-    <div style="display:flex;gap:6px;margin-bottom:12px;">
-      <button class="goal-cat-btn" id="gt-1" onclick="setGoalTier(1)" style="flex:1;border-color:rgba(45,221,130,0.3);color:var(--green);">Tier 1</button>
-      <button class="goal-cat-btn" id="gt-2" onclick="setGoalTier(2)" style="flex:1;border-color:rgba(245,200,74,0.3);color:var(--yellow);">Tier 2</button>
-      <button class="goal-cat-btn" id="gt-3" onclick="setGoalTier(3)" style="flex:1;border-color:rgba(240,95,95,0.3);color:var(--red);">Tier 3</button>
-    </div>
+    <div style="display:flex;gap:6px;margin-bottom:12px;" id="goalTierBtns"></div>
     <div class="field-lbl" style="font-family:var(--mono);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--sub);margin-bottom:8px;">Category</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-      <button class="goal-cat-btn" id="gc-blue"   onclick="setGoalCat('blue')"  style="border-color:rgba(106,163,245,0.3);color:var(--blue);">Short-Term Safety</button>
-      <button class="goal-cat-btn" id="gc-green"  onclick="setGoalCat('green')" style="border-color:rgba(45,221,130,0.3);color:var(--green);">Long-Term Goals</button>
-      <button class="goal-cat-btn" id="gc-yellow" onclick="setGoalCat('yellow')"style="border-color:rgba(245,200,74,0.3);color:var(--yellow);">Mid-Range Flexibility</button>
-      <button class="goal-cat-btn" id="gc-peach"  onclick="setGoalCat('peach')" style="border-color:rgba(240,120,80,0.3);color:var(--peach);">Post-Core Goals</button>
-    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;" id="goalCatBtns"></div>
   </div>
   <button class="save-btn sg" id="goalSaveBtn" onclick="saveGoal()">Add Goal</button>
 </div>
@@ -1516,6 +1582,8 @@ html.mwwg-open #mwwBar { display: block; }
 
     <!-- PAY PLAN: tap to edit everything in one place -->
     <div class="pay-plan" id="payPlan" onclick="openPayEditor()"></div>
+    <!-- ONE-TIME / IRREGULAR INCOME -->
+    <div class="pay-plan inc-row" id="incRow" onclick="openIncomeList()"></div>
   </div>
 
   <!-- COLUMN HEADERS -->
@@ -1544,6 +1612,45 @@ html.mwwg-open #mwwBar { display: block; }
     <button class="sign-btn" id="lockBtn" onclick="togglePeriodLock()" style="flex:1;"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 7.7-1.5"/></svg>Unlocked</button>
   </div>
   <button class="save-btn sg" onclick="savePeriodOverride()">Save Override</button>
+</div>
+
+<!-- ONE-TIME / IRREGULAR INCOME: list + editor -->
+<div class="sheet" id="sheetIncomeList">
+  <div class="handle"></div>
+  <div class="sheet-hdr"><div class="sheet-title">One-Time & Irregular Income</div></div>
+  <div style="padding:0 18px;" id="incomeListBody"></div>
+  <button class="save-btn sg" onclick="openIncomeEdit(null, true)">+ Add Income</button>
+</div>
+<div class="sheet" id="sheetIncome">
+  <div class="handle"></div>
+  <div class="sheet-hdr">
+    <div class="sheet-title" id="incomeSheetTitle">Add Income</div>
+    <div class="sheet-delete" id="incomeDeleteBtn" onclick="deleteIncome()">Delete</div>
+  </div>
+  <div style="padding:0 18px;margin-bottom:14px;font-family:var(--mono);font-size:11px;color:var(--sub);line-height:1.6;">Money that isn't a regular paycheck: a bonus, tax refund, quarterly payout, something you sold. It counts in Expense Planning for the period it lands in, and never changes your Budget.</div>
+  <div class="field"><div class="field-lbl">What is it</div><input class="inp" id="incName" type="text" placeholder="e.g. Tax refund" autocomplete="off"></div>
+  <div class="field"><div class="field-lbl">How often</div><div style="display:flex;flex-wrap:wrap;gap:6px;" id="incCadenceBtns"></div></div>
+  <div style="display:flex;gap:10px;padding:0 18px;margin-bottom:14px;">
+    <div style="flex:1;min-width:0;"><div class="field-lbl" id="incDateLbl">Date</div><input class="inp" id="incDate" type="date"></div>
+    <div style="flex:1;min-width:0;" id="incEndWrap"><div class="field-lbl">Ends (optional)</div><input class="inp" id="incEnd" type="date"></div>
+  </div>
+  <input class="amt-inp" id="incAmt" type="number" inputmode="decimal" placeholder="0.00" min="0" step="0.01">
+  <button class="save-btn sg" onclick="saveIncome()">Save Income</button>
+</div>
+
+<!-- PLAN BASIS: what a period is on Expense Planning -->
+<div class="sheet" id="sheetPlanBasis">
+  <div class="handle"></div>
+  <div class="sheet-hdr"><div class="sheet-title">How do you plan?</div></div>
+  <div style="padding:0 18px 4px;" id="planBasisBody"></div>
+</div>
+
+<!-- GOAL CATEGORIES + TIERS -->
+<div class="sheet" id="sheetGoalCfg">
+  <div class="handle"></div>
+  <div class="sheet-hdr"><div class="sheet-title">Goal Categories & Tiers</div></div>
+  <div style="padding:0 18px 14px;" id="goalCfgBody"></div>
+  <button class="save-btn sg" onclick="saveGoalCfgSheet()">Save</button>
 </div>
 
 <!-- PAY PLAN EDITOR -->
@@ -1798,7 +1905,7 @@ html.mwwg-open #mwwBar { display: block; }
         <div class="hdr-left"><h1>Setup Questionnaire</h1><div class="period" id="setupStepLbl">Step 1</div></div>
         <div style="font-size:22px;cursor:pointer;padding-top:4px;" onclick="navTo(prevPage||'expense')">←</div>
       </div>
-      <div class="setup-prog"><div id="setupProg" style="width:0%"></div></div>
+      <div class="setup-segs" id="setupSegs"></div>
       <div style="display:flex;justify-content:flex-end;margin-top:10px;">
         <div class="setup-curtoggle" id="setupCurToggle" onclick="toggleSetupCur()"><span class="sw"><span></span></span><span>Fill with my current values</span></div>
       </div>
@@ -1911,6 +2018,13 @@ html.mwwg-open #mwwBar { display: block; }
         <div style="font-family:var(--mono);font-size:9.5px;color:var(--sub2);line-height:1.6;margin-top:6px;" id="hhNote">Household adds other income — a partner's pay, a second job — each on its own schedule. Set it up in Paycheck Schedule › Pay Plan.</div>
       </div>
 
+      <!-- Plan periods -->
+      <div style="margin-bottom:14px;">
+        <div style="font-family:var(--mono);font-size:10px;color:var(--sub);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Expense Planning periods</div>
+        <button class="sign-btn sp" onclick="openPlanBasis()" style="width:100%;" id="planBasisBtn">Paycheck</button>
+        <div style="font-family:var(--mono);font-size:9.5px;color:var(--sub2);line-height:1.6;margin-top:6px;">What one period covers on Expense Planning: a month, half a month, or the time between paydays. Your paychecks, bills and Budget stay the same.</div>
+      </div>
+
       <!-- Text Size -->
       <div>
         <div style="font-family:var(--mono);font-size:10px;color:var(--sub);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Text Size</div>
@@ -1960,14 +2074,14 @@ html.mwwg-open #mwwBar { display: block; }
         <div class="about-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-5"/><path d="M12 16V7"/><path d="M17 16v-8"/></svg></div>
         <div class="about-info">
           <div class="about-title">Budget</div>
-          <div class="about-desc">Monthly income overview. Set your expected income, essential, discretionary, and saving targets. Track recommended vs actual spending percentages, and list upcoming savings funds with a planned amount (progress toward them lives on Projects).</div>
+          <div class="about-desc">Monthly income overview. Income shows how your paychecks add up to the monthly number. Set your expected income, essential, discretionary, and saving targets. Track recommended vs actual spending percentages, and list upcoming savings funds with a planned amount (progress toward them lives on Projects).</div>
         </div>
       </div>
       <div class="about-card">
         <div class="about-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="4.5" width="13" height="16" rx="2"/><path d="M9.5 3.5h5v3h-5z"/><path d="M9 11.5h6M9 15.5h4"/></svg></div>
         <div class="about-info">
           <div class="about-title">Expense Planning</div>
-          <div class="about-desc">Your biweekly paycheck tracker. Set your bank balance, check off bills as you pay them, and see your Current, Short, and Long term standings update in real time. Add adjustments for CC payments, upcoming income, or one-off expenses.</div>
+          <div class="about-desc">Where you stand this period, next period and two out. Tap "Planning by" to plan by month, by half month, or from payday to payday; every paycheck lands in the period it falls in. Set your bank balance, check off bills as you pay them, and Current, Next and Two Out update in real time. Add adjustments for CC payments, upcoming income, or one-off expenses.</div>
         </div>
       </div>
       <div class="about-card">
@@ -1988,14 +2102,14 @@ html.mwwg-open #mwwBar { display: block; }
         <div class="about-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6"/></svg></div>
         <div class="about-info">
           <div class="about-title">Goals</div>
-          <div class="about-desc">Track your financial goals across three tiers — Must-Do, Good to Have, and Nice to Have. Tap any goal to cycle its status (green/yellow/red); tap ⋯ to see what's in it. Press and hold a goal, then drag, to move it. Add new goals with a tier, category and details.</div>
+          <div class="about-desc">Track your financial goals across three tiers — Must-Do, Good to Have, and Nice to Have. Tap any goal to cycle its status (green/yellow/red); tap ⋯ to see what's in it. Press and hold a goal, then drag, to move it. Add new goals with a tier, category and details, or tap Edit to rename the categories and tiers.</div>
         </div>
       </div>
       <div class="about-card">
         <div class="about-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></div>
         <div class="about-info">
           <div class="about-title">Paycheck Schedule</div>
-          <div class="about-desc">Your full biweekly pay calendar. The Pay Plan at the top holds everything in one place: Paycheck 1 (covers bills due on the 1st), Paycheck 2 (covers mid-month bills), Paycheck 3 (an extra mid-month paycheck before Paycheck 1 comes around again, about twice a year, marked ★), and date rules for raises or stretches of different pay. Tap any paycheck in the list to change just that one. In Household mode (Settings) the Pay Plan also holds everyone else's income — each source on its own schedule, added to the pay period it lands in. Plan's standings use these amounts.</div>
+          <div class="about-desc">Your full pay calendar. Set how often you're paid under Edit pay: weekly, every 2 weeks, twice a month or monthly. The Pay Plan at the top holds everything in one place. Paid every 2 weeks, that's Paycheck 1 (covers bills due on the 1st), Paycheck 2 (covers mid-month bills), Paycheck 3 (an extra mid-month paycheck before Paycheck 1 comes around again, about twice a year, marked ★), and date rules for raises or stretches of different pay. Tap any paycheck in the list to change just that one. In Household mode (Settings) the Pay Plan also holds everyone else's income — each source on its own schedule, added to the pay period it lands in. One-time and irregular income (a bonus, a refund, a quarterly payout) goes here too; it counts in Plan, not in the Budget. Plan's standings use these amounts.</div>
         </div>
       </div>
       <div class="about-card">
@@ -2009,7 +2123,7 @@ html.mwwg-open #mwwBar { display: block; }
         <div class="about-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 5v13.5c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5z"/><path d="M12 6.5V20"/></svg></div>
         <div class="about-info">
           <div class="about-title">How To Use This</div>
-          <div class="about-desc">Your daily, weekly and monthly routine — tap any to-do for what it involves, or jump straight to its page — plus how Budget and Fixed Costs differ.</div>
+          <div class="about-desc">Your daily, weekly and monthly routine — tap any to-do for what it involves, or jump straight to its page — plus a picture of how every page fits together.</div>
         </div>
       </div>
       <div class="about-card">
@@ -2023,7 +2137,7 @@ html.mwwg-open #mwwBar { display: block; }
         <div class="about-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path d="M7 14.5h3"/></svg></div>
         <div class="about-info">
           <div class="about-title">Debt</div>
-          <div class="about-desc">Every loan in one place — loan amount, interest rate, current balance, monthly billed vs. what you pay, and maturity date. A project can take its budget from a debt (Car reads its balance from here).</div>
+          <div class="about-desc">Every loan in one place — loan amount, interest rate, current balance, monthly billed vs. what you pay, and maturity date. A project can take its budget from a debt (a Car project reads its balance from here, for example).</div>
         </div>
       </div>
       <div class="about-card">
@@ -2119,7 +2233,7 @@ html.mwwg-open #mwwBar { display: block; }
   </div>
   <div style="display:flex;gap:10px;padding:0 18px;margin-bottom:14px;">
     <div style="flex:1.2;"><div class="field-lbl">Pay Date</div><input class="inp" id="payDate" type="date"></div>
-    <div style="flex:1;"><div class="field-lbl">Source</div><input class="inp" id="paySource" type="text" placeholder="e.g. WC" autocomplete="off"></div>
+    <div style="flex:1;"><div class="field-lbl">Source</div><input class="inp" id="paySource" type="text" placeholder="e.g. Side job" autocomplete="off"></div>
   </div>
   <div class="field"><div class="field-lbl">Payment To</div><div class="chip-grid" id="payToChips"></div></div>
   <input class="amt-inp" id="payAmt" type="number" inputmode="decimal" placeholder="0.00" min="0" step="0.01">
@@ -2146,7 +2260,7 @@ html.mwwg-open #mwwBar { display: block; }
 <div class="sheet" id="sheetSurplus">
   <div class="handle"></div>
   <div class="sheet-hdr"><div class="sheet-title">Planned Surplus per Paycheck</div></div>
-  <div style="padding:0 18px;margin-bottom:14px;font-family:var(--mono);font-size:11px;color:var(--sub);line-height:1.6;">WC + net CDS planned surplus every 2 weeks. Drives paychecks-to, weeks-to and ETA.</div>
+  <div style="padding:0 18px;margin-bottom:14px;font-family:var(--mono);font-size:11px;color:var(--sub);line-height:1.6;">What's left over for projects from each paycheck, after bills and everyday spending. Drives paychecks-to, weeks-to and ETA.</div>
   <input class="amt-inp" id="surplusAmt" type="number" inputmode="decimal" placeholder="0.00" min="0" step="0.01">
   <button class="save-btn sg" onclick="saveSurplus()">Save Surplus</button>
 </div>
@@ -2184,7 +2298,7 @@ html.mwwg-open #mwwBar { display: block; }
   </div>
   <div class="field">
     <div class="field-lbl">Label</div>
-    <input class="inp" id="adjLabel" type="text" placeholder="e.g. Dataflow payment, refund…" autocomplete="off">
+    <input class="inp" id="adjLabel" type="text" placeholder="e.g. Side job, refund…" autocomplete="off">
   </div>
   <div class="sign-row" id="signRow" style="display:none;">
     <button class="sign-btn sp" id="signPos" onclick="setSign(1)">+ Adds to standing</button>
@@ -2327,7 +2441,7 @@ html.mwwg-open #mwwBar { display: block; }
   </div>
   <div style="padding:0 18px;margin-bottom:14px;">
     <div style="font-family:var(--mono);font-size:11px;color:var(--sub);line-height:1.6;">
-      Enter your real bank balance. Current standing will be calculated from this number, and Short + Long will cascade from there.
+      Enter your real bank balance. Current standing will be calculated from this number, and Next and Two Out follow from it. Pay that is still to come this period is added on top.
     </div>
   </div>
   <input class="amt-inp" id="balanceAmt" type="number" inputmode="decimal" placeholder="0.00" min="0" step="0.01">
@@ -2398,23 +2512,30 @@ function irrInRange(from, to) {
 }
 function irrNext(it, from) { const d = irrDates(it, from, new Date(from.getFullYear() + 30, 0, 1, 12)); return d.length ? d[0] : null; }
 
-// Pay schedule (Fridays) — generated every 14 days from the first payday,
-// always running at least ~13 months past today
-const PAY_ANCHOR = (() => {   // first payday the schedule counts from (set by the Setup Questionnaire)
-  const a = localStorage.getItem('mww_pay_anchor');
-  if (a) { const [y, m, d] = a.split('-').map(Number); return new Date(y, m - 1, d, 12); }
-  return new Date(2026, 1, 20, 12); // Feb 20, 2026
-})();
-const PAY_DATES = (() => {
-  const out = [];
-  const horizon = new Date(); horizon.setDate(horizon.getDate() + 400);
-  for (let i = 0; ; i++) {
-    const d = new Date(PAY_ANCHOR.getFullYear(), PAY_ANCHOR.getMonth(), PAY_ANCHOR.getDate() + i * 14, 12);
-    out.push(d);
-    if (d > horizon && out.length >= 45) break;
+// Your own pay schedule: weekly / every 2 weeks (counted from a payday) or twice a month / monthly (on set days).
+// Nothing saved = every 2 weeks, the original schedule.
+function readMyPay() {
+  const p = lsJSON('mww_pay_freq', null) || {}, a = localStorage.getItem('mww_pay_anchor');
+  return { freq: ['weekly', 'biweekly', 'semimonthly', 'monthly'].includes(p.freq) ? p.freq : 'biweekly', d1: p.d1 || '', d2: p.d2 || '', anchor: a || '2026-02-20' };
+}
+let MY_PAY = readMyPay();
+// Every payday from the first one on (the anchor, or the last payday before it), running at least ~13 months past today
+function payDatesOf(src) {
+  const a = parseYmd(src.anchor), horizon = new Date(); horizon.setDate(horizon.getDate() + 400);
+  const f = src.freq || 'biweekly', out = [];
+  if (f === 'weekly' || f === 'biweekly') {
+    for (let i = 0; ; i++) {
+      const d = new Date(a.getFullYear(), a.getMonth(), a.getDate() + i * (f === 'weekly' ? 7 : 14), 12);
+      out.push(d);
+      if (d > horizon && out.length >= 45) return out;
+    }
   }
-  return out;
-})();
+  const all = srcPaydays(src, new Date(a.getFullYear(), a.getMonth() - 1, 1, 12), new Date(horizon.getFullYear(), horizon.getMonth() + 1, 1, 12)).sort((x, y) => x - y)
+    .filter((d, i, l) => !i || ymd(d) !== ymd(l[i - 1]));
+  const before = all.filter(d => d <= a).length;
+  return all.slice(Math.max(0, before - 1));
+}
+let PAY_DATES = payDatesOf(MY_PAY);
 
 // Local YYYY-MM-DD (no UTC shifting)
 function ymd(d) {
@@ -2482,11 +2603,11 @@ function paySlotOf(date) {
 }
 function payInfo(date, ctx) {
   ctx = ctx || { ov: lsJSON('mww_pay_overrides', {}), rules: getPayRules(), slots: getPaySlots(), def: defaultPayAmt() };
-  const key = ymd(date), slot = paySlotOf(date);
+  const key = ymd(date), slot = hhSlotOf(MY_PAY, date);   // 0 = weekly or monthly: every paycheck is the same
   if (ctx.ov[key] !== undefined) return { amt: ctx.ov[key], src: 'override', slot };
   const rule = ctx.rules.filter(r => r.from && key >= r.from && (!r.to || key <= r.to)).sort((a, b) => b.from.localeCompare(a.from))[0];
   if (rule) {
-    const k = 'p' + Math.min(slot, 3);
+    const k = slot ? 'p' + Math.min(slot, 3) : 'all';
     const v = numOrNull(rule[k]) !== null ? numOrNull(rule[k]) : numOrNull(rule.all);
     if (v !== null) return { amt: v, src: 'rule', slot, rule };
   }
@@ -2495,7 +2616,6 @@ function payInfo(date, ctx) {
   if (slot >= 3 && numOrNull(ctx.slots.p3) !== null) return { amt: numOrNull(ctx.slots.p3), src: 'p3', slot };
   return { amt: ctx.def, src: 'default', slot };
 }
-function payFor(date) { return date ? payInfo(date).amt + hhIncome(date).total : PAYCHECK; }
 
 // ══════════════════════════════════════
 // HOUSEHOLD — other income sources (a partner, a second job…), each on its own schedule.
@@ -2522,7 +2642,7 @@ function srcPaydays(src, start, endEx) {
     if (!src.anchor) return out;
     const step = f === 'weekly' ? 7 : 14, a = parseYmd(src.anchor);
     let k = Math.floor((start - a) / 86400000 / step) - 1;
-    for (let guard = 0; guard < 60; guard++, k++) {
+    for (let guard = 0; guard < 400; guard++, k++) {
       const d = new Date(a.getFullYear(), a.getMonth(), a.getDate() + k * step, 12);
       if (d >= endEx) break;
       if (d >= start) out.push(d);
@@ -2538,11 +2658,17 @@ function srcPaydays(src, start, endEx) {
   }
   return out;
 }
-// Other household pay that lands in the pay period starting on `date`
-function hhIncome(date, active) {
+// Your pay frequency in words and numbers
+function myPayText(p) { return hhSchedText({ ...(p || MY_PAY), anchor: '' }); }                     // "every 2 weeks", "the 1st & 15th"
+function payPerMo(f) { return (HH_FREQ[f || MY_PAY.freq] || HH_FREQ.biweekly).perMo; }
+function payPerYear() { return Math.round(payPerMo() * 12); }
+function payWeeks(f) { f = f || MY_PAY.freq; return f === 'weekly' ? 1 : f === 'biweekly' ? 2 : 365.25 / 7 / 12 / payPerMo(f); }
+function payMs(f) { return payWeeks(f) * 7 * 86400000; }
+function paySlotName(slot) { return slot ? 'Paycheck ' + Math.min(slot, 3) + (slot >= 3 ? ' ★' : '') : 'Paycheck'; }
+// Other household pay that lands from `date` up to (not including) `end`
+function hhIncome(date, active, end) {
   active = active || hhActive();
   if (!active.length) return { total: 0, items: [] };
-  const end = new Date(date.getFullYear(), date.getMonth(), date.getDate() + 14, 12);
   const items = [];
   active.forEach(s => srcPaydays(s, date, end).forEach(d => items.push({ s, d, amt: hhAmt(s, d) })));
   return { total: items.reduce((t, x) => t + x.amt, 0), items };
@@ -2605,7 +2731,31 @@ function hhMethodsHtml(src, io) {
       <div class="setup-grid">${io.field(`ovs.${j}.date`, 'Payday', 'date')}${io.field(`ovs.${j}.amt`, 'Take-home that day', 'number', '0.00')}</div></div>`).join('')}
     <button class="add-btn hh-add" onclick="${io.add('ovs', "{date:'',amt:''}")}">+ Change one payday</button>`;
 }
-function hhMonthly(sources) { return (sources || hhActive()).reduce((t, s) => t + (parseFloat(s.amt) || 0) * (HH_FREQ[s.freq || 'biweekly'] || HH_FREQ.biweekly).perMo, 0); }
+function hhMonthly(sources) { return (sources || hhActive()).reduce((t, s) => t + monthlyOf(s).avg, 0); }
+// One income as a monthly number. typical = a normal month (2 paychecks when paid every 2 weeks, 4 when weekly);
+// avg = the whole year ÷ 12, which spreads the extra paychecks out.
+function monthlyOf(s) {
+  const f = s.freq || 'biweekly', amt = numOrNull(s.amt) || 0, k = x => numOrNull(s[x]) !== null ? numOrNull(s[x]) : amt;
+  if (f === 'weekly')      return { typical: amt * 4, avg: amt * 52 / 12, how: ['4 paychecks', '52 paychecks ÷ 12'] };
+  if (f === 'monthly')     return { typical: amt, avg: amt, how: ['1 paycheck', '1 paycheck'] };
+  if (f === 'semimonthly') return { typical: k('p1') + k('p2'), avg: k('p1') + k('p2'), how: ['2 paychecks', '2 paychecks'] };
+  return { typical: k('p1') + k('p2'), avg: (12 * k('p1') + 12 * k('p2') + 2 * k('p3')) / 12, how: ['2 paychecks', '26 paychecks ÷ 12'] };
+}
+// Your own pay and a household income as they stand today (an active date rule wins over the regular amounts)
+function ruleNow(rules) {
+  const t = ymd(new Date());
+  return (rules || []).filter(r => r.from && t >= r.from && (!r.to || t <= r.to)).sort((a, b) => b.from.localeCompare(a.from))[0] || null;
+}
+function payNow(src) {
+  const r = ruleNow(src.rules), o = { freq: src.freq || 'biweekly', amt: src.amt };
+  ['p1', 'p2', 'p3'].forEach(k => {
+    const v = r ? (numOrNull(r[k]) !== null ? numOrNull(r[k]) : numOrNull(r.all)) : null;
+    o[k] = v !== null ? v : numOrNull(src[k]);
+  });
+  if (r && numOrNull(r.all) !== null) o.amt = numOrNull(r.all);
+  return o;
+}
+function myPaySrc() { return { freq: MY_PAY.freq, amt: defaultPayAmt(), ...getPaySlots(), rules: getPayRules() }; }
 function hhSchedText(s) {
   const f = s.freq || 'biweekly';
   if (f === 'semimonthly') return 'the ' + (parseInt(s.d1) || 1) + ordinal(parseInt(s.d1) || 1) + ' & ' + (parseInt(s.d2) || 15) + ordinal(parseInt(s.d2) || 15);
@@ -2615,29 +2765,111 @@ function hhSchedText(s) {
 
 
 // ══════════════════════════════════════
-// PAY PERIOD ENGINE
-// Period = Friday (payday) through Thursday before next payday
+// ONE-TIME / IRREGULAR INCOME — { id, name, amt, date, endDate, cadence } (same repeat rules as irregular costs)
+// Counts in Expense Planning for the period it lands in. Never part of the Budget.
 // ══════════════════════════════════════
-function getCurrentPeriodIdx() {
-  // Compare by calendar day: pay dates are stored at noon, so use today at noon too —
+let IRR_INCOME = lsJSON('mww_irr_income', null) || [];
+function saveIrrIncome() { localStorage.setItem('mww_irr_income', JSON.stringify(IRR_INCOME)); }
+function onceIncome(start, endEx) {
+  const last = new Date(endEx.getFullYear(), endEx.getMonth(), endEx.getDate() - 1, 12), items = [];
+  IRR_INCOME.forEach(it => irrDates(it, start, last).forEach(d => items.push({ it, d, amt: it.amt })));
+  return { total: items.reduce((t, x) => t + x.amt, 0), items };
+}
+
+// ══════════════════════════════════════
+// PLAN PERIODS — what one period covers on Expense Planning (and Home)
+//   paycheck    → your payday to the day before the next one (the original way)
+//   monthly     → the 1st to the end of the month
+//   semimonthly → 1st–14th, then 15th–end of month
+//   household   → one household income's paydays
+// Bills and every paycheck land in the period their date falls in. Each way keeps its own saved
+// periods (checkmarks, balance, adjustments) under its own key, so switching back loses nothing.
+// ══════════════════════════════════════
+const PLAN_PREFIX = { paycheck: 'mww_period_', monthly: 'mww_period_m_', semimonthly: 'mww_period_s_', household: 'mww_period_h_' };
+function planHasSchedule(s) { return (s.freq === 'semimonthly' || s.freq === 'monthly') || !!s.anchor; }
+function planDatesFor(basis, payDates, src) {
+  if (basis === 'paycheck') return payDates;
+  const now = new Date(), from = new Date(now.getFullYear(), now.getMonth() - 13, 1, 12), to = new Date(now.getFullYear(), now.getMonth() + 14, 1, 12);
+  if (basis === 'household') {
+    const seen = new Set();
+    return srcPaydays(src, from, to).sort((a, b) => a - b).filter(d => !seen.has(ymd(d)) && seen.add(ymd(d)));
+  }
+  const out = [];
+  for (let m = from; m < to; m = new Date(m.getFullYear(), m.getMonth() + 1, 1, 12)) {
+    out.push(m);
+    if (basis === 'semimonthly') out.push(new Date(m.getFullYear(), m.getMonth(), 15, 12));
+  }
+  return out;
+}
+function buildPlan() {
+  const p = lsJSON('mww_plan_basis', null) || {};
+  let basis = PLAN_PREFIX[p.basis] ? p.basis : 'paycheck', src = null;
+  if (basis === 'household') {
+    src = hhActive().find(x => x.id === p.src) || null;
+    if (!src || !planHasSchedule(src)) { basis = 'paycheck'; src = null; }   // that income is gone or off: back to your paydays
+  }
+  return { basis, src, prefix: PLAN_PREFIX[basis] + (src ? src.id + '_' : ''), dates: planDatesFor(basis, PAY_DATES, src) };
+}
+let PLAN = buildPlan();
+function planName(basis, src) {
+  return basis === 'monthly' ? 'month' : basis === 'semimonthly' ? 'half month' : basis === 'household' ? (src && src.name ? src.name + '’s paychecks' : 'second paycheck') : 'paycheck';
+}
+function planWords() {
+  return PLAN.basis === 'monthly'  ? { cur: 'This Month',    next: 'Next Month',    two: 'Two Months Out',    one: 'this month' }
+       : PLAN.basis === 'paycheck' ? { cur: 'This Paycheck', next: 'Next Paycheck', two: 'Two Paychecks Out', one: 'this pay period' }
+       :                             { cur: 'This Period',   next: 'Next Period',   two: 'Two Periods Out',   one: 'this period' };
+}
+function dayBefore(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() - 1, 12); }
+function periodRange(a, b) {   // "Jan 1 – Jan 31"
+  const o = { month: 'short', day: 'numeric' };
+  return a.toLocaleDateString('en-US', o) + ' – ' + dayBefore(b).toLocaleDateString('en-US', o);
+}
+function idxIn(dates) {
+  // Compare by calendar day: dates are stored at noon, so use today at noon too —
   // otherwise payday mornings still count as the old period.
   const d = new Date(), now = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12);
-  for (let i = 0; i < PAY_DATES.length - 1; i++) {
-    const start = PAY_DATES[i];
-    const end   = new Date(PAY_DATES[i+1].getTime() - 86400000); // Thursday before next payday
-    if (now >= start && now <= end) return i;
-  }
-  // fallback to most recent
-  for (let i = PAY_DATES.length - 2; i >= 0; i--) {
-    if (now >= PAY_DATES[i]) return i;
-  }
+  for (let i = dates.length - 2; i >= 0; i--) if (now >= dates[i]) return i;
   return 0;
+}
+function getCurrentPeriodIdx() { return idxIn(PLAN.dates); }
+
+// Every paycheck and one-time income dated in [start, endEx)
+function planIncome(start, endEx) {
+  const hh = getHousehold(), items = [];
+  srcPaydays(MY_PAY, start, endEx).forEach(d => {
+    const i = payInfo(d);
+    items.push({ key: 'me@' + ymd(d), kind: 'me', d, amt: i.amt, name: hh.on && hh.me ? hh.me : 'Your paycheck', sub: paySlotName(i.slot) });
+  });
+  hhActive().forEach(s => srcPaydays(s, start, endEx).forEach(d =>
+    items.push({ key: s.id + '@' + ymd(d), kind: 'hh', d, amt: hhAmt(s, d), name: s.name || 'Household income', sub: HH_FREQ[s.freq || 'biweekly'].lbl })));
+  onceIncome(start, endEx).items.forEach(x =>
+    items.push({ key: x.it.id + '@' + ymd(x.d), kind: 'once', id: x.it.id, d: x.d, amt: x.amt, name: x.it.name, sub: irrCadenceLabel(x.it.cadence) }));
+  const list = items.filter(x => x.amt).sort((a, b) => a.d - b.d);
+  return { total: list.reduce((t, x) => t + x.amt, 0), items: list };
+}
+// Is this income already inside the bank balance you entered? By default: yes if it landed on or before
+// the day you set the balance. Tapping the row on Plan overrides that.
+function incomeIn(x) { return incomeGot[x.key] !== undefined ? incomeGot[x.key] : !!balanceDate && ymd(x.d) <= balanceDate; }
+
+// The three standings, used by Plan, Home and the Report Card
+function planCalc() {
+  const idx = currentPeriodIdx, [p0, p1, p2, p3] = [0, 1, 2, 3].map(n => PLAN.dates[idx + n]);
+  const none = { total: 0, items: [] };
+  const cur = getBillsForPeriod(p0, p1), nextBills = p1 && p2 ? getBillsForPeriod(p1, p2) : [], twoBills = p2 && p3 ? getBillsForPeriod(p2, p3) : [];
+  const inc0 = planIncome(p0, p1), inc1 = p1 && p2 ? planIncome(p1, p2) : none, inc2 = p2 && p3 ? planIncome(p2, p3) : none;
+  const toCome = bankBalance !== null ? inc0.items.filter(x => !incomeIn(x)).reduce((t, x) => t + x.amt, 0) : 0;
+  const base = bankBalance !== null ? bankBalance + toCome : inc0.total;   // no balance yet: all of this period's income
+  const adj = adjTotal(), unpaid = cur.filter(b => !billsPaid[b.id]).reduce((s, b) => s + b.amt, 0);
+  const current = base + adj - unpaid;
+  const next = current + inc1.total - totalBills(nextBills) + shortAdjTotal();
+  const two  = next + inc2.total - totalBills(twoBills) + longAdjTotal();
+  return { p0, p1, p2, p3, cur, nextBills, twoBills, inc0, inc1, inc2, toCome, base, adj, unpaid, current, next, two };
 }
 
 // Get bills that fall within a pay period defined by two pay dates
 function getBillsForPeriod(paydayDate, nextPaydayDate) {
   const start = paydayDate;
-  const end   = new Date(nextPaydayDate.getTime() - 86400000); // day before next payday
+  const end   = dayBefore(nextPaydayDate);
   const startDay = start.getDate();
   const endDay   = end.getDate();
   const startMonth = start.getMonth();
@@ -2670,6 +2902,8 @@ let billsPaid = {};      // { billId: true }
 let extraItems = [];
 let shortAdjs  = [];
 let longAdjs   = [];
+let balanceDate = null;  // the day the bank balance was entered
+let incomeGot  = {};     // { incomeKey: true|false } — taps on Plan › Income
 let extraEditIdx = null;
 let selType = 'income', selSign = 1;
 let activePreset = null, pSelSign = -1;
@@ -2699,7 +2933,7 @@ buildPresetCfg();
 // ══════════════════════════════════════
 // LOAD / SAVE localStorage
 // ══════════════════════════════════════
-function periodKey(idx) { return 'mww_period_' + ymd(PAY_DATES[idx]); }
+function periodKey(idx) { return PLAN.prefix + ymd(PLAN.dates[idx]); }
 
 // One-time move from old index keys (mww_period_5) to date keys (mww_period_2026-05-01)
 function migratePeriodKeys() {
@@ -2716,21 +2950,22 @@ function migratePeriodKeys() {
 }
 
 function readPeriod(idx) {
-  if (idx < 0 || !PAY_DATES[idx]) return null;
+  if (idx < 0 || !PLAN.dates[idx]) return null;
   const raw = localStorage.getItem(periodKey(idx));
   return raw ? JSON.parse(raw) : null;
 }
 
 let LOADED_PERIOD = null;   // the period whose data is in memory right now
 function saveState() {
-  localStorage.setItem(periodKey(LOADED_PERIOD !== null ? LOADED_PERIOD : currentPeriodIdx), JSON.stringify({ billsPaid, extraItems, presets, presetSigns, bankBalance, shortAdjs, longAdjs }));
+  localStorage.setItem(periodKey(LOADED_PERIOD !== null ? LOADED_PERIOD : currentPeriodIdx), JSON.stringify({ billsPaid, extraItems, presets, presetSigns, bankBalance, balanceDate, incomeGot, shortAdjs, longAdjs }));
 }
 
 function loadState() {
   const idx     = currentPeriodIdx;
   LOADED_PERIOD = idx;
-  const thisKey = ymd(PAY_DATES[idx]);
+  const thisKey = ymd(PLAN.dates[idx]);
   const d       = readPeriod(idx);
+  let saveAfterLoad = false;
 
   if (d) {
     // Data exists for this period — just load it
@@ -2739,8 +2974,17 @@ function loadState() {
     bankBalance = d.bankBalance !== undefined ? d.bankBalance : null;
     shortAdjs   = d.shortAdjs   || [];
     longAdjs    = d.longAdjs    || [];
+    balanceDate = d.balanceDate || null;
+    incomeGot   = d.incomeGot   || {};
+    if (bankBalance !== null && !balanceDate) {
+      // Saved before the balance kept its date: the balance stays the whole story for this period
+      balanceDate = ymd(new Date());
+      planIncome(PLAN.dates[idx], PLAN.dates[idx + 1]).items.forEach(x => { if (x.kind !== 'once' && ymd(x.d) > balanceDate) incomeGot[x.key] = true; });
+      saveAfterLoad = true;
+    }
     Object.assign(presets,     d.presets     || {});
     Object.assign(presetSigns, d.presetSigns || {});
+    if (saveAfterLoad) saveState();
   } else {
     // No data for this period yet — new period (or first ever load)
     const last       = localStorage.getItem('mww_last_period');
@@ -2749,14 +2993,16 @@ function loadState() {
     billsPaid   = {};
     extraItems  = [];
     bankBalance = null;
+    balanceDate = null;
+    incomeGot   = {};
     shortAdjs   = [];
     longAdjs    = [];
     Object.keys(presets).forEach(k => { presets[k] = 0; presetSigns[k] = presetCfg[k] ? presetCfg[k].defaultSign : 1; });
 
     // Carry planned adjustments forward:
-    //   last period's Short Term → this period's Adjustments
-    //   last period's Long Term  → this period's Short Term
-    // If the app wasn't opened last period, two-periods-ago Long Term → Adjustments
+    //   last period's Next    → this period's Adjustments
+    //   last period's Two Out → this period's Next
+    // If the app wasn't opened last period, two-periods-ago Two Out → Adjustments
     const toExtra = arr => (arr || []).map(a => ({ label: a.label, type: 'adjust', signed: a.signed, carried: true }));
     const prev1 = readPeriod(idx - 1);
     const prev2 = readPeriod(idx - 2);
@@ -2770,12 +3016,83 @@ function loadState() {
 
     if (rolledOver) {
       const n = extraItems.length;
-      showToast('New pay period started' + (n ? ' · ' + n + ' planned carried in' : ''));
+      showToast('New ' + (PLAN.basis === 'monthly' ? 'month' : 'period') + ' started' + (n ? ' · ' + n + ' planned carried in' : ''));
     }
   }
 
   // Always record current period as last known
   localStorage.setItem('mww_last_period', thisKey);
+}
+
+// ── Changing what a period is ──
+// The day a bill falls on inside the period that starts on `start`
+function billDate(b, start) {
+  if (b.when) return b.when;
+  const d = new Date(start.getFullYear(), start.getMonth(), b.dueDay, 12);
+  return d < start ? new Date(start.getFullYear(), start.getMonth() + 1, b.dueDay, 12) : d;
+}
+// Rebuild the periods after the basis (or the income it follows) changes. What you already did comes along:
+// checkmarks by due date, the bank balance, adjustments and received income.
+function rebuildPlan() {
+  const old = PLAN, oldKey = LOADED_PERIOD !== null ? periodKey(LOADED_PERIOD) : null;
+  if (LOADED_PERIOD !== null) saveState();
+  const fresh = buildPlan(), idx = idxIn(fresh.dates);
+  const rec = key => lsJSON(key, null);
+  const wasPaid = (b, d) => {
+    for (let k = old.dates.length - 2; k >= 0; k--) if (d >= old.dates[k]) {
+      const r = d < old.dates[k + 1] ? rec(old.prefix + ymd(old.dates[k])) : null;
+      return r ? !!(r.billsPaid || {})[b.id] : null;
+    }
+    return null;
+  };
+  const key = fresh.prefix + ymd(fresh.dates[idx]);
+  PLAN = fresh;
+  if (key !== oldKey) {
+    [idx - 1, idx].forEach(i => {
+      if (i < 0) return;
+      const k = fresh.prefix + ymd(fresh.dates[i]), had = rec(k), paid = { ...((had || {}).billsPaid || {}) };
+      let any = false;
+      getBillsForPeriod(fresh.dates[i], fresh.dates[i + 1]).forEach(b => {
+        const w = wasPaid(b, billDate(b, fresh.dates[i]));
+        if (w !== null) { any = true; if (w) paid[b.id] = true; else delete paid[b.id]; }
+      });
+      if (i < idx) { if (any) localStorage.setItem(k, JSON.stringify({ ...(had || {}), billsPaid: paid })); }
+      else localStorage.setItem(k, JSON.stringify({ billsPaid: paid, extraItems, presets, presetSigns, bankBalance, balanceDate, incomeGot, shortAdjs, longAdjs }));
+    });
+    loadState();
+  } else LOADED_PERIOD = idx;
+}
+function renderPlanAll() { renderExpensePage(); renderPresetRows(); renderExtras(); renderPeriodAdjs(); renderHome(); }
+
+// "How do you plan?" — shared by the Plan page, Settings and the questionnaire
+function planOptions(payDates, sources, freq) {
+  const ex = (b, s) => { const ds = planDatesFor(b, payDates, s), i = idxIn(ds); return ds[i + 1] ? periodRange(ds[i], ds[i + 1]) : ''; };
+  const out = [
+    { basis: 'monthly',     src: '', t: 'Monthly',   s: 'The 1st to the end of the month. The simplest view, and it doesn’t matter how often anyone is paid.', now: ex('monthly') },
+    { basis: 'semimonthly', src: '', t: 'Bi-Weekly', s: 'The 1st–14th, then the 15th to the end of the month. Same dates every month.', now: ex('semimonthly') },
+    { basis: 'paycheck',    src: '', t: (freq === 'biweekly' ? 'Paycheck Bi-Weekly' : 'Paycheck') + ' · you', s: 'Starts over on each of your paydays. Good when each paycheck has to last until the next one.', now: payDates.length ? ex('paycheck') : '' },
+  ];
+  sources.forEach(x => out.push({ basis: 'household', src: x.id, t: (x.freq && x.freq !== 'biweekly' ? 'Paycheck · ' : 'Paycheck Bi-Weekly · ') + (x.name || 'second income'),
+    s: 'Starts over on each of ' + (x.name ? x.name + '’s' : 'the second income’s') + ' paydays instead of yours.', now: planHasSchedule(x) ? ex('household', x) : '', off: !planHasSchedule(x) }));
+  return out;
+}
+function planOptsHtml(opts, cur, js) {
+  return opts.map(o => `<div class="plan-opt${o.basis === cur.basis && (o.src || '') === (cur.src || '') ? ' on' : ''}${o.off ? ' off' : ''}" onclick="${js(o)}">
+      <div class="po-dot"></div><div style="min-width:0;"><div class="po-t">${esc(o.t)}</div><div class="po-s">${esc(o.s)}</div>${o.now ? `<div class="po-n">Right now: ${o.now}</div>` : ''}</div></div>`).join('');
+}
+function openPlanBasis() {
+  const hh = hhActive();
+  document.getElementById('planBasisBody').innerHTML = `
+    <div class="pe-h" style="font-size:11px;margin:0 0 12px;">Pick what one period covers. Every paycheck still shows up on its real date, and your checkmarks, balance and adjustments come with you when you switch.</div>
+    ${planOptsHtml(planOptions(PAY_DATES, hh, MY_PAY.freq), { basis: PLAN.basis, src: PLAN.src ? PLAN.src.id : '' }, o => o.off ? "showToast('Add a payday for this income first')" : `setPlanBasis('${o.basis}','${o.src}')`)}
+    ${hh.length ? '' : '<div class="pe-h" style="margin:10px 2px 0;">Want to follow a second income’s paydays? Add it under Paycheck Schedule › Edit pay › Household, and it shows up here.</div>'}`;
+  openSheetEl('sheetPlanBasis');
+}
+function setPlanBasis(basis, src) {
+  localStorage.setItem('mww_plan_basis', JSON.stringify({ basis, src: src || '' }));
+  rebuildPlan(); renderPlanAll(); closeSheet();
+  if (document.getElementById('page-settings').classList.contains('active')) applySettingsUI();
+  showToast('Planning by ' + planName(PLAN.basis, PLAN.src));
 }
 
 // ══════════════════════════════════════
@@ -2802,100 +3119,164 @@ function fmtD(n) {
 // RENDER EXPENSE PAGE
 // ══════════════════════════════════════
 function renderExpensePage() {
-  const idx  = currentPeriodIdx;
-  const p0   = PAY_DATES[idx];
-  const p1   = PAY_DATES[idx+1];
-  const p2   = PAY_DATES[idx+2];
-  const p3   = PAY_DATES[idx+3];
-
-  const currentBills = getBillsForPeriod(p0, p1);
-  const shortBills   = p1 && p2 ? getBillsForPeriod(p1, p2) : [];
-  const longBills    = p2 && p3 ? getBillsForPeriod(p2, p3) : [];
-
-  const shortExp = totalBills(shortBills);
-  const longExp  = totalBills(longBills);
+  const c = planCalc(), { p0, p1, p2, cur: currentBills, nextBills, twoBills, adj } = c;
+  const $ = id => document.getElementById(id);
 
   // Header
   const opts          = {month:'short', day:'numeric'};
   const now           = new Date();
-  const periodEndDate = new Date(p1.getTime() - 86400000); // last day of period (day before payday)
-  const periodStart   = p0.toLocaleDateString('en-US', opts);
-  const periodEndStr  = periodEndDate.toLocaleDateString('en-US', opts);
-
+  const periodEndDate = dayBefore(p1); // last day of the period
   const y0 = p0.getFullYear(), y1 = periodEndDate.getFullYear();
-  document.getElementById('periodLabel').textContent = y0 === y1
-    ? periodStart + ' – ' + periodEndStr
-    : periodStart + ', ' + y0 + ' – ' + periodEndStr + ', ' + y1;
+  $('periodLabel').textContent = y0 === y1 ? periodRange(p0, p1)
+    : p0.toLocaleDateString('en-US', opts) + ', ' + y0 + ' – ' + periodEndDate.toLocaleDateString('en-US', opts) + ', ' + y1;
+  $('planByLbl').textContent = planName(PLAN.basis, PLAN.src);
+  const w = planWords();
+  $('secLblCur').textContent = w.cur; $('secLblNext').textContent = w.next; $('secLblTwo').textContent = w.two;
 
-  // Period progress — how far through the 14-day period we are
-  const totalDays = Math.round((periodEndDate - p0) / 86400000) + 1; // e.g. 14
-  const dayNum    = Math.max(1, Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12) - p0) / 86400000) + 1);   // whole days (pay dates are at noon)
+  // Period progress — how far through the period we are
+  const totalDays = Math.round((periodEndDate - p0) / 86400000) + 1;
+  const dayNum    = Math.max(1, Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12) - p0) / 86400000) + 1);   // whole days (dates are at noon)
   const pct       = Math.min(100, Math.max(0, ((dayNum - 1) / totalDays) * 100));
-  document.getElementById('dayBadge').textContent = 'Day ' + Math.min(dayNum, totalDays) + ' of ' + totalDays;
-  document.getElementById('progFill').style.width = pct + '%';
+  $('dayBadge').textContent = 'Day ' + Math.min(dayNum, totalDays) + ' of ' + totalDays;
+  $('progFill').style.width = pct + '%';
 
-  // ── STANDINGS ──
-  // Current = Bank Balance + adj (pos income, neg debts) - unpaid bills this period
-  // Short   = Current + Paycheck - short term bills
-  // Long    = Short   + Paycheck - long term bills
-
-  const adj          = adjTotal();
-  const unpaidAmt    = currentBills.filter(b => !billsPaid[b.id]).reduce((s,b) => s+b.amt, 0);
-  const paidAmt      = currentBills.filter(b =>  billsPaid[b.id]).reduce((s,b) => s+b.amt, 0);
-
-  // Paycheck amounts follow the Paycheck Schedule (overrides, date rules, Paycheck 1 / 2)
-  const pay0 = payFor(p0), pay1 = payFor(p1), pay2 = payFor(p2);
-
-  // Base for current — bank balance if set, otherwise this period's paycheck
-  const base         = bankBalance !== null ? bankBalance : pay0;
-
-  // Current standing = base + adjustments - unpaid bills remaining this period
-  const currentSt    = base + adj - unpaidAmt;
-  const shortSt      = currentSt + pay1 - shortExp + shortAdjTotal();
-  const longSt       = shortSt   + pay2 - longExp  + longAdjTotal();
-
-  // Subtotals for card display
-  const currentIn    = base + Math.max(0, adj);   // base + any positive adjustments
-  const currentOut   = unpaidAmt + Math.max(0, -adj); // unpaid bills + negative adjustments
-
-  document.getElementById('stCurrent').textContent     = fmt(currentSt);
-  document.getElementById('stShort').textContent       = fmt(shortSt);
-  document.getElementById('stLong').textContent        = fmt(longSt);
-  document.getElementById('cardCurrent').className     = 'st ' + colorCls(currentSt) + ' tappable';
-  document.getElementById('cardShort').className       = 'st ' + colorCls(shortSt);
-  document.getElementById('cardLong').className        = 'st ' + colorCls(longSt);
-  document.getElementById('detCurrentIn').textContent  = fmt(currentIn);
-  document.getElementById('detCurrentOut').textContent = fmt(currentOut);
-  document.getElementById('detShortIn').textContent    = fmt(pay1);
-  document.getElementById('detShortOut').textContent   = fmt(shortExp);
-  document.getElementById('detLongIn').textContent     = fmt(pay2);
-  document.getElementById('detLongOut').textContent    = fmt(longExp);
+  // ── STANDINGS (math in planCalc) ──
+  // Current = bank balance + pay still to come (or all of this period's income if no balance) + adjustments − unpaid bills
+  // Next    = Current + next period's income − its bills + its adjustments
+  // Two Out = Next    + the following period's income − its bills + its adjustments
+  const currentIn  = c.base + Math.max(0, adj);
+  const currentOut = c.unpaid + Math.max(0, -adj);
+  $('stCurrent').textContent     = fmt(c.current);
+  $('stShort').textContent       = fmt(c.next);
+  $('stLong').textContent        = fmt(c.two);
+  $('cardCurrent').className     = 'st ' + colorCls(c.current) + ' tappable';
+  $('cardShort').className       = 'st ' + colorCls(c.next);
+  $('cardLong').className        = 'st ' + colorCls(c.two);
+  $('detCurrentIn').textContent  = fmt(currentIn);
+  $('detCurrentOut').textContent = fmt(currentOut);
+  $('detShortIn').textContent    = fmt(c.inc1.total);
+  $('detShortOut').textContent   = fmt(totalBills(nextBills));
+  $('detLongIn').textContent     = fmt(c.inc2.total);
+  $('detLongOut').textContent    = fmt(totalBills(twoBills));
 
   // Balance badge
-  const badge = document.getElementById('balanceBadge');
-  if (bankBalance !== null) {
-    badge.textContent = 'balance: ' + fmtD(bankBalance);
-    badge.style.color = 'color-mix(in srgb, var(--green) 75%, var(--sub))';
-  } else {
-    badge.textContent = '';
-    badge.style.color = 'var(--sub2)';
-  }
+  const badge = $('balanceBadge');
+  badge.textContent = bankBalance !== null ? 'balance: ' + fmtD(bankBalance) : '';
+  badge.style.color = bankBalance !== null ? 'color-mix(in srgb, var(--green) 75%, var(--sub))' : 'var(--sub2)';
 
   // Net adjustments footer
-  const netEl = document.getElementById('adjNet');
+  const netEl = $('adjNet');
   if (netEl) {
     netEl.textContent = (adj > 0 ? '+' : '') + fmtD(adj);
     netEl.style.color = adj > 0 ? 'var(--green)' : adj < 0 ? 'var(--red)' : 'var(--sub)';
   }
 
-  // Bills this period / short / long
-  renderPlanBills(document.getElementById('billsCurrentBody'), currentBills, true, p0);
+  // Income, then bills for this period / next / two out
+  renderPlanIncome(c);
+  renderPlanBills($('billsCurrentBody'), currentBills, true, p0);
   const paidN = currentBills.filter(b => billsPaid[b.id]).length;
-  document.getElementById('paidCount').textContent = paidN + ' / ' + currentBills.length + ' paid';
-  document.getElementById('shortLabel').textContent = p1 ? p1.toLocaleDateString('en-US',opts) + ' period' : 'Next period';
-  document.getElementById('longLabel').textContent = p2 ? p2.toLocaleDateString('en-US',opts) + ' period' : 'Period after next';
-  renderPlanBills(document.getElementById('billsShortBody'), shortBills, false, p1);
-  renderPlanBills(document.getElementById('billsLongBody'),  longBills,  false, p2);
+  $('paidCount').textContent = paidN + ' / ' + currentBills.length + ' paid';
+  const lbl = (a, b) => PLAN.basis === 'monthly' ? a.toLocaleDateString('en-US', { month:'long' }) : PLAN.basis === 'semimonthly' ? periodRange(a, b) : a.toLocaleDateString('en-US', opts) + ' period';
+  $('shortLabel').textContent = p1 && p2 ? lbl(p1, p2) : 'Next period';
+  $('longLabel').textContent  = p2 && c.p3 ? lbl(p2, c.p3) : 'Period after next';
+  renderPlanBills($('billsShortBody'), nextBills, false, p1);
+  renderPlanBills($('billsLongBody'),  twoBills,  false, p2);
+}
+
+// Income landing in this period. With a bank balance set, each row says whether it's already in that balance (tap to change).
+function renderPlanIncome(c) {
+  const body = document.getElementById('incomeCurrentBody'), items = c.inc0.items, bal = bankBalance !== null;
+  document.getElementById('incomeCurrentTotal').textContent = fmtD(c.inc0.total);
+  body.innerHTML = '';
+  if (!items.length) body.innerHTML = '<div class="ctbl-empty">No income lands in this period</div>';
+  else {
+    const { tbl, rows } = makeTable((bal ? '20px ' : '') + '46px minmax(0,1fr) 92px', [...(bal ? [{t:''}] : []), {t:'Date'}, {t:'From'}, {t:'Amount', r:1}]);
+    items.forEach(x => {
+      const got = bal && incomeIn(x), el = document.createElement('div');
+      el.className = 'ctbl-row' + (got ? ' paid in-bal' : '') + (bal || x.kind === 'once' ? '' : ' static');
+      el.style.setProperty('--cat', x.kind === 'once' ? 'var(--teal)' : x.kind === 'hh' ? 'var(--blue)' : 'var(--green)');
+      if (bal) el.onclick = () => toggleIncomeGot(x.key, got);
+      else if (x.kind === 'once') el.onclick = () => openIncomeEdit(x.id);
+      el.innerHTML = `
+        ${bal ? '<div class="ctbl-chk"><div class="chk"><svg width="9" height="7" viewBox="0 0 10 8" fill="none"><path d="M1 4l2.8 2.8L9 1" stroke="#0a0a0a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>' : ''}
+        <div class="ctbl-date"><span class="ctbl-day" style="font-size:12px;">${(x.d.getMonth() + 1) + '/' + x.d.getDate()}</span></div>
+        <div style="min-width:0;"><div class="ctbl-name">${esc(x.name)}</div><div class="ctbl-co">${bal ? (got ? 'In your balance' : 'Still to come') : esc(x.sub)}</div></div>
+        <div class="r ctbl-amt" style="color:var(--green);">${fmtD(x.amt)}</div>`;
+      rows.appendChild(el);
+    });
+    const left = bal ? c.toCome : c.inc0.total;
+    tableFoot(tbl, bal ? 'Still to come, added to Current' : 'Counted in Current', (left ? '+' : '') + fmtD(left), bal ? 3 : 2);
+    body.appendChild(tbl);
+  }
+  const line = (id, inc) => {
+    document.getElementById(id).innerHTML = inc.items.length
+      ? `<span class="il-t">+${fmt(inc.total)} in</span>${inc.items.map(x => `<span class="il-i">${fmtMD(x.d)} ${esc(x.kind === 'me' ? (getHousehold().on && getHousehold().me ? x.name : x.sub) : x.name)}${inc.items.length > 1 ? ' ' + fmt(x.amt) : ''}</span>`).join('')}`
+      : '<span class="il-i">No income lands in this period</span>';
+  };
+  line('incomeShortLine', c.inc1); line('incomeLongLine', c.inc2);
+}
+function toggleIncomeGot(key, got) {
+  incomeGot[key] = !got;
+  saveState(); renderExpensePage();
+  showToast(got ? 'Still to come' : '✓ Already in your balance');
+}
+
+// ── One-time / irregular income: list and editor ──
+let incomeEditId = null, incomeCadence = '', incomeFromList = false;
+function openIncomeList() {
+  const today = new Date(), t0 = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 12);
+  const list = IRR_INCOME.map(it => ({ it, next: irrNext(it, t0) }))
+    .sort((a, b) => (a.next ? 0 : 1) - (b.next ? 0 : 1) || (a.next && b.next ? a.next - b.next : (b.it.date || '').localeCompare(a.it.date || '')));
+  document.getElementById('incomeListBody').innerHTML = `
+    <div class="pe-h" style="font-size:11px;margin:0 0 12px;">Income that isn't a regular paycheck. Each one is added to the Expense Planning period it lands in. Your Budget doesn't change.</div>
+    ${list.length ? `<div class="ctbl" style="--cols:52px minmax(0,1fr) 92px;margin-bottom:14px;"><div class="ctbl-head"><div>Next</div><div>Income</div><div class="r">Amount</div></div>
+      <div class="ctbl-rows">${list.map(({ it, next }) => `<div class="ctbl-row${next ? '' : ' past'}" style="--cat:var(--teal);" onclick="openIncomeEdit('${it.id}', true)">
+        <div class="ctbl-date"><span class="ctbl-day" style="font-size:12px;">${next ? (next.getMonth() + 1) + '/' + next.getDate() : 'done'}</span></div>
+        <div style="min-width:0;"><div class="ctbl-name">${esc(it.name)}</div><div class="ctbl-co">${esc(irrCadenceLabel(it.cadence) + (it.cadence ? ' from ' : ' · ') + fmtShortDate(parseYmd(it.date)) + (it.endDate ? ' until ' + fmtShortDate(parseYmd(it.endDate)) : ''))}</div></div>
+        <div class="r ctbl-amt" style="color:var(--green);">${fmtD(it.amt)}</div></div>`).join('')}</div></div>` : '<div class="ctbl-empty" style="padding:6px 0 18px;">Nothing added yet</div>'}`;
+  openSheetEl('sheetIncomeList');
+}
+function openIncomeEdit(id, fromList) {
+  const it = id ? IRR_INCOME.find(x => x.id === id) : null;
+  incomeEditId = it ? it.id : null; incomeFromList = !!fromList;
+  document.getElementById('incomeSheetTitle').textContent = it ? 'Edit Income' : 'Add Income';
+  document.getElementById('incomeDeleteBtn').classList.toggle('vis', !!it);
+  document.getElementById('incName').value = it ? it.name : '';
+  document.getElementById('incAmt').value  = it ? it.amt.toFixed(2) : '';
+  document.getElementById('incDate').value = it ? it.date : '';
+  document.getElementById('incEnd').value  = it ? (it.endDate || '') : '';
+  setIncomeCadence(it ? (it.cadence || '') : '');
+  openSheetEl('sheetIncome');
+}
+function setIncomeCadence(c) {
+  incomeCadence = c;
+  document.getElementById('incCadenceBtns').innerHTML = IRR_CADENCE.map(([v, t]) =>
+    `<button class="t-btn${v === c ? ' si' : ''}" style="flex:1 1 28%;min-width:80px;" onclick='setIncomeCadence(${JSON.stringify(v)})'>${t}</button>`).join('');
+  document.getElementById('incDateLbl').textContent = c ? 'First date' : 'Date';
+  document.getElementById('incEndWrap').style.display = c ? '' : 'none';
+}
+function afterIncomeChange(msg) {
+  saveIrrIncome(); renderExpensePage(); renderHome();
+  const sched = document.getElementById('page-schedule').classList.contains('active');
+  if (sched) renderSchedule();
+  if (incomeFromList) openIncomeList(); else closeSheet();
+  showToast(msg);
+}
+function saveIncome() {
+  const name = document.getElementById('incName').value.trim(), amt = parseFloat(document.getElementById('incAmt').value);
+  const date = document.getElementById('incDate').value, endDate = incomeCadence ? document.getElementById('incEnd').value : '';
+  if (!name)            { showToast('Enter a name'); return; }
+  if (!date)            { showToast('Pick a date'); return; }
+  if (!amt || amt <= 0) { showToast('Enter an amount'); return; }
+  if (endDate && endDate < date) { showToast('The end date is before the start'); return; }
+  const rec = { name, amt, date, endDate, cadence: incomeCadence }, ex = incomeEditId && IRR_INCOME.find(x => x.id === incomeEditId);
+  if (ex) Object.assign(ex, rec); else IRR_INCOME.push({ id: 'n' + Date.now(), ...rec });
+  afterIncomeChange(ex ? 'Income updated' : 'Income added');
+}
+function deleteIncome() {
+  if (!incomeEditId) return;
+  IRR_INCOME = IRR_INCOME.filter(x => x.id !== incomeEditId);
+  afterIncomeChange('Income deleted');
 }
 
 // Order bills by their real calendar date inside a pay period:
@@ -2981,6 +3362,8 @@ function confirmResetPeriod() {
   billsPaid   = {};
   extraItems  = [];
   bankBalance = null;
+  balanceDate = null;
+  incomeGot   = {};
   shortAdjs   = [];
   longAdjs    = [];
   Object.keys(presets).forEach(k => { presets[k] = 0; presetSigns[k] = presetCfg[k] ? presetCfg[k].defaultSign : 1; });
@@ -3203,8 +3586,15 @@ function renderSchedule() {
   const locks      = lsJSON('mww_pay_locks', {});
   const defaultPay = ctx.def;
 
+  const mt = myPayText();
+  document.getElementById('schedSubtitle').textContent = /^the /.test(mt) ? 'Paid on ' + mt : mt.charAt(0).toUpperCase() + mt.slice(1);
   renderPayPlan(ctx);
   const hhAct = hhActive();
+  const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12);
+  const ups = IRR_INCOME.map(it => ({ it, d: irrNext(it, t0) })).filter(x => x.d).sort((a, b) => a.d - b.d);
+  document.getElementById('incRow').innerHTML = `<div style="min-width:0;"><div class="ir-t">One-time & irregular income</div>
+      <div class="ir-s xs">${ups.length ? 'Next: ' + esc(ups[0].it.name) + ' ' + fmt(ups[0].it.amt) + ' · ' + fmtMD(ups[0].d) + (ups.length > 1 ? ' · +' + (ups.length - 1) + ' more' : '') : 'Bonus, refund, quarterly payout'}</div></div>
+    <span class="pp-edit">${ups.length || IRR_INCOME.length ? 'View' : 'Add'} ›</span>`;
 
   const opts = {month:'short', day:'numeric'};
   const M = 'font-family:var(--mono);font-size:12px;';
@@ -3230,12 +3620,13 @@ function renderSchedule() {
     const dateKey   = ymd(date);
     const info      = payInfo(date, ctx);
     const isExtra   = info.slot >= 3;
-    const hh        = hhIncome(date, hhAct);
-    const pay       = info.amt + hh.total;
+    const hh        = hhIncome(date, hhAct, next);
+    const once      = onceIncome(date, next);
+    const pay       = info.amt + hh.total + once.total;
     const standing  = pay - owed;
     const stColor   = standing > 500 ? 'var(--green)' : standing > 0 ? 'var(--yellow)' : 'var(--red)';
     // Every row shows which paycheck of the month it is; P3 is the extra one (~2× a year)
-    const srcTag    = `<span class="pay-src p${Math.min(info.slot, 3)}">P${Math.min(info.slot, 3)}${isExtra ? ' ★' : ''}</span>`
+    const srcTag    = (info.slot ? `<span class="pay-src p${Math.min(info.slot, 3)}">P${Math.min(info.slot, 3)}${isExtra ? ' ★' : ''}</span>` : '')
                     + (info.src === 'rule' ? '<span class="pay-src rule">RULE</span>' : '');
 
     const el = document.createElement('div');
@@ -3247,7 +3638,7 @@ function renderSchedule() {
       <div style="${M}white-space:nowrap;color:var(--text);overflow:hidden;">
         ${date.toLocaleDateString('en-US', opts)}${isCurrent ? '<span class="pay-badge" style="margin-left:6px;">NOW</span>' : ''}${srcTag}${info.src === 'override' ? '<span style="font-size:9px;color:var(--yellow);margin-left:4px;">●</span>' : ''}${locks[dateKey] ? '<span style="font-size:10px;margin-left:3px;color:var(--sub);">' + MWW_ICON('lock') + '</span>' : ''}
       </div>
-      <div class="r" style="${M}color:var(--green);">+${fmt(pay)}${hh.total ? `<div style="font-size:8px;color:var(--sub);margin-top:2px;white-space:nowrap;" title="${esc(hh.items.map(x => (x.s.name || 'Income') + ' ' + fmtShortDate(x.d)).join(', '))}">+${fmt(hh.total)} other</div>` : ''}</div>
+      <div class="r" style="${M}color:var(--green);">+${fmt(pay)}${hh.total ? `<div style="font-size:8px;color:var(--sub);margin-top:2px;white-space:nowrap;" title="${esc(hh.items.map(x => (x.s.name || 'Income') + ' ' + fmtShortDate(x.d)).join(', '))}">+${fmt(hh.total)} other</div>` : ''}${once.total ? `<div style="font-size:8px;color:var(--teal);margin-top:2px;white-space:nowrap;">+${fmt(once.total)} extra</div>` : ''}</div>
       <div class="r" style="${M}color:var(--red);">-${fmt(owed)}</div>
       <div class="r" style="${M}color:${isPast ? 'var(--sub)' : stColor};font-weight:500;">${isPast ? '—' : fmt(standing)}</div>`;
     rows.appendChild(el);
@@ -3256,6 +3647,7 @@ function renderSchedule() {
 
 // ── Pay Plan (top pane) + one-stop editor ──
 function payNextExtra(n) {
+  if (MY_PAY.freq !== 'biweekly') return [];
   const now = new Date(), out = [];
   for (const d of PAY_DATES) { if (d >= new Date(now.getFullYear(), now.getMonth(), now.getDate()) && paySlotOf(d) === 3) { out.push(d); if (out.length >= n) break; } }
   return out;
@@ -3266,7 +3658,7 @@ function ruleSummary(r) {
   const fd = k => fmtShortDate(parseYmd(k));
   const when = r.to ? fd(r.from) + ' – ' + fd(r.to) : 'From ' + fd(r.from);
   const amt = k => numOrNull(r[k]) !== null ? +r[k] : numOrNull(r.all);
-  const parts = [['P1', amt('p1')], ['P2', amt('p2')], ['P3', amt('p3')]].filter(([, v]) => v !== null).map(([l, v]) => l + ' ' + fmt(v));
+  const parts = (MY_PAY.freq === 'biweekly' ? [['P1', amt('p1')], ['P2', amt('p2')], ['P3', amt('p3')]] : MY_PAY.freq === 'semimonthly' ? [['P1', amt('p1')], ['P2', amt('p2')]] : [['Pay', numOrNull(r.all)]]).filter(([, v]) => v !== null).map(([l, v]) => l + ' ' + fmt(v));
   return { when, amts: parts.join(' · ') || '—' };
 }
 function renderPayPlan(ctx) {
@@ -3279,10 +3671,11 @@ function renderPayPlan(ctx) {
   const oneOffs = Object.keys(ctx.ov).filter(k => k >= today).length;
   box.innerHTML = `
     <div class="pp-head"><span>Pay Plan${getHousehold().on ? ' · ' + esc(hhMeName()) : ''}</span><span class="pp-edit">Edit pay ›</span></div>
-    <div class="pp-tiles">
-      ${tile('p1', 'Paycheck 1', 'covers the 1st', 'p1')}
-      ${tile('p2', 'Paycheck 2', 'covers mid-month', 'p2')}
-      ${tile('p3', 'Paycheck 3 ★', ex.length ? 'next ' + fmtMD(ex[0]) : 'extra · 2×/yr', 'p3')}
+    <div class="pp-tiles"${MY_PAY.freq === 'biweekly' ? '' : ` style="grid-template-columns:repeat(${MY_PAY.freq === 'semimonthly' ? 2 : 1},1fr);"`}>
+      ${MY_PAY.freq === 'biweekly' ? tile('p1', 'Paycheck 1', 'covers the 1st', 'p1') + tile('p2', 'Paycheck 2', 'covers mid-month', 'p2')
+          + tile('p3', 'Paycheck 3 ★', ex.length ? 'next ' + fmtMD(ex[0]) : 'extra · 2×/yr', 'p3')
+        : MY_PAY.freq === 'semimonthly' ? hhSlotLabels(MY_PAY).map(([k, l], n) => tile(k, 'Paycheck ' + (n + 1), l.replace('Paid on ', ''), k)).join('')
+        : tile('all', 'Each paycheck', myPayText(), 'p1')}
     </div>
     <div class="pp-line"><span>Date rules</span><span class="xs" style="white-space:nowrap;">${rules.length ? rules.map(r => { const s = ruleSummary(r); return s.when + ': ' + s.amts; }).join(' | ') : 'None — raises or a stretch of different pay'}</span></div>
     ${getHousehold().on ? (() => { const a = hhActive(); return `<div class="pp-line"><span>Household</span><span class="xs" style="white-space:nowrap;">${a.length ? a.map(x => esc(x.name || 'Income') + ' ' + fmt(+x.amt) + ' ' + esc(hhSchedText(x))).join(' | ') + ' · ≈ ' + fmt(hhMonthly(a)) + '/mo' : 'On — no income added yet'}</span></div>`; })() : ''}
@@ -3293,10 +3686,12 @@ let PAYED = null;  // working copy while the editor is open
 function openPayEditor() {
   const ctx = { ov: lsJSON('mww_pay_overrides', {}), rules: getPayRules(), slots: getPaySlots(), def: defaultPayAmt() };
   const v = x => x === null || x === undefined ? '' : String(x);
+  const cur = PAY_DATES[idxIn(PAY_DATES)];
   PAYED = {
+    freq: MY_PAY.freq, d1: v(MY_PAY.d1), d2: v(MY_PAY.d2), anchor: ymd(cur), all: ctx.def.toFixed(2),
     p1: slotAmt(ctx, 'p1').toFixed(2), p2: slotAmt(ctx, 'p2').toFixed(2), p3: slotAmt(ctx, 'p3').toFixed(2),
     rules: ctx.rules.map(r => ({ id: r.id, from: r.from, to: r.to || '',
-      p1: v(numOrNull(r.p1) !== null ? r.p1 : r.all), p2: v(numOrNull(r.p2) !== null ? r.p2 : r.all), p3: v(numOrNull(r.p3) !== null ? r.p3 : r.all) })),
+      p1: v(numOrNull(r.p1) !== null ? r.p1 : r.all), p2: v(numOrNull(r.p2) !== null ? r.p2 : r.all), p3: v(numOrNull(r.p3) !== null ? r.p3 : r.all), all: v(numOrNull(r.all)) })),
     hh: (() => {
       const h = JSON.parse(JSON.stringify(getHousehold()));
       h.sources.forEach(x => {
@@ -3307,8 +3702,22 @@ function openPayEditor() {
       return h;
     })(),
   };
+  PAYED.was = { freq: PAYED.freq, amts: ['p1', 'p2', 'p3', 'all'].map(k => PAYED[k]) };
   renderPayEditor();
   openSheetEl('sheetPayEdit');
+}
+// Picking another frequency means a different-sized paycheck, so the amounts start blank (and come back if you switch back)
+function setPayedFreq(f) {
+  PAYED.freq = f;
+  ['p1', 'p2', 'p3', 'all'].forEach((k, i) => { PAYED[k] = f === PAYED.was.freq ? PAYED.was.amts[i] : ''; });
+  renderPayEditor();
+}
+function payedSlots() { const s = hhSlotLabels(PAYED).map(([k]) => k); return s.length ? s : ['all']; }
+function payDaysError(p) {   // set days for twice a month / monthly (blank = the 1st and 15th)
+  const a = p.d1 === '' ? 1 : +p.d1, b = p.d2 === '' ? 15 : +p.d2, ok = x => Number.isInteger(x) && x >= 1 && x <= 31;
+  if (p.freq === 'monthly') return ok(a) ? '' : 'Payday must be 1–31';
+  if (p.freq === 'semimonthly') return !ok(a) || !ok(b) ? 'Paydays must be 1–31' : a === b ? 'Pick two different paydays' : '';
+  return '';
 }
 function renderPayEditor() {
   const ex = payNextExtra(2);
@@ -3318,13 +3727,25 @@ function renderPayEditor() {
   const clearable = future.filter(k => !locks[k]).length;
   const row = (k, lbl, hint) => `<div class="pe-row"><div style="min-width:0;"><div class="pe-l">${lbl}</div><div class="pe-h">${hint}</div></div>
       <input class="inp" type="number" inputmode="decimal" step="0.01" min="0" value="${PAYED[k]}" oninput="PAYED.${k}=this.value"></div>`;
+  const when = (k, lbl, type, ph) => `<div><div class="field-lbl" style="font-size:9px;margin-bottom:4px;">${lbl}</div><input class="inp" type="${type}" ${type === 'number' ? 'inputmode="numeric" min="1" max="31"' : 'style="min-height:0;height:40px;"'} placeholder="${ph || ''}" value="${esc(PAYED[k])}" oninput="PAYED.${k}=this.value"></div>`;
   const amt = (i, k, lbl) => `<div><div class="field-lbl" style="font-size:9px;margin-bottom:4px;">${lbl}</div><input class="inp" type="number" inputmode="decimal" step="0.01" min="0" placeholder="same" value="${PAYED.rules[i][k]}" oninput="PAYED.rules[${i}].${k}=this.value"></div>`;
   document.getElementById('payEditBody').innerHTML = `
+    <div class="pe-sec">How often ${PAYED.hh.on && PAYED.hh.me ? esc(PAYED.hh.me) + ' is' : 'you’re'} paid</div>
+    <div class="setup-card">
+      <div class="setup-chips" style="margin-bottom:10px;">${Object.entries(HH_FREQ).map(([k, f]) => `<button class="sign-btn${PAYED.freq === k ? ' sp' : ''}" onclick="setPayedFreq('${k}')">${f.lbl}</button>`).join('')}</div>
+      ${PAYED.freq === 'weekly' || PAYED.freq === 'biweekly' ? when('anchor', 'A recent payday', 'date')
+        : PAYED.freq === 'monthly' ? when('d1', 'Payday (day of the month)', 'number', '1')
+        : `<div class="setup-grid">${when('d1', 'First payday', 'number', '1')}${when('d2', 'Second payday', 'number', '15')}</div>`}
+      ${PAYED.freq === 'monthly' || PAYED.freq === 'semimonthly' ? '<div class="pe-h" style="margin-top:8px;">Use 31 for the last day of the month.</div>' : ''}
+      ${PAYED.freq !== PAYED.was.freq ? '<div class="pe-h" style="margin-top:8px;color:var(--yellow);">Enter the new take-home below. Date rules need new amounts too.</div>' : ''}
+    </div>
     <div class="pe-sec">${PAYED.hh.on ? esc(PAYED.hh.me || 'Your') + (PAYED.hh.me ? '\'s' : '') + ' regular pay' : 'Regular pay'}</div>
     <div class="setup-card" style="padding:4px 12px;">
-      ${row('p1', 'Paycheck 1', 'Covers bills due on the 1st — the payday whose period includes the 1st (often the end of the month before)')}
-      ${row('p2', 'Paycheck 2', 'The next payday — covers the mid-month bills')}
-      ${row('p3', 'Paycheck 3 ★', 'An extra paycheck for the middle bills before Paycheck 1 comes around again — about twice a year' + (ex.length ? '. Next: ' + ex.map(fmtMD).join(' & ') : ''))}
+      ${PAYED.freq === 'biweekly' ? row('p1', 'Paycheck 1', 'Covers bills due on the 1st — the payday whose period includes the 1st (often the end of the month before)')
+          + row('p2', 'Paycheck 2', 'The next payday — covers the mid-month bills')
+          + row('p3', 'Paycheck 3 ★', 'An extra paycheck for the middle bills before Paycheck 1 comes around again — about twice a year' + (ex.length ? '. Next: ' + ex.map(fmtMD).join(' & ') : ''))
+        : PAYED.freq === 'semimonthly' ? row('p1', 'Paycheck 1', 'The first payday above') + row('p2', 'Paycheck 2', 'The second payday above')
+        : row('all', 'Each paycheck', 'Take-home every ' + (PAYED.freq === 'weekly' ? 'week' : 'month'))}
     </div>
     <div class="pe-sec">Date rules <span>change pay from a date on, or between two dates</span></div>
     ${PAYED.rules.map((r, i) => `<div class="setup-card">
@@ -3333,9 +3754,9 @@ function renderPayEditor() {
         <div><div class="field-lbl" style="font-size:9px;margin-bottom:4px;">From</div><input class="inp" type="date" value="${r.from}" oninput="PAYED.rules[${i}].from=this.value" style="min-height:0;height:40px;"></div>
         <div><div class="field-lbl" style="font-size:9px;margin-bottom:4px;">To · blank = on</div><input class="inp" type="date" value="${r.to}" oninput="PAYED.rules[${i}].to=this.value" style="min-height:0;height:40px;"></div>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">${amt(i, 'p1', 'Paycheck 1')}${amt(i, 'p2', 'Paycheck 2')}${amt(i, 'p3', 'Paycheck 3')}</div>
+      <div style="display:grid;grid-template-columns:repeat(${payedSlots().length},1fr);gap:8px;">${payedSlots().map((k, n) => amt(i, k, k === 'all' ? 'Each paycheck' : 'Paycheck ' + (n + 1))).join('')}</div>
     </div>`).join('')}
-    <button class="add-btn" style="margin-bottom:4px;" onclick="PAYED.rules.push({id:'r'+Date.now(),from:ymd(new Date()),to:'',p1:'',p2:'',p3:''});renderPayEditor();">+ Add a date rule</button>
+    <button class="add-btn" style="margin-bottom:4px;" onclick="PAYED.rules.push({id:'r'+Date.now(),from:ymd(new Date()),to:'',p1:'',p2:'',p3:'',all:''});renderPayEditor();">+ Add a date rule</button>
     <div class="pe-h" style="margin:2px 2px 0;">Blank amounts in a rule keep that paycheck's regular pay.</div>
     ${hhEditorHtml()}
     <div class="pe-sec">One-off changes</div>
@@ -3346,23 +3767,39 @@ function renderPayEditor() {
     </div>`;
 }
 function savePayEditor() {
-  const a = ['p1', 'p2', 'p3'].map(k => numOrNull(PAYED[k]));
-  if (a.some(x => x === null || x < 0)) { showToast('Enter all three paycheck amounts'); return; }
+  const slots = payedSlots(), a = slots.map(k => numOrNull(PAYED[k])), steps = PAYED.freq === 'weekly' ? 7 : PAYED.freq === 'biweekly' ? 14 : 0;
+  if (steps && !PAYED.anchor) { showToast('Pick a recent payday'); return; }
+  const dErr = payDaysError(PAYED);
+  if (dErr) { showToast(dErr); return; }
+  if (a.some(x => x === null || x < 0)) { showToast(a.length > 1 ? 'Enter every paycheck amount' : 'Enter your take-home'); return; }
   const rules = [];
   for (const [i, r] of PAYED.rules.entries()) {
-    const p = ['p1', 'p2', 'p3'].map(k => numOrNull(r[k]));
+    const p = slots.map(k => numOrNull(r[k]));
     if (!r.from) { showToast('Rule ' + (i + 1) + ': pick a From date'); return; }
     if (r.to && r.to < r.from) { showToast('Rule ' + (i + 1) + ': To is before From'); return; }
     if (p.every(x => x === null)) { showToast('Rule ' + (i + 1) + ': enter at least one amount'); return; }
-    rules.push({ id: r.id, from: r.from, to: r.to || '', p1: p[0], p2: p[1], p3: p[2] });
+    rules.push({ id: r.id, from: r.from, to: r.to || '', ...Object.fromEntries(slots.map((k, n) => [k, p[n]])) });
   }
   const hErr = hhValidate(PAYED.hh);
   if (hErr) { showToast(hErr); return; }
   saveHousehold({ on: PAYED.hh.on, me: (PAYED.hh.me || '').trim(), sources: PAYED.hh.sources.map(hhClean) });
-  localStorage.setItem('mww_pay_slots', JSON.stringify({ p1: a[0], p2: a[1], p3: a[2] }));
+  // Keep the schedule's history: same start as before, moved onto the new payday pattern
+  if (steps) {
+    const start = parseYmd(MY_PAY.anchor), pd = parseYmd(PAYED.anchor), k = Math.floor(Math.round((start - pd) / 86400000) / steps);
+    localStorage.setItem('mww_pay_anchor', ymd(new Date(pd.getFullYear(), pd.getMonth(), pd.getDate() + k * steps, 12)));
+  }
+  const oldFreq = MY_PAY.freq;
+  localStorage.setItem('mww_pay_freq', JSON.stringify({ freq: PAYED.freq, d1: steps ? '' : parseInt(PAYED.d1) || 1, d2: PAYED.freq === 'semimonthly' ? parseInt(PAYED.d2) || 15 : '' }));
+  localStorage.setItem('mww_pay_slots', JSON.stringify(slots[0] === 'all' ? { p1: null, p2: null, p3: null } : { p1: a[0], p2: a[1], p3: a.length > 2 ? a[2] : null }));
   localStorage.setItem('mww_default_pay', String(a[0]));
   localStorage.setItem('mww_pay_rules', JSON.stringify(rules));
-  closeSheet(); renderSchedule(); renderExpensePage(); showToast('Pay plan saved');
+  MY_PAY = readMyPay(); PAY_DATES = payDatesOf(MY_PAY);
+  // The Projects surplus is per paycheck: offer to keep it the same per month
+  if (PROJ && PROJ.surplus && oldFreq !== MY_PAY.freq) {
+    const ns = Math.round(PROJ.surplus * payPerMo(oldFreq) / payPerMo() * 100) / 100;
+    if (confirm('Your Projects surplus is ' + fmtD(PROJ.surplus) + ' per paycheck.\n\nYou changed how often you’re paid. Change it to ' + fmtD(ns) + ' per paycheck, so it stays the same each month?')) { PROJ.surplus = ns; saveProjects(); }
+  }
+  closeSheet(); rebuildPlan(); renderSchedule(); renderPlanAll(); renderProjectsPage(); showToast('Pay plan saved');
 }
 // ── Household section of the Edit Pay sheet ──
 function hhEditorHtml() {
@@ -3407,7 +3844,7 @@ function hhEditorHtml() {
       </div>`;
     }).join('')}
     <button class="add-btn" style="margin-bottom:4px;" onclick="hhAddSource();renderPayEditor();">+ Add income source</button>
-    <div class="pe-h" style="margin:2px 2px 0;">Your paychecks set the pay periods. Every other payday is added to the period it lands in, so Plan's standings and the schedule include it. Turn Household off in Settings to go back to just you.</div>`;
+    <div class="pe-h" style="margin:2px 2px 0;">Every payday is added to the Expense Planning period it lands in. To plan around this income's paydays instead of yours, tap "Planning by" on Expense Planning. Turn Household off in Settings to go back to just you.</div>`;
 }
 function hhAddSource() { PAYED.hh.sources.push({ id: 'i' + Date.now(), name: '', amt: '', freq: 'biweekly', anchor: '', d1: '', d2: '', active: true, p1: '', p2: '', p3: '', rules: [], ovs: [] }); }
 function hhValidate(H) {
@@ -3443,7 +3880,7 @@ function openPeriodOverride(dateKey, date, currentPay, info, hh) {
   overrideDateKey = dateKey;
   const opts = {month:'short', day:'numeric', year:'numeric'};
   const SRC = { p1: 'Paycheck 1', p2: 'Paycheck 2', p3: 'Paycheck 3', rule: 'date rule', default: 'regular pay', override: 'override' };
-  document.getElementById('overrideSheetTitle').textContent = date.toLocaleDateString('en-US', opts) + ' · Paycheck ' + Math.min(info.slot, 3) + (info.slot >= 3 ? ' ★' : '');
+  document.getElementById('overrideSheetTitle').textContent = date.toLocaleDateString('en-US', opts) + ' · ' + paySlotName(info.slot);
   // What this paycheck would be without a one-off override
   const ctx = { ov: {}, rules: getPayRules(), slots: getPaySlots(), def: defaultPayAmt() };
   const base = payInfo(date, ctx);
@@ -3553,6 +3990,8 @@ function saveBalance() {
   const amt = parseFloat(document.getElementById('balanceAmt').value);
   if (isNaN(amt) || amt < 0) { showToast('Enter a valid balance'); return; }
   bankBalance = amt;
+  balanceDate = ymd(new Date());
+  Object.keys(incomeGot).forEach(k => { if (!incomeGot[k]) delete incomeGot[k]; });   // a fresh balance includes everything that has landed
   saveState();
   renderExpensePage();
   closeSheet();
@@ -3560,6 +3999,7 @@ function saveBalance() {
 }
 function clearBalance() {
   bankBalance = null;
+  balanceDate = null;
   saveState();
   renderExpensePage();
   closeSheet();
@@ -4260,6 +4700,7 @@ function loadBudget() {
     if (saved.disc)      BUDGET_DISC      = saved.disc;
     if (saved.saving)    BUDGET_SAVING    = saved.saving;
     if (saved.income !== undefined) budgetIncome = saved.income;
+    budgetIncomeMode = saved.incomeMode === 'avg' ? 'avg' : 'typical';
     if (saved.funds)  budgetFunds = saved.funds;
     else budgetFunds = JSON.parse(JSON.stringify(DEFAULT_FUNDS));
   } else {
@@ -4271,11 +4712,13 @@ function loadBudget() {
 }
 
 let budgetIncome = 0;
+let budgetIncomeMode = 'typical';   // how Budget › Income adds up: a typical month, or the year ÷ 12
 let budgetFunds  = JSON.parse(JSON.stringify(DEFAULT_FUNDS));
 
 function saveBudget() {
   const data = {
     income: budgetIncome,
+    incomeMode: budgetIncomeMode,
     funds: budgetFunds,
     essential: BUDGET_ESSENTIAL,
     disc: BUDGET_DISC,
@@ -4300,6 +4743,36 @@ function renderBudgetPage() {
     });
   });
 }
+
+// Budget › Income: what the paychecks add up to in a month, next to the number the Budget uses.
+// Only regular pay is here. One-time income stays in Expense Planning.
+function incomeLines(me, meName, sources) {
+  const rows = [{ name: meName, ...monthlyOf(me) }, ...sources.map(s => ({ name: s.name || 'Household income', ...monthlyOf(s) }))].filter(r => r.typical || r.avg);
+  const sum = k => Math.round(rows.reduce((t, r) => t + r[k], 0) * 100) / 100;
+  return { rows, typical: sum('typical'), avg: sum('avg') };
+}
+function renderBudgetIncome() {
+  const body = document.getElementById('budget-income-body');
+  if (!body) return;
+  const hh = getHousehold(), L = incomeLines(payNow(myPaySrc()), hh.on && hh.me ? hh.me : 'Your paychecks', hhActive().map(s => ({ ...payNow(s), name: s.name })));
+  const m = budgetIncomeMode, tot = L[m], diff = Math.round((budgetIncome - tot) * 100) / 100;
+  document.getElementById('total-income').textContent = fmtD(budgetIncome);
+  if (!L.rows.length) { body.innerHTML = '<div class="ctbl-empty">No pay entered yet</div><button class="add-btn" onclick="goToSchedule()">Add your pay on Paycheck Schedule</button>'; return; }
+  const same = L.typical === L.avg, btn = (k, t) => `<button class="sign-btn${m === k ? ' sp' : ''}" onclick="setIncomeMode('${k}')">${t}</button>`;
+  body.innerHTML = `
+    ${same ? '' : `<div style="display:flex;gap:8px;margin-bottom:10px;">${btn('typical', 'Typical month')}${btn('avg', 'Yearly average')}</div>`}
+    <div class="ctbl" style="--cols:minmax(0,1fr) 96px;">
+      <div class="ctbl-head"><div>Income</div><div class="r">Monthly</div></div>
+      <div class="ctbl-rows">${L.rows.map(r => `<div class="ctbl-row" style="--cat:var(--green);" onclick="goToSchedule()"><div style="min-width:0;"><div class="ctbl-name">${esc(r.name)}</div><div class="ctbl-co">${r.how[m === 'avg' ? 1 : 0]}</div></div><div class="r ctbl-amt">${fmtD(r[m])}</div></div>`).join('')}</div>
+      <div class="ctbl-foot"><div style="color:var(--sub);">Adds up to</div><div class="r" style="color:var(--text);font-weight:500;font-size:13px;">${fmtD(tot)}</div></div>
+      <div class="ctbl-foot"><div style="color:var(--sub);">Your Budget uses</div><div class="r" style="color:var(--green);font-weight:500;font-size:13px;">${fmtD(budgetIncome)}</div></div>
+    </div>
+    <div class="bi-note">${Math.abs(diff) < 1 ? '<span style="color:var(--green);">✓ Your Budget matches your paychecks.</span>'
+      : `<span>${budgetIncome ? 'You’re budgeting ' + fmt(Math.abs(diff)) + (diff < 0 ? ' less' : ' more') + ' than this.' : 'No Monthly Income set yet.'}</span><button onclick="useIncomeTotal(${tot})">Use ${fmt(tot)}</button>`}</div>
+    <div class="pe-h" style="margin:6px 2px 0;">${same ? '' : m === 'typical' ? 'Typical month leaves the extra paychecks out, so they’re a bonus when they come. ' : 'Yearly average spreads every paycheck in the year across 12 months. '}${IRR_INCOME.length ? 'One-time income isn’t counted here; it’s in Expense Planning.' : 'Change pay on Paycheck Schedule.'}</div>`;
+}
+function setIncomeMode(m) { budgetIncomeMode = m; saveBudget(); renderBudgetIncome(); }
+function useIncomeTotal(v) { budgetIncome = v; saveBudget(); updateBudgetOutlook(); showToast('Monthly income set to ' + fmt(v)); }
 
 const BUDGET_ACCENT = { essential:'#6aa3f5', disc:'#f5c84a', saving:'var(--orange)' };
 
@@ -4551,6 +5024,7 @@ function updateBudgetOutlook() {
   surplusEl.style.color = surplus >= 0 ? 'var(--green)' : 'var(--red)';
 
   // Table details: % of income per item, group subtotals, section footers
+  renderBudgetIncome();
   const pctTxt = v => v > 0 && budgetIncome > 0 ? (v / budgetIncome * 100).toFixed(1) + '%' : '';
   const allItems = [...BUDGET_ESSENTIAL.flatMap(g => g.items), ...BUDGET_DISC, ...BUDGET_SAVING];
   BUDGET_ESSENTIAL.forEach((g, gi) => {
@@ -4647,6 +5121,7 @@ function applySettingsUI() {
   document.getElementById('hhNote').textContent = hh.on
     ? (hn.length ? hn.length + ' other income source' + (hn.length > 1 ? 's' : '') + ' counted · ≈ ' + fmt(hhMonthly(hn)) + '/mo. Edit them in Paycheck Schedule › Pay Plan.' : 'No other income yet — add it in Paycheck Schedule › Pay Plan.')
     : 'Household adds other income — a partner\'s pay, a second job — each on its own schedule. Your saved household income is kept while this is off.';
+  document.getElementById('planBasisBtn').textContent = 'By ' + planName(PLAN.basis, PLAN.src) + ' ›';
   renderPayMethodSettings();
   const hb = document.getElementById('hideNumsBtn');
   hb.innerHTML = hideNums ? MWW_ICON('eyeoff') + 'Hide Numbers: On' : MWW_ICON('eye') + 'Hide Numbers: Off';
@@ -4727,7 +5202,7 @@ function movePayMethod(i, dir) {
 // BACKUP & TRANSFER
 // ══════════════════════════════════════
 const BACKUP_APP = 'mww-budget';
-const APP_VERSION = 'v64'; // stored in backups only — not shown in the app
+const APP_VERSION = 'v66'; // stored in backups only — not shown in the app
 const BACKUP_SKIP = ['mww_last_backup', 'mww_import_toast', 'mww_setup_showcur', 'mww_hide_nums'];
 
 function mwwKeys() {
@@ -4938,7 +5413,34 @@ function initSettings() {
 // GOALS
 // ══════════════════════════════════════
 const GOAL_CYCLE = ['', 'green', 'yellow', 'red'];
-const CAT_COLORS = { blue:'var(--blue)', green:'var(--green)', yellow:'var(--yellow)', peach:'var(--peach)' };
+// Goal categories (any number) and the three tiers. Names are editable on Goals › Edit and in the questionnaire.
+// Tier numbers stay 1–3 because the Report Card's three levels are built on them.
+const GOAL_PALETTE = ['var(--blue)', 'var(--green)', 'var(--yellow)', 'var(--peach)', '#b48cf5', 'var(--teal)', '#f07aa8', 'var(--orange)'];
+const DEFAULT_GOAL_CFG = {
+  cats: [
+    { id:'blue',   name:'Short-Term Safety',     hint:'No CC Debt · 3-6 Mo EF · Remove ST Debt',     color:'var(--blue)' },
+    { id:'green',  name:'Long-Term Goals',       hint:'Max Roth · Brokerage Accounts',               color:'var(--green)' },
+    { id:'yellow', name:'Mid-Range Flexibility', hint:'Loan Reduction · Debt On Time · Mortgage+',   color:'var(--yellow)' },
+    { id:'peach',  name:'Post-Core Goals',       hint:'HSA · 401k · Vacation · Future Expenses',     color:'var(--peach)' },
+  ],
+  tiers: [
+    { id:1, name:'Tier 1', desc:'Must-Do · Non-Negotiable' },
+    { id:2, name:'Tier 2', desc:'Good to Have · Should be Doable' },
+    { id:3, name:'Tier 3', desc:'Nice to Have · After Tier 1 & 2' },
+  ],
+};
+const TIER_COLOR = { 1:'var(--green)', 2:'var(--yellow)', 3:'var(--red)' };
+function cleanGoalCfg(c) {
+  const d = JSON.parse(JSON.stringify(DEFAULT_GOAL_CFG));
+  const cats = (c && Array.isArray(c.cats) ? c.cats : []).filter(x => x && x.id && (x.name || '').trim())
+    .map((x, i) => ({ id: x.id, name: x.name.trim(), hint: (x.hint || '').trim(), color: x.color || GOAL_PALETTE[i % GOAL_PALETTE.length] }));
+  return { cats: cats.length ? cats : d.cats, tiers: d.tiers.map(t => { const x = ((c && c.tiers) || []).find(y => +y.id === t.id) || {};
+    return { id: t.id, name: (x.name || '').trim() || t.name, desc: x.desc === undefined ? t.desc : String(x.desc).trim() }; }) };
+}
+function getGoalCfg() { return cleanGoalCfg(lsJSON('mww_goal_cfg', null)); }
+function goalCatOf(id, cfg) { const c = (cfg || getGoalCfg()).cats; return c.find(x => x.id === (id || 'blue')) || c[0]; }
+function tierName(n) { return getGoalCfg().tiers[n - 1].name; }
+function nextGoalColor(cats) { const u = cats.map(c => c.color); return GOAL_PALETTE.find(c => !u.includes(c)) || GOAL_PALETTE[cats.length % GOAL_PALETTE.length]; }
 
 const DEFAULT_GOALS = [
   { id:'g1',  text:'No Credit Card Debt, Ever',                                          cat:'blue',   tier:1, status:'' },
@@ -4954,12 +5456,6 @@ const DEFAULT_GOALS = [
   { id:'g11', text:'Vacation / Travel / Project Fund',                                   cat:'peach',  tier:3, status:'' },
   { id:'g12', text:'Save for Future Expenses (House, Car, etc.)',                        cat:'peach',  tier:3, status:'' },
 ];
-
-const TIER_CFG = {
-  1: { label:'Tier 1', desc:'Must-Do · Non-Negotiable',       color:'var(--green)'  },
-  2: { label:'Tier 2', desc:'Good to Have · Should be Doable', color:'var(--yellow)' },
-  3: { label:'Tier 3', desc:'Nice to Have · After Tier 1 & 2', color:'var(--red)'    },
-};
 
 let goalsList = [];
 let goalsReorderMode = false;
@@ -4977,43 +5473,43 @@ function saveGoalsState() {
   localStorage.setItem('mww_goals_v2', JSON.stringify(goalsList));
 }
 
-const GOAL_CAT_NAMES = { blue:'Short-Term Safety', green:'Long-Term Goals', yellow:'Mid-Range Flex', peach:'Post-Core' };
-
 function renderGoals() {
-  const body = document.getElementById('goalListBody');
+  const body = document.getElementById('goalListBody'), GC = getGoalCfg();
   body.innerHTML = '';
+  document.getElementById('goalCatCards').innerHTML = GC.cats.map(c => `<div class="goal-cat-card" style="background:color-mix(in srgb, ${c.color} 12%, transparent);border-color:color-mix(in srgb, ${c.color} 25%, transparent);">
+      <div class="goal-cat-title" style="color:${c.color};">${esc(c.name)}</div><div class="goal-cat-items">${esc(c.hint)}</div></div>`).join('');
 
   [1, 2, 3].forEach(tier => {
     const tierGoals = goalsList.filter(g => (g.tier || 1) === tier);
     if (tierGoals.length === 0) return;
-    const cfg = TIER_CFG[tier];
+    const cfg = GC.tiers[tier - 1];
     const onTrack = tierGoals.filter(g => g.status === 'green').length;
 
     const hdr = document.createElement('div');
     hdr.style.cssText = 'display:flex;justify-content:space-between;align-items:center;padding:12px 2px 6px;';
     hdr.innerHTML = `
       <div style="display:flex;align-items:center;gap:8px;">
-        <div style="width:7px;height:7px;border-radius:50%;background:${cfg.color};flex-shrink:0;"></div>
-        <span style="font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--text2);">${cfg.label}</span>
+        <div style="width:7px;height:7px;border-radius:50%;background:${TIER_COLOR[tier]};flex-shrink:0;"></div>
+        <span style="font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:0.07em;text-transform:uppercase;color:var(--text2);">${esc(cfg.name)}</span>
         <span style="font-family:var(--mono);font-size:9px;color:var(--sub2);">${onTrack}/${tierGoals.length} on track</span>
       </div>
-      <span style="font-family:var(--mono);font-size:9px;color:var(--sub);">${cfg.desc}</span>`;
+      <span style="font-family:var(--mono);font-size:9px;color:var(--sub);">${esc(cfg.desc)}</span>`;
     body.appendChild(hdr);
 
     const { tbl, rows } = makeTable('14px 16px minmax(0,1fr) 28px', null);
     tierGoals.forEach(goal => {
       const i = goalsList.indexOf(goal);
-      const cat = goal.cat || 'blue';
+      const cat = goalCatOf(goal.cat, GC);
       const el = document.createElement('div');
       el.className = 'ctbl-row goal-r' + (goalsReorderMode ? ' reorder-mode' : '');
-      el.style.setProperty('--cat', CAT_COLORS[cat]);
+      el.style.setProperty('--cat', cat.color);
       el.dataset.idx = i;
       el.innerHTML = `
         <div><div class="goal-drag-handle">☰</div><div class="goal-status ${goal.status || ''}"></div></div>
         <div class="ctbl-num">${i+1}</div>
         <div style="min-width:0;">
           <div class="goal-text">${esc(goal.text)}</div>
-          <div style="margin-top:5px;">${catPill(GOAL_CAT_NAMES[cat], CAT_COLORS[cat])}</div>
+          <div style="margin-top:5px;">${catPill(cat.name, cat.color)}</div>
         </div>
         <div class="goal-edit" onclick="event.stopPropagation();openEditGoal(${i})">⋯</div>`;
 
@@ -5026,13 +5522,6 @@ function renderGoals() {
   });
 }
 
-// ── Goal info tooltip ──
-const GOAL_CAT_DESC = {
-  blue:   'Short-Term Safety — protection against surprises: no credit card debt, a 3–6 month emergency fund, and clearing short-term debt.',
-  green:  'Long-Term Goals — retirement and wealth building: maxing the Roth, brokerage accounts.',
-  yellow: 'Mid-Range Flexibility — steady progress on loans: paying on time, extra toward student loans and the mortgage.',
-  peach:  'Post-Core Goals — extras once the core is handled: HSA, 401k, vacation and future-expense funds. These only ever add to your Report Card.',
-};
 const DEFAULT_GOAL_DETAILS = {
   g1:  'Pay every card in full each month — each card\'s line in Plan › Adjustments should net to zero by the due date. No carried balance, no interest.',
   g2:  'Every loan payment (car, mortgage, student loans) lands on or before its due day. Autopay on Costs helps; Debt shows each balance.',
@@ -5048,24 +5537,6 @@ const DEFAULT_GOAL_DETAILS = {
   g12: 'Set money aside for big future costs (house, next car) so they don\'t become debt.',
 };
 const GOAL_STATUS_TXT = { green: 'On track', yellow: 'Partly there', red: 'Off track', '': 'Not set · ●' };
-let goalOpenId = null;
-function goalInfoHtml(goal) {
-  const cat = goal.cat || 'blue', tier = TIER_CFG[goal.tier || 1];
-  const details = (goal.details || '').trim() || DEFAULT_GOAL_DETAILS[goal.id] || '';
-  return `<div class="rc-pop-in">
-      <div class="rc-pop-t">Goal</div><div class="rc-pop-p" style="color:var(--text);">${esc(goal.text)}</div>
-      ${details ? `<div class="rc-pop-t">What's in it</div><div class="rc-pop-p">${esc(details)}</div>` : '<div class="rc-pop-t">What\'s in it</div><div class="rc-pop-p" style="color:var(--sub);">No details yet · ⋯</div>'}
-      <div class="rc-pop-t">Category</div><div class="rc-pop-p">${esc(GOAL_CAT_DESC[cat])}</div>
-      <div class="rc-pop-l"><span>Tier</span><span>${tier.label} · ${tier.desc}</span></div>
-      <div class="rc-pop-l"><span>Status</span><span style="color:${goal.status ? 'var(--' + goal.status + ')' : 'var(--sub)'};">${GOAL_STATUS_TXT[goal.status || '']}</span></div>
-    </div>`;
-}
-function toggleGoalInfo(i) {
-  const g = goalsList[i];
-  goalOpenId = goalOpenId === g.id ? null : g.id;
-  renderGoals();
-}
-
 function cycleGoalStatus(idx) {
   const current = GOAL_CYCLE.indexOf(goalsList[idx].status);
   goalsList[idx].status = GOAL_CYCLE[(current+1) % GOAL_CYCLE.length];
@@ -5083,7 +5554,7 @@ function openAddGoal() {
   document.getElementById('goalText').value = '';
   document.getElementById('goalDetails').value = '';
   setGoalTier(1);
-  setGoalCat('blue');
+  setGoalCat(getGoalCfg().cats[0].id);
   document.getElementById('goalSaveBtn').textContent = 'Add Goal';
   openSheetEl('sheetGoal');
   setTimeout(() => document.getElementById('goalText').focus(), 340);
@@ -5093,9 +5564,8 @@ let goalTier = 1;
 
 function setGoalTier(t) {
   goalTier = t;
-  [1,2,3].forEach(n => {
-    document.getElementById('gt-'+n).className = 'goal-cat-btn' + (n===t?' selected':'');
-  });
+  document.getElementById('goalTierBtns').innerHTML = getGoalCfg().tiers.map(x =>
+    `<button class="goal-cat-btn${x.id === t ? ' selected' : ''}" onclick="setGoalTier(${x.id})" style="flex:1;min-width:0;border-color:color-mix(in srgb, ${TIER_COLOR[x.id]} 30%, transparent);color:${TIER_COLOR[x.id]};">${esc(x.name)}</button>`).join('');
 }
 
 function openEditGoal(i) {
@@ -5123,10 +5593,9 @@ function goToGoals() {
 }
 
 function setGoalCat(cat) {
-  goalCat = cat;
-  ['blue','green','yellow','peach'].forEach(c => {
-    document.getElementById('gc-'+c).className = 'goal-cat-btn' + (c===cat?' selected':'');
-  });
+  goalCat = goalCatOf(cat).id;
+  document.getElementById('goalCatBtns').innerHTML = getGoalCfg().cats.map(c =>
+    `<button class="goal-cat-btn${c.id === goalCat ? ' selected' : ''}" onclick="setGoalCat('${c.id}')" style="border-color:color-mix(in srgb, ${c.color} 30%, transparent);color:${c.color};">${esc(c.name)}</button>`).join('');
 }
 
 function saveGoal() {
@@ -5146,6 +5615,42 @@ function saveGoal() {
   saveGoalsState();
   renderGoals();
   closeSheet();
+}
+
+// ── Goals › Edit: categories and tiers ──
+// The same fields show in the questionnaire; io says where a value is stored.
+function goalCatsHtml(cats, io) {
+  return cats.map((c, i) => `<div class="setup-card gcfg" style="--fc:${c.color};">
+      <div class="setup-card-hdr"><span><i class="gdot" onclick="${io.color(i)}" title="Change color"></i>Category ${i + 1}</span>${cats.length > 1 ? `<span class="setup-x" onclick="${io.remove(i)}">Remove</span>` : ''}</div>
+      ${io.field(`cats.${i}.name`, 'Name', 'e.g. Short-Term Safety')}<div style="height:8px;"></div>
+      ${io.field(`cats.${i}.hint`, 'What belongs here', 'e.g. Emergency fund, no card debt')}</div>`).join('')
+    + (cats.length < 8 ? `<button class="add-btn" onclick="${io.add}">+ Add a category</button>` : '');
+}
+function goalTiersHtml(io) {
+  return [1, 2, 3].map(n => `<div class="setup-card gcfg" style="--fc:${TIER_COLOR[n]};"><div class="setup-card-hdr"><span><i class="gdot"></i>${['First priority', 'Second priority', 'Third priority'][n - 1]}</span></div>
+      ${io.field(`tiers.${n - 1}.name`, 'Name', 'Tier ' + n)}<div style="height:8px;"></div>${io.field(`tiers.${n - 1}.desc`, 'What it means', 'e.g. Good to have')}</div>`).join('');
+}
+function recolorGoalCat(c) { c.color = GOAL_PALETTE[(GOAL_PALETTE.indexOf(c.color) + 1) % GOAL_PALETTE.length]; }
+let GCED = null;
+function openGoalCfg() { GCED = getGoalCfg(); renderGoalCfg(); openSheetEl('sheetGoalCfg'); }
+function renderGoalCfg() {
+  const acc = p => 'GCED.' + p.replace(/\.(\d+)/g, '[$1]');
+  const io = {
+    field: (p, l, ph) => `<div class="setup-f"><div class="field-lbl" style="font-size:9px;margin-bottom:4px;">${l}</div><input class="inp" type="text" placeholder="${ph}" value="${esc(getPath(GCED, p))}" oninput="${acc(p)}=this.value"></div>`,
+    remove: i => `GCED.cats.splice(${i},1);renderGoalCfg();`,
+    color: i => `recolorGoalCat(GCED.cats[${i}]);renderGoalCfg();`,
+    add: "GCED.cats.push({id:'c'+Date.now(),name:'',hint:'',color:nextGoalColor(GCED.cats)});renderGoalCfg();",
+  };
+  document.getElementById('goalCfgBody').innerHTML = `<div class="pe-sec">Categories <span>tap a dot to change its color</span></div>${goalCatsHtml(GCED.cats, io)}
+    <div class="pe-sec" style="margin-top:16px;">Tiers <span>always three, one for each Report Card level</span></div>${goalTiersHtml(io)}`;
+}
+function saveGoalCfgSheet() {
+  if (GCED.cats.some(c => !c.name.trim())) { showToast('Name every category'); return; }
+  const ids = new Set(GCED.cats.map(c => c.id)), lost = goalsList.filter(g => !ids.has(g.cat || 'blue'));
+  if (lost.length && !confirm(lost.length + ' goal' + (lost.length > 1 ? 's' : '') + ' in a removed category will move to "' + GCED.cats[0].name.trim() + '". Continue?')) return;
+  lost.forEach(g => { g.cat = GCED.cats[0].id; });
+  localStorage.setItem('mww_goal_cfg', JSON.stringify(cleanGoalCfg(GCED)));
+  saveGoalsState(); renderGoals(); closeSheet(); showToast('Categories & tiers saved');
 }
 
 function deleteGoal() {
@@ -5185,7 +5690,6 @@ function saveProjects() { localStorage.setItem('mww_projects', JSON.stringify(PR
 
 function parseYmd(str) { const [y, m, d] = String(str).split('-').map(Number); return new Date(y, m - 1, d, 12); }
 function fmtShortDate(d) { return (d.getMonth() + 1) + '/' + d.getDate() + '/' + String(d.getFullYear()).slice(-2); }
-const PAYCHECK_MS = 14 * 86400000;
 
 function syncProjectDebts() {
   PROJ.projects.forEach(p => {
@@ -5205,7 +5709,7 @@ function projectStats() {
     const done       = p.budget > 0 && remaining < 1;
     const indiv      = surplus > 0 ? remaining / surplus : null;
     let cumPc = null, eta = null;
-    if (p.saving && indiv !== null) { cum += indiv; cumPc = cum; eta = new Date(now + cum * PAYCHECK_MS); }
+    if (p.saving && indiv !== null) { cum += indiv; cumPc = cum; eta = new Date(now + cum * payMs()); }
     return { p, attributed, remaining, done, indiv, cumPc, eta, pct: p.budget > 0 ? Math.min(100, attributed / p.budget * 100) : 0 };
   });
   const sum = (arr, f) => arr.reduce((s, r) => s + f(r), 0);
@@ -5218,7 +5722,7 @@ function projectStats() {
     planned: {
       budget: sum(planned, r => r.p.budget), attributed: sum(planned, r => r.attributed), remaining: sum(planned, r => r.remaining),
       pc: surplus > 0 && planned.length ? cum : null,
-      eta: surplus > 0 && planned.length ? new Date(now + cum * PAYCHECK_MS) : null,
+      eta: surplus > 0 && planned.length ? new Date(now + cum * payMs()) : null,
     },
     total: { budget: totBudget, attributed: totAttr, remaining: sum(rows, r => r.remaining) },
     toEss:   essBudget > 0 ? totAttr / essBudget : null,
@@ -5234,7 +5738,7 @@ function renderProjectsPage() {
   document.getElementById('projToTotal').textContent = st.toTotal !== null ? (st.toTotal * 100).toFixed(1) + '%' : '—';
   document.getElementById('projEta').textContent     = st.planned.eta ? fmtShortDate(st.planned.eta) : '—';
   document.getElementById('projEtaPc').textContent   = st.planned.pc !== null ? st.planned.pc.toFixed(1) : '—';
-  document.getElementById('projEtaWk').textContent   = st.planned.pc !== null ? (st.planned.pc * 2).toFixed(1) : '—';
+  document.getElementById('projEtaWk').textContent   = st.planned.pc !== null ? (st.planned.pc * payWeeks()).toFixed(1) : '—';
   renderProjectPlan(st);
   renderPayHistory();
   renderPayByMonth();
@@ -5920,8 +6424,9 @@ function setupFill() {
     setPath(SETUP, path, String(val)); F[path] = String(val);
   };
   const r2 = v => String(Math.round(v * 100) / 100);
-  put('pay.amount', r2(PAYCHECK));
-  put('pay.lastPayday', ymd(PAY_DATES[currentPeriodIdx]));
+  put('pay.amount', r2(defaultPayAmt()));
+  put('pay.freq', MY_PAY.freq); put('pay.d1', MY_PAY.d1); put('pay.d2', MY_PAY.d2);
+  if (MY_PAY.freq === 'weekly' || MY_PAY.freq === 'biweekly') put('pay.lastPayday', ymd(PAY_DATES[idxIn(PAY_DATES)]));
   if (bankBalance !== null) put('pay.balance', r2(bankBalance));
   const slots = getPaySlots();
   if (slots.p1 !== null && slots.p1 !== undefined) put('pay.p1', r2(slots.p1));
@@ -5961,6 +6466,8 @@ function setupFill() {
     p1: s2(x.p1), p2: s2(x.p2), p3: s2(x.p3),
     rules: (x.rules || []).map(r => ({ id: r.id, from: r.from || '', to: r.to || '', p1: s2(r.p1), p2: s2(r.p2), p3: s2(r.p3), all: s2(r.all) })),
     ovs: Object.keys(x.ov || {}).sort().map(d => ({ date: d, amt: s2(x.ov[d]) })) })));
+  fillList('irrIncome', IRR_INCOME.map(x => ({ name: x.name, amt: r2(x.amt), cadence: x.cadence || '', date: x.date || '', endDate: x.endDate || '' })));
+  if (!SETUP.plan.basis) { SETUP.plan = { basis: PLAN.basis, src: PLAN.src ? 'k' + PLAN.src.id : '' }; F['@plan'] = JSON.stringify(SETUP.plan); }
   const inv = getInv();
   fillList('invest.funds', inv.funds.map(f => { const st = invFundStats(f.id); return { key: 'k' + f.id, fid: f.id, name: f.name, retire: !!f.retire, balance: st.last ? r2(st.current) : '', contributed: st.contributed ? r2(st.contributed) : '' }; }));
   if (SETUP.invest.funds.some(f => f.fid))
@@ -5989,11 +6496,9 @@ function setupFill() {
   // Goals: mirror the app's goal list if the step is untouched
   const blankGoals = JSON.stringify(blankSetup().goals);
   if (JSON.stringify(SETUP.goals) === blankGoals && goalsList && goalsList.length) {
-    const defIds = DEFAULT_GOALS.map(g => g.id);
-    SETUP.goals = {
-      keep: goalsList.filter(g => defIds.includes(g.id)).map(g => g.id),
-      custom: goalsList.filter(g => !defIds.includes(g.id)).map(g => ({ text: g.text, tier: g.tier || 1, cat: g.cat || 'blue', details: g.details || '' })),
-    };
+    const have = new Set(goalsList.map(g => g.id)), GC = getGoalCfg();
+    SETUP.goals = { ...GC, list: goalsList.map(g => ({ id: g.id, on: true, text: g.text, cat: goalCatOf(g.cat, GC).id, tier: g.tier || 1, status: g.status || '', details: g.details || '' }))
+      .concat(DEFAULT_GOALS.filter(g => !have.has(g.id)).map(g => ({ id: g.id, on: false, text: g.text, cat: goalCatOf(g.cat, GC).id, tier: g.tier, status: '', details: '' }))) };
     F['@goals'] = JSON.stringify(SETUP.goals);
     F['@goals:prev'] = blankGoals;
   }
@@ -6002,7 +6507,7 @@ function setupFill() {
 function setupUnfill() {
   const F = SETUP.filled || {};
   // lists: remove only entries still exactly as filled
-  ['bills', 'irregular', 'debts', 'projects.payments', 'projects.list', 'accel', 'funds', 'invest.contribs', 'invest.funds', 'household.sources'].forEach(path => {
+  ['bills', 'irregular', 'debts', 'projects.payments', 'projects.list', 'accel', 'funds', 'invest.contribs', 'invest.funds', 'household.sources', 'irrIncome'].forEach(path => {
     if (!F['@' + path]) return;
     const orig = JSON.parse(F['@' + path]);
     const list = getPath(SETUP, path);
@@ -6013,21 +6518,27 @@ function setupUnfill() {
   if (F['@household.on'] && !SETUP.household.sources.length) SETUP.household.on = false;
   if (F['@funds:prev'] && !SETUP.funds.length) SETUP.funds = JSON.parse(F['@funds:prev']);
   if (F['@methods'] && JSON.stringify(SETUP.methods) === F['@methods']) SETUP.methods = JSON.parse(F['@methods:prev']);
+  if (F['@plan'] && JSON.stringify(SETUP.plan) === F['@plan']) SETUP.plan = { basis: '', src: '' };
   if (F['@goals'] && JSON.stringify(SETUP.goals) === F['@goals']) SETUP.goals = JSON.parse(F['@goals:prev']);
   // single fields
   Object.keys(F).forEach(path => {
-    if (path[0] === '@' || /^(bills|irregular|debts|projects\.list|projects\.payments|accel|funds|invest\.funds|invest\.contribs|household\.sources)\.\d/.test(path)) return;
+    if (path[0] === '@' || /^(bills|irregular|debts|projects\.list|projects\.payments|accel|funds|invest\.funds|invest\.contribs|household\.sources|irrIncome)\.\d/.test(path)) return;
     if (String(getPath(SETUP, path) ?? '') === F[path]) setPath(SETUP, path, '');
   });
   SETUP.filled = {};
   SETUP.useCur = false;
 }
 
+// Tier 1 goals start picked; the rest are offered
+function blankSetupGoals() {
+  return { ...JSON.parse(JSON.stringify(DEFAULT_GOAL_CFG)),
+    list: DEFAULT_GOALS.map(g => ({ id: g.id, on: g.tier === 1, text: g.text, cat: g.cat, tier: g.tier, status: '', details: '' })) };
+}
 function blankSetup() {
   const zero = items => items.map(i => ({ id: i.id, lbl: i.lbl, val: '' }));
   return {
     step: 0,
-    pay: { amount: '', lastPayday: '', balance: '', p1: '', p2: '', p3: '' },
+    pay: { freq: '', d1: '', d2: '', amount: '', lastPayday: '', balance: '', p1: '', p2: '', p3: '' },
     bills: [],
     irregular: [],
     budget: {
@@ -6048,7 +6559,9 @@ function blankSetup() {
     accel: [],
     invest: { funds: [], contribs: [] },
     household: { on: false, me: '', sources: [] },
-    goals: { keep: DEFAULT_GOALS.map(g => g.id), custom: [] },
+    irrIncome: [],
+    plan: { basis: '', src: '' },
+    goals: blankSetupGoals(),
   };
 }
 function loadSetup() {
@@ -6058,6 +6571,7 @@ function loadSetup() {
   if (SETUP.projects.otherIncome === undefined) SETUP.projects.otherIncome = '';
   SETUP.projects.list.forEach((pj, i) => { if (!pj.key) pj.key = 'k' + i + Date.now(); if (pj.notes === undefined) pj.notes = ''; });
   // newer questions on older drafts
+  if (SETUP.pay.freq === undefined) { SETUP.pay.freq = SETUP.pay.lastPayday || SETUP.pay.amount ? 'biweekly' : ''; SETUP.pay.d1 = ''; SETUP.pay.d2 = ''; }
   if (SETUP.pay.p1 === undefined) SETUP.pay.p1 = '';
   if (SETUP.pay.p2 === undefined) SETUP.pay.p2 = '';
   if (SETUP.pay.p3 === undefined) SETUP.pay.p3 = '';
@@ -6065,7 +6579,14 @@ function loadSetup() {
   SETUP.irregular = SETUP.irregular || [];
   SETUP.invest = SETUP.invest || { funds: [], contribs: [] };
   SETUP.invest.funds = SETUP.invest.funds || []; SETUP.invest.contribs = SETUP.invest.contribs || [];
-  SETUP.goals.custom.forEach(g => { if (g.details === undefined) g.details = ''; });
+  SETUP.irrIncome = SETUP.irrIncome || [];
+  SETUP.plan = SETUP.plan || { basis: '', src: '' };
+  if (!SETUP.goals.list) {   // drafts from when goals were one checklist
+    const old = SETUP.goals, g = blankSetupGoals();
+    g.list.forEach(x => { x.on = (old.keep || []).includes(x.id); });
+    (old.custom || []).forEach((c, i) => g.list.push({ id: 'gc' + i + Date.now(), on: true, own: true, text: c.text || '', cat: c.cat || 'blue', tier: parseInt(c.tier) || 1, status: '', details: c.details || '' }));
+    SETUP.goals = g;
+  }
   SETUP.household = SETUP.household || { on: false, me: '', sources: [] };
   SETUP.household.sources = SETUP.household.sources || [];
   // Drafts from before payment methods were asked: start from the app's own methods so their bills still match
@@ -6131,11 +6652,37 @@ function setupRestart() {
   if (!confirm('Clear every answer in the questionnaire and start over?\n\nYour app data is not affected.')) return;
   SETUP = blankSetup(); saveSetup(); renderSetup(); window.scrollTo(0, 0);
 }
-function setupToggleGoal(id) {
-  const k = SETUP.goals.keep, i = k.indexOf(id);
-  if (i > -1) k.splice(i, 1); else k.push(id);
+// Goals in the draft
+function setupToggleGoal(i) { const g = SETUP.goals.list[i]; g.on = !g.on; saveSetup(); renderSetup(); }
+function setupAddGoal() {
+  const text = document.getElementById('setupNewGoal').value.trim();
+  if (!text) { showToast('Type a goal first'); return; }
+  SETUP.goals.list.push({ id: 'gc' + Date.now(), on: true, own: true, text, cat: SETUP.goals.cats[0].id, tier: 1, status: '', details: '' });
   saveSetup(); renderSetup();
 }
+function setupRemoveGoalCat(i) {
+  const G = SETUP.goals, c = G.cats[i], n = G.list.filter(g => g.on && g.cat === c.id).length, to = G.cats.find((x, k) => k !== i);
+  if (n && !confirm('Remove "' + (c.name || 'this category') + '"? Its ' + n + ' goal' + (n > 1 ? 's' : '') + ' will move to "' + (to.name || 'the first category') + '".')) return;
+  G.cats.splice(i, 1); G.list.forEach(g => { if (g.cat === c.id) g.cat = to.id; });
+  saveSetup(); renderSetup();
+}
+function setupPickedGoals() { return SETUP.goals.list.map((g, i) => ({ g, i })).filter(x => x.g.on); }
+// Pay periods from the draft's answers
+function setupPayFreq() { return SETUP.pay.freq || 'biweekly'; }
+function setupPaySrc() { const P = SETUP.pay; return { freq: setupPayFreq(), d1: P.d1, d2: P.d2, anchor: P.lastPayday, amt: P.amount, p1: P.p1, p2: P.p2, p3: P.p3 }; }
+function setupPayDates() {
+  const s = setupPaySrc(), now = new Date(), byDate = s.freq === 'weekly' || s.freq === 'biweekly';
+  if (byDate ? !s.anchor : !SETUP.pay.freq || payDaysError(s)) return [];
+  return srcPaydays(s, new Date(now.getFullYear(), now.getMonth() - 2, 1, 12), new Date(now.getFullYear(), now.getMonth() + 4, 1, 12)).sort((a, b) => a - b);
+}
+function setupPlanSources() { return SETUP.household.on ? SETUP.household.sources.filter(x => parseFloat(x.amt) > 0).map(x => ({ ...x, id: x.key })) : []; }
+function setupPlanPick() {   // the chosen way to plan; a removed income falls back to your paydays
+  const p = SETUP.plan;
+  return !p.basis || (p.basis === 'household' && !setupPlanSources().some(x => x.id === p.src)) ? { basis: 'paycheck', src: '' } : p;
+}
+function setupJump(key) { const i = setupSteps().findIndex(s => s.key === key); if (i > -1) { SETUP.step = i; saveSetup(); renderSetup(); window.scrollTo(0, 0); } }
+function setupIsFresh() { return !['mww_bills', 'mww_paycheck', 'mww_budget_v2', 'mww_goals_v2', 'mww_debts', 'mww_invest', 'mww_irregular'].some(k => localStorage.getItem(k)); }
+
 // Payment methods in the draft
 function setupMethodOpts() { return SETUP.methods.map((m, k) => [m.id, (m.label || '').trim() || 'Method ' + (k + 1)]); }
 function setupFixBillMethods() {   // a bill pointing at a removed method moves to the default one
@@ -6162,9 +6709,6 @@ function setupAddSuggestedBill(name, cat) {
   saveSetup(); renderSetup();
 }
 
-// ── Budget vs Fixed Costs ──
-const NOTE_FIXED = `<div class="setup-note"><b>Fixed Costs are exact.</b> The real amount that leaves your account on its due day — Plan uses these for each paycheck's math. <b>The Budget (later) is overall planning</b>, so the two can differ on purpose. If you plan for a different amount than the bill, put it in Budgeted.</div>`;
-const NOTE_BUDGET = `<div class="setup-note"><b>The Budget is for overall planning</b> — monthly ballparks by category, including things that aren't bills. <b>Fixed Costs are exact</b> amounts on a due day. Where an item overlaps a fixed cost it's shown underneath; they can differ — e.g. a mortgage line that includes extra principal, or utilities as a year-round average.</div>`;
 // Which fixed costs overlap each budget line (by name / category)
 const BUDGET_BILL_MATCH = {
   mortgage:   b => /mortgage|\brent\b/i.test(b.name),
@@ -6200,7 +6744,7 @@ const SR = {
   billsPick() {
     const have = new Set(SETUP.bills.map(b => b.name));
     const sugg = SETUP_BILL_SUGGEST.filter(([n]) => !have.has(n));
-    return `${NOTE_FIXED}<div class="setup-help">Tap the ones you pay every month. You'll add amounts on the next screen.</div>
+    return `<div class="setup-help">Tap the ones you pay every month. You'll add amounts on the next screen.</div>
       ${sugg.length ? `<div class="setup-chips" style="margin-bottom:14px;">${sugg.map(([n, c]) => `<button class="sign-btn" onclick='setupAddSuggestedBill(${JSON.stringify(n)}, ${JSON.stringify(c)})'>+ ${esc(n)}</button>`).join('')}</div>` : ''}
       <div style="display:flex;gap:8px;margin-bottom:14px;">
         <input class="inp" id="setupNewBill" placeholder="Something else…" autocomplete="off" style="flex:1;padding:10px 11px;" onkeydown="if(event.key==='Enter')setupAddCustomBill()">
@@ -6213,7 +6757,7 @@ const SR = {
     if (!SETUP.bills.length) return '<div class="setup-help">No bills yet — go back and pick some.</div>';
     const total = SETUP.bills.reduce((t, b) => t + (parseFloat(b.amt) || 0), 0);
     const budTot = SETUP.bills.reduce((t, b) => t + (parseFloat(b.budgeted) || parseFloat(b.amt) || 0), 0);
-    return `${NOTE_FIXED}<div class="setup-card" style="padding:4px 12px;">
+    return `<div class="setup-card" style="padding:4px 12px;">
         <div class="setup-bill-row wb" style="border:none;padding-bottom:0;"><span class="field-lbl" style="margin:0;">Bill</span><span class="field-lbl" style="margin:0;text-align:right;">Exact</span><span class="field-lbl" style="margin:0;text-align:right;">Budgeted</span><span class="field-lbl" style="margin:0;text-align:right;">Due</span></div>
         ${SETUP.bills.map((b, i) => `<div class="setup-bill-row wb">
           <span class="xs" style="font-size:13px;white-space:nowrap;">${esc(b.name)}</span>
@@ -6257,17 +6801,19 @@ const SR = {
       </div>`).join('')}`;
   },
   income() {
-    const pay = parseFloat(SETUP.pay.amount) || 0;
-    const hhM = SETUP.household.on ? hhMonthly(SETUP.household.sources) : 0;
-    const est = pay * 26 / 12 + hhM;
-    return `${NOTE_BUDGET}<div class="setup-card"><div class="setup-grid">${sField('budget.income', SETUP.household.on ? 'Household monthly take-home' : 'Monthly take-home income', { type:'number', ph:'0.00', full:true })}</div></div>
-      ${pay || hhM ? `<div class="setup-help">${pay ? 'Your paycheck × 26 ÷ 12 ≈ ' + fmtD(pay * 26 / 12) : ''}${hhM ? (pay ? ' + ' : '') + 'other household income ≈ ' + fmtD(hhM) : ''} = ${fmtD(est)}.</div>
-        <button class="sign-btn" style="width:100%;" onclick="setupSet('budget.income', '${est.toFixed(2)}')">Use ${fmt(est)}</button>` : ''}`;
+    const H = SETUP.household;
+    const L = incomeLines(setupPaySrc(), H.on && H.me ? H.me : 'Your paychecks', H.on ? H.sources : []);
+    const opt = (k, t, s) => `<div class="plan-opt${Math.abs((parseFloat(SETUP.budget.income) || 0) - L[k]) < 0.01 ? ' on' : ''}" onclick="setupSet('budget.income', '${L[k].toFixed(2)}')"><div class="po-dot"></div><div>
+        <div class="po-t">${t} · ${fmt(L[k])}</div><div class="po-s">${s}</div><div class="po-n">${L.rows.map(r => esc(r.name) + ' ' + fmt(r[k])).join(' + ')}</div></div></div>`;
+    return `${L.rows.length ? `<div class="setup-help">From the paychecks you entered:</div>
+        ${opt('typical', L.typical === L.avg ? 'Your month' : 'Typical month', L.typical === L.avg ? 'What your paychecks add up to in a month.' : 'Two paychecks if paid every 2 weeks, four if weekly. The extra paychecks become a bonus when they come.')}
+        ${L.typical === L.avg ? '' : opt('avg', 'Yearly average', 'Every paycheck in the year, spread across 12 months.')}` : ''}
+      <div class="setup-card"><div class="setup-grid">${sField('budget.income', L.rows.length ? 'Or type your own number' : H.on ? 'Household monthly take-home' : 'Monthly take-home income', { type:'number', ph:'0.00', full:true })}</div></div>`;
   },
   essGroup(gi) {
     const g = SETUP.budget.essential[gi];
     const tot = g.items.reduce((t, i) => t + (parseFloat(i.val) || 0), 0);
-    return `${gi === 0 ? NOTE_BUDGET : ''}<div class="setup-help">Budget · Essential · ${gi + 1} of ${SETUP.budget.essential.length}. Monthly planning amounts — leave blank what doesn't apply. Lines that overlap a fixed cost show it underneath; tap Use to copy it.</div>
+    return `<div class="setup-help">Budget · Essential · ${gi + 1} of ${SETUP.budget.essential.length}. Monthly planning amounts — leave blank what doesn't apply. Lines that overlap a fixed cost show it underneath; tap Use to copy it.</div>
       <div class="setup-card">${setupRows(g.items, `budget.essential.${gi}.items`)}</div>
       <div class="setup-help">${esc(g.group)} so far: ${fmtD(tot)} / month</div>`;
   },
@@ -6288,6 +6834,67 @@ const SR = {
           ${sField(`funds.${i}.planned`, 'Planned', { type:'number', ph:'0' })}
         </div></div>`).join('')}
       ${SETUP.funds.length < 6 ? `<button class="add-btn" onclick="setupAdd('funds', {name:'',planned:''})">+ Add a fund</button>` : ''}`;
+  },
+  goalCats() {
+    return `<div class="setup-help">Categories group goals that do the same job. These four are a good start: rename them, change what belongs in them, or add your own. Tap a dot to change its color.</div>
+      ${goalCatsHtml(SETUP.goals.cats, { field: (p, l, ph) => sField('goals.' + p, l, { ph }), remove: i => `setupRemoveGoalCat(${i})`, color: i => `recolorGoalCat(SETUP.goals.cats[${i}]);saveSetup();renderSetup();`,
+        add: "setupAdd('goals.cats', {id:'c'+Date.now(),name:'',hint:'',color:nextGoalColor(SETUP.goals.cats)})" })}`;
+  },
+  goalTiers() {
+    return `<div class="setup-help">Tiers are the order you tackle things in. Name them however you like. There are always three, because the Report Card has three levels: finish every goal in the first tier to clear Level 1, and so on.</div>
+      ${goalTiersHtml({ field: (p, l, ph) => sField('goals.' + p, l, { ph }) })}`;
+  },
+  goalPick() {
+    const G = SETUP.goals, n = setupPickedGoals().length;
+    return `<div class="setup-help">Tap the ones you want to work on. You'll choose how important each one is next.</div>
+      ${G.cats.map(c => { const rows = G.list.map((g, i) => ({ g, i })).filter(x => goalCatOf(x.g.cat, G).id === c.id);
+        return rows.length ? `<div class="gs-h" style="--fc:${c.color};">${esc(c.name || 'Unnamed category')}</div><div class="setup-card" style="padding:0;">${rows.map(({ g, i }) => `<div class="setup-check" onclick="setupToggleGoal(${i})"><div class="setup-box${g.on ? ' on' : ''}">${g.on ? '✓' : ''}</div>
+          <div style="flex:1;min-width:0;font-size:13px;line-height:1.4;${g.on ? '' : 'color:var(--text2);'}">${esc(g.text || 'Unnamed goal')}</div>${g.own ? `<span class="setup-x" onclick="event.stopPropagation();setupRemove('goals.list', ${i})">✕</span>` : ''}</div>`).join('')}</div>` : ''; }).join('')}
+      <div class="gs-h" style="--fc:var(--text);">Something else?</div>
+      <div style="display:flex;gap:8px;">
+        <input class="inp" id="setupNewGoal" placeholder="e.g. Pay off the car early" autocomplete="off" style="flex:1;padding:10px 11px;" onkeydown="if(event.key==='Enter')setupAddGoal()">
+        <button class="sign-btn sp" style="flex:0 0 auto;padding:0 14px;" onclick="setupAddGoal()">+ Add</button>
+      </div>
+      <div class="setup-help" style="margin-top:12px;">${n} picked.</div>`;
+  },
+  goalSort() {
+    const G = SETUP.goals, L = setupPickedGoals();
+    if (!L.length) return '<div class="setup-help">No goals picked yet. Go back to choose some, or tap Next to skip.</div>';
+    return `<div class="setup-help">Reword a goal if you like, then pick its category and tier. ${G.tiers.map(t => esc(t.name) + ' = ' + esc(t.desc)).join('. ')}.</div>
+      ${L.map(({ g, i }) => `<div class="setup-hb gcfg" style="--fc:${goalCatOf(g.cat, G).color};">
+        <input class="inp" data-path="goals.list.${i}.text" value="${esc(g.text)}" placeholder="Goal" autocomplete="off" style="margin-bottom:8px;">
+        <select class="inp" data-path="goals.list.${i}.cat" data-live="1" style="margin-bottom:8px;">${G.cats.map(c => `<option value="${esc(c.id)}"${goalCatOf(g.cat, G).id === c.id ? ' selected' : ''}>${esc(c.name || 'Unnamed category')}</option>`).join('')}</select>
+        <div class="gs-tiers">${G.tiers.map(t => `<button class="sign-btn${g.tier === t.id ? ' pickd' : ''}" style="--fc:${TIER_COLOR[t.id]};" onclick="setupSet('goals.list.${i}.tier', ${t.id})">${esc(t.name)}</button>`).join('')}</div>
+      </div>`).join('')}`;
+  },
+  goalStat() {
+    const G = SETUP.goals, L = setupPickedGoals();
+    if (!L.length) return '<div class="setup-help">No goals picked. Tap Next to skip.</div>';
+    const ST = [['green', 'On track', 'var(--green)'], ['yellow', 'Partly', 'var(--yellow)'], ['red', 'Not yet', 'var(--red)'], ['', 'Not sure', 'var(--sub)']];
+    const c = s => L.filter(x => x.g.status === s).length;
+    return `<div class="setup-help">An honest first read is all you need. You can change these any time by tapping a goal's dot on the Goals page.</div>
+      ${G.tiers.map(t => { const rows = L.filter(x => x.g.tier === t.id);
+        return rows.length ? `<div class="gs-h" style="--fc:${TIER_COLOR[t.id]};">${esc(t.name)} <span>${esc(t.desc)}</span></div>${rows.map(({ g, i }) => `<div class="setup-hb"><div class="gs-name">${esc(g.text)}</div>
+          <div class="gs-stat">${ST.map(([v, lbl, col]) => `<button class="sign-btn${g.status === v ? ' pickd' : ''}" style="--fc:${col};" onclick="setupSet('goals.list.${i}.status', '${v}')">${lbl}</button>`).join('')}</div></div>`).join('')}` : ''; }).join('')}
+      <div class="setup-help" style="margin-top:12px;">${c('green')} on track · ${c('yellow')} partly · ${c('red')} not yet · ${c('')} not sure</div>`;
+  },
+  irrIncome() {
+    const L = SETUP.irrIncome;
+    return `<div class="setup-help">A bonus, tax refund, quarterly payout, something you're selling. Only add money you're counting on. Maybes belong in Accelerators, near the end.</div>
+      ${L.map((b, i) => sCard(`Income ${i + 1}${b.name ? ' · ' + esc(b.name) : ''}`, `setupRemove('irrIncome', ${i})`, `<div class="setup-grid">
+          ${sField(`irrIncome.${i}.name`, 'What is it', { ph:'e.g. Tax refund' })}
+          ${sField(`irrIncome.${i}.amt`, 'Amount', { type:'number', ph:'0.00' })}
+          ${sChips(`irrIncome.${i}.cadence`, IRR_CADENCE, 'How often', true)}
+          ${sField(`irrIncome.${i}.date`, b.cadence ? 'First date' : 'Date', { type:'date', full: !b.cadence })}
+          ${b.cadence ? sField(`irrIncome.${i}.endDate`, 'Ends (optional)', { type:'date' }) : ''}
+        </div>`)).join('')}
+      <button class="add-btn" onclick="setupAdd('irrIncome', {name:'',amt:'',cadence:'',date:'',endDate:''})">+ Add income</button>
+      <div class="setup-help" style="margin-top:12px;">${L.length ? setupValidIrrIncome().length + ' of ' + L.length + ' ready. Anything without a name, amount or date is skipped.' : 'None? Just tap Next.'}</div>`;
+  },
+  basis() {
+    return `<div class="setup-help">Expense Planning shows one period at a time, plus the next two. This sets how long a period is. Your paychecks show up on their real dates either way, and you can switch any time.</div>
+      ${planOptsHtml(planOptions(setupPayDates(), setupPlanSources(), setupPayFreq()), setupPlanPick(), o => o.off ? "showToast('Add a payday for this income first')" : `setupSet('plan', {basis:'${o.basis}',src:'${o.src}'})`)}
+      <div class="setup-help" style="margin-top:10px;">Not sure? Pick Monthly.</div>`;
   },
   surplus()  { return SETUP_RENDER.projParts().surplus; },
   projList() { return `<div class="setup-help">Add them in priority order — use ↑ ↓ to rearrange.</div>` + SETUP_RENDER.projParts().list; },
@@ -6317,14 +6924,78 @@ const SETUP_AREA = {
   debt:   ['Debt',             'var(--red)'],
   inv:    ['Investments',      '#b48cf5'],
   proj:   ['Projects',         'var(--blue)'],
-  goals:  ['Goals',            'var(--green)'],
+  goals:  ['Goals',            'var(--peach)'],
   setup:  ['Setup',            'var(--sub)'],
 };
+// "Where this goes" — shown at the top of every step: which pages use the answer, and what it doesn't touch
+const D_BILLS = ['Fixed Costs, and the bill list on Expense Planning', 'Subtracting each bill from the period its due day falls in. Bills marked Essential also set your Emergency Fund targets.', 'The Budget. It has its own numbers, so the two can differ.'];
+const D_BUDGET = ['The Budget page', 'Checking that a normal month of income covers a normal month of spending. Ballparks are fine.', 'Expense Planning. Nothing here adds or changes a bill.'];
+const SETUP_DEST = {
+  pay:       ['Paycheck Schedule and Expense Planning', 'Adding your pay to the period each payday falls in. The balance is your starting point.', 'The Budget’s monthly income. You set that in its own step, and we’ll suggest a number from these.'],
+  household: ['Paycheck Schedule and Expense Planning', 'Adding each paycheck to the period its payday falls in.', 'The Budget’s monthly income, which has its own step.'],
+  irrIncome: ['Paycheck Schedule and Expense Planning', 'Adding the money to the one period it lands in.', 'The Budget. One-time money shouldn’t make a normal month look bigger.'],
+  basis:     ['Expense Planning and Home', 'Deciding where one period ends and the next begins.', 'Your paychecks, bills or Budget. Only how they’re grouped.'],
+  billsPick: D_BILLS, billsAmt: D_BILLS,
+  methods:   ['Fixed Costs and Expense Planning', 'Showing what each bill is paid from. Each credit card gets a line under Adjustments for what you owe on it.', 'Any totals.'],
+  billsHow:  ['Fixed Costs and Emergency Fund', 'Labels on each bill. Essential bills add up to what one month of emergency fund has to cover.', 'The Budget.'],
+  irregular: ['Fixed Costs and Expense Planning', 'Subtracting each cost from the one period it lands in.', 'The Budget.'],
+  income:    ['The Budget page', 'The number your whole Budget is measured against.', 'Expense Planning, which uses your real paychecks.'],
+  ess: D_BUDGET, disc: D_BUDGET,
+  saving:    ['The Budget page', 'Your savings rate, one of your Report Card grades.', 'Investments and Emergency Fund balances. You update those on their own pages.'],
+  funds:     ['The bottom of the Budget page', 'A reminder of what you’re planning for and about how much it costs.', 'Projects. To work out when you’ll get there, add it in the Projects steps too.'],
+  ef:        ['The Emergency Fund page', 'Showing how many months your essential bills are covered.', 'Your bank balance in Expense Planning.'],
+  debts:     ['The Debt page', 'Tracking what you owe and how fast it’s going down. A project can use a debt’s balance as its target.', 'Your bills. The monthly payment has to be a Fixed Cost to count in Expense Planning.'],
+  invFunds:  ['The Investments page', 'Tracking balances, what you’ve put in, and growth.', 'Everything else. Investments stand alone.'],
+  invContrib:['The Investments page', 'Working out growth: balance minus what you put in.', 'Everything else.'],
+  surplus:   ['The Projects page', 'Every project’s finish date: what’s left to save ÷ this number.', 'Expense Planning. To set the money aside there, add it as an adjustment.'],
+  projList:  ['The Projects page', 'A list in priority order, each with a finish date.', 'Expense Planning and the Budget.'],
+  projPay:   ['Pay History on the Projects page', 'Lowering what’s left on each project.', 'Expense Planning, Debt and Investments.'],
+  projPlan:  ['The Projects page', 'A preview of what you’ll see there.', ''],
+  accel:     ['The bottom of the Projects page', 'A list of maybes that could speed up your plan.', 'Expense Planning. Money you’re sure of goes in one-time income instead.'],
+  goalCats:  ['The Goals page', 'Color-coding your goals.', 'Any numbers.'],
+  goalTiers: ['Goals and Report Card', 'The order your goals are tackled in. Each tier is one Report Card level.', 'Any numbers.'],
+  goalPick:  ['The Goals page', 'Your goal list.', 'Any numbers.'],
+  goalSort:  ['Goals and Report Card', 'Where each goal shows up, and which level it counts toward.', 'Any numbers.'],
+  goalStat:  ['Goals and Report Card', 'Your starting level and grades, and what to focus on first.', 'Any numbers.'],
+};
+function setupDestHtml(key) {
+  const d = SETUP_DEST[key.replace(/^ess\d+$/, 'ess')];
+  return d ? `<div class="dest"><div class="dest-r"><span>Goes to</span><span>${d[0]}</span></div><div class="dest-r"><span>Used for</span><span>${d[1]}</span></div>${d[2] ? `<div class="dest-r no"><span>Doesn’t touch</span><span>${d[2]}</span></div>` : ''}</div>` : '';
+}
+
+// How the pages fit together. Used at the start of the questionnaire and on How To Use This (where each box opens its page).
+function flowHtml(links) {
+  const go = js => links ? ` onclick="${js}"` : '';
+  const node = (n, c, t, q, d, ins, js) => `<div class="fl-node" style="--fc:${c};"${go(js)}><div class="fl-top"><span class="fl-n">${n}</span><span class="fl-t">${t}</span><span class="fl-q">${q}</span></div>
+      <div class="fl-d">${d}</div><div class="fl-in">${ins}</div></div>`;
+  const mini = (c, t, d, js) => `<div class="fl-mini" style="--fc:${c};"${go(js)}><div class="fl-t">${t}</div><div class="fl-d">${d}</div></div>`;
+  const arrow = t => `<div class="fl-c"><i></i><span>${t}</span></div>`;
+  return `<div class="flow${links ? ' links' : ''}">
+    ${node(1, 'var(--yellow)', 'Budget', 'a normal month', 'The big picture. Does your income cover your life, with room to save?', '<b>Monthly income</b> minus <b>rough spending by category</b>', "navTo('budget')")}
+    ${arrow('The idea is set. Now use real amounts and dates.')}
+    ${node(2, 'var(--green)', 'Expense Planning', 'real dates', 'What actually comes in and goes out. Will you be okay this period, next period, and two out?', '<b>Paycheck Schedule</b> minus <b>Fixed Costs</b>', "navTo('expense')")}
+    ${arrow('Whatever’s left over is your surplus.')}
+    ${node(3, 'var(--blue)', 'Projects', 'the leftover', 'Put the surplus to work on one thing at a time, and see when each will be done.', '<b>Surplus</b> ÷ <b>your list, in order</b>', "navTo('projects')")}
+    ${arrow('Update these as the money lands.')}
+    <div class="fl-row">
+      ${mini('var(--red)', 'Debt', 'What you owe. A project can aim at one.', 'goToDebt()')}
+      ${mini('var(--teal)', 'Emergency Fund', 'Months of essential bills covered.', 'goToEF()')}
+      ${mini('#b48cf5', 'Invest&shy;ments', 'Balances and growth.', 'goToInvest()')}
+    </div>
+    ${arrow('Most of it feeds one check on how you’re doing.')}
+    <div class="fl-node" style="--fc:var(--peach);"${go('goToGoals()')}><div class="fl-top"><span class="fl-t">Goals & Report Card</span><span class="fl-q">how it’s going</span></div>
+      <div class="fl-d">What matters to you, in order, with a grade and the next thing to work on.</div></div>
+  </div>`;
+}
+
 function setupSteps() {
   const st = [
     ['welcome', 'Welcome',        'setup',  'Let’s set up your budget',              () => SETUP_RENDER.welcome()],
+    ['map',     'Welcome',        'setup',  'How it all fits together',               () => SETUP_RENDER.map()],
     ['pay',     'Paychecks',      'plan',   'How do you get paid?',                   () => SETUP_RENDER.pay()],
     ...(SETUP.household.on ? [['household', 'Paychecks', 'plan', 'Who else brings in income?', () => SETUP_RENDER.household()]] : []),
+    ['irrIncome','Paychecks',     'plan',   'Any income that isn’t a regular paycheck?', SR.irrIncome],
+    ['basis',   'Paychecks',      'plan',   'How do you like to plan?',               SR.basis],
     ['billsPick','Fixed Costs',   'plan',   'Which bills do you have?',               SR.billsPick],
     ['billsAmt','Fixed Costs',    'plan',   'Exactly how much is each, and when?',    SR.billsAmt],
     ['methods', 'Fixed Costs',    'plan',   'How many ways do you pay bills?',        SR.methods],
@@ -6344,7 +7015,11 @@ function setupSteps() {
     ['projPay', 'Projects',       'proj',   'Already put money toward any?',          SR.projPay],
     ['projPlan','Projects',       'proj',   'Here’s your plan',                       SR.projPlan],
     ['accel',   'Accelerators',   'proj',   'Any extra money on the horizon?',        () => SETUP_RENDER.accel()],
-    ['goals',   'Goals',          'goals',  'What are your financial goals?',         () => SETUP_RENDER.goals()],
+    ['goalCats','Goals',          'goals',  'What kinds of goals do you have?',       SR.goalCats],
+    ['goalTiers','Goals',         'goals',  'What comes first, second and third?',    SR.goalTiers],
+    ['goalPick','Goals',          'goals',  'Which goals are yours?',                 SR.goalPick],
+    ['goalSort','Goals',          'goals',  'Where does each goal belong?',           SR.goalSort],
+    ['goalStat','Goals',          'goals',  'Where do you stand today?',              SR.goalStat],
     ['review',  'Review',         'setup',  'Review & apply',                         () => SETUP_RENDER.review()],
   ];
   return st.map(([key, sec, area, q, r]) => ({ key, sec, area, q, r }));
@@ -6353,18 +7028,26 @@ function setupSteps() {
 const SETUP_RENDER = {
   welcome() {
     const started = JSON.stringify(SETUP) !== JSON.stringify({ ...blankSetup(), step: SETUP.step });
+    const fresh = setupIsFresh(), chip = k => `<span class="setup-for" style="--for:${SETUP_AREA[k][1]};margin:0;">${SETUP_AREA[k][0]}</span>`;
     return `
-      <div class="setup-card" style="line-height:1.7;font-size:13px;color:var(--text2);">
-        This walks through every page of the app — paychecks (yours, or a whole household's), fixed costs, budget, savings, debt, investments, projects and goals — one step at a time.
-        <br><br><b style="color:var(--text);">Fixed Costs vs Budget:</b> fixed costs are your exact bills on their due days; the budget is overall monthly planning. They overlap, and they're allowed to differ.
-        <br><br>Your answers save as you go as a <b style="color:var(--text);">separate draft</b>. Nothing in the app changes until the last step, where you can export a backup and then choose to <b style="color:var(--text);">Apply</b>.
-        <br><br>Every step's title says which part of the app it fills: <b style="color:var(--green);">Expense Planning</b> (paychecks, fixed costs and payment methods — what the Plan page runs on), <b style="color:var(--yellow);">Budget</b> (monthly planning), or another page like Debt or Projects.
-        <br><br>Skip anything you don't know yet; it can be filled in later on each page.
+      <div class="setup-card" style="line-height:1.65;font-size:13.5px;color:var(--text2);">
+        One question at a time, and we'll fill in every page for you. Skip anything you don't know yet; you can add it later.
+        <br><br>Every step tells you <b style="color:var(--text);">where your answer goes</b>, what it's used for, and what it doesn't touch. Each part of the app has its own color:
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 2px;">${['plan', 'budget', 'ef', 'debt', 'inv', 'proj', 'goals'].map(chip).join('')}</div>
+      </div>
+      <div class="setup-card" style="line-height:1.65;font-size:13.5px;color:var(--text2);">
+        <b style="color:var(--text);">Handy to have nearby:</b> a recent pay stub, your bills with due dates, and balances for any loans or accounts you want to track.
+        <br><br>Your answers save as you go. ${fresh ? 'Nothing shows up in the app until you finish the last step.' : 'They stay separate from the app, and nothing changes until you choose Apply on the last step.'}
       </div>
       ${started ? `<div style="text-align:center;margin-top:6px;"><span onclick="setupRestart()" style="font-family:var(--mono);font-size:11px;color:var(--red);cursor:pointer;">Clear answers & start over</span></div>` : ''}`;
   },
+  map() {
+    return `<div class="setup-help">Three phases, in order. Each page keeps its own numbers, so changing one doesn't quietly change another.</div>
+      ${flowHtml(false)}
+      <div class="setup-help">We'll start with your paychecks and bills, because they help you fill in the Budget.</div>`;
+  },
   pay() {
-    const H = SETUP.household;
+    const H = SETUP.household, f = SETUP.pay.freq;
     return `<div class="setup-card"><div class="setup-card-hdr"><span>Who's in this budget?</span></div>
       <div style="display:flex;gap:8px;">
         <button class="sign-btn${H.on ? '' : ' sp'}" style="flex:1;" onclick="setupSet('household.on', false)">${MWW_ICON('user')}Just me</button>
@@ -6373,18 +7056,21 @@ const SETUP_RENDER = {
       ${H.on ? `<div class="setup-grid" style="margin-top:10px;">${sField('household.me', 'Your name', { ph:'e.g. Sam', full:true })}</div>
         <div class="setup-help" style="margin:8px 0 0;">Start with your own pay here — the next screen adds everyone else's income, each on its own schedule.</div>` : ''}
     </div>
-    <div class="setup-card"><div class="setup-grid">
+    <div class="setup-card"><div class="setup-card-hdr"><span>How often are you paid?</span></div>
+      ${sChips('pay.freq', Object.entries(HH_FREQ).map(([k, v]) => [k, v.lbl]), '', true)}
+      ${f === 'weekly' || f === 'biweekly' ? `<div class="setup-grid" style="margin-top:12px;">${sField('pay.lastPayday', 'Most recent payday', { type:'date', full:true })}</div><div class="setup-help" style="margin:8px 0 0;">Every payday after this one is worked out for you, ${f === 'weekly' ? 'one week' : 'two weeks'} apart.</div>`
+        : f ? `<div class="setup-grid" style="margin-top:12px;">${f === 'monthly' ? sField('pay.d1', 'Payday (day of the month)', { type:'number', ph:'1', full:true }) : sField('pay.d1', 'First payday', { type:'number', ph:'1', live:true }) + sField('pay.d2', 'Second payday', { type:'number', ph:'15', live:true })}</div>
+          <div class="setup-help" style="margin:8px 0 0;">The day of the month, like ${f === 'monthly' ? '1' : '1 and 15'}. Use 31 for the last day of the month.</div>` : ''}
+    </div>
+    ${f ? `<div class="setup-card"><div class="setup-grid">
       ${sField('pay.amount', H.on ? 'Your take-home per paycheck' : 'Take-home per paycheck', { type:'number', ph:'0.00', full:true })}
-      ${sField('pay.lastPayday', 'Most recent payday', { type:'date' })}
-      ${sField('pay.balance', 'Checking balance now', { type:'number', ph:'Optional' })}
+      ${sField('pay.balance', 'Checking balance now', { type:'number', ph:'Optional', full:true })}
     </div></div>
-    <div class="setup-help">Paychecks are treated as every 2 weeks. The payday sets your pay periods; the balance seeds the Plan page's Current standing${SETUP.household.on ? ' (enter the shared account the bills come out of)' : ''}.</div>
-    <div class="setup-card"><div class="setup-card-hdr"><span>Do your paychecks differ?</span></div><div class="setup-grid">
-      ${sField('pay.p1', 'Paycheck 1 · covers the 1st', { type:'number', ph:'Optional' })}
-      ${sField('pay.p2', 'Paycheck 2 · mid-month', { type:'number', ph:'Optional' })}
-      ${sField('pay.p3', 'Paycheck 3 — the extra mid-month one, about twice a year', { type:'number', ph:'Optional', full:true })}
+    <div class="setup-help">The balance is where Current starts on Expense Planning, and bills due before today start out checked off as paid${H.on ? ' (enter the shared account the bills come out of)' : ''}.</div>` : ''}
+    ${f === 'biweekly' || f === 'semimonthly' ? `<div class="setup-card"><div class="setup-card-hdr"><span>Do your paychecks differ?</span></div><div class="setup-grid">
+      ${hhSlotLabels(setupPaySrc()).map(([k, l]) => sField('pay.' + k, l, { type:'number', ph:'Optional', full: k === 'p3' })).join('')}
     </div></div>
-    <div class="setup-help">Optional. Paycheck 1 is the one whose pay period includes the 1st (it pays the 1st-of-month bills, and often lands at the end of the month before); Paycheck 2 pays the mid-month bills; Paycheck 3 is the occasional extra one in between. Blank = the take-home amount above. Raises or stretches of different pay can be added later as date rules on the Paycheck Schedule.</div>`;
+    <div class="setup-help">Optional. Blank = the take-home amount above.${f === 'biweekly' ? ' Paycheck 1 is the one whose two weeks include the 1st (it often lands at the end of the month before); Paycheck 2 pays the mid-month bills; Paycheck 3 is the occasional extra one in between.' : ''} Raises or stretches of different pay can be added later as date rules on the Paycheck Schedule.</div>` : ''}`;
   },
   household() {
     const S = SETUP.household.sources;
@@ -6412,7 +7098,7 @@ const SETUP_RENDER = {
         })()}`);
       }).join('')}
       <button class="add-btn" onclick="setupAdd('household.sources', {key:'k'+Date.now(),name:'',amt:'',freq:'biweekly',anchor:'',d1:'',d2:'',p1:'',p2:'',p3:'',rules:[],ovs:[]})">+ Add an income source</button>
-      <div class="setup-help" style="margin-top:12px;">${S.length ? 'About ' + fmt(hhMonthly(S)) + ' / month from ' + S.length + ' source' + (S.length > 1 ? 's' : '') + '. ' : ''}Your paydays set the pay periods; each of these is added to the period it lands in. You can change them any time in Paycheck Schedule › Pay Plan.</div>`;
+      <div class="setup-help" style="margin-top:12px;">${S.length ? 'About ' + fmt(hhMonthly(S)) + ' / month from ' + S.length + ' source' + (S.length > 1 ? 's' : '') + '. ' : ''}You can change them any time in Paycheck Schedule › Edit pay.</div>`;
   },
   bills() {
     const total = SETUP.bills.reduce((t, b) => t + (parseFloat(b.amt) || 0), 0);
@@ -6495,7 +7181,7 @@ const SETUP_RENDER = {
     const debtOpts = [['', 'None'], ...SETUP.debts.map((d, di) => [String(di), d.name || 'Debt ' + (di + 1)])];
 
     // Suggested surplus = paycheck + other income − bills − discretionary − saving (not already a bill), per paycheck
-    const PER = 12 / 26;
+    const PER = 1 / payPerMo(setupPayFreq());
     const pay   = n(SETUP.pay.amount);
     const other = n(P.otherIncome);
     const hhPer = SETUP.household.on ? hhMonthly(SETUP.household.sources) * PER : 0;
@@ -6517,7 +7203,7 @@ const SETUP_RENDER = {
         ${calcLine('Suggested surplus', fmtD(sugg), 'color:var(--green);font-weight:600;')}
         <button class="sign-btn sp" style="width:100%;margin:8px 0 6px;" onclick="setupSet('projects.surplus', '${sugg.toFixed(2)}')">Use ${fmt(sugg)} per paycheck</button>
       </div>
-      <div class="setup-help">Monthly amounts are converted to per-paycheck (× 12 ÷ 26). ${pay ? '' : 'Add your take-home pay on the Paychecks step for a real number.'}</div>`;
+      <div class="setup-help">${setupPayFreq() === 'monthly' ? '' : 'Monthly amounts are split across your paychecks (÷ ' + payPerMo(setupPayFreq()).toFixed(2).replace(/\.?0+$/, '') + ' a month). '}${pay ? '' : 'Add your take-home pay on the Paychecks step for a real number.'}</div>`;
     const suggPh = sugg ? sugg.toFixed(2) : '0.00';
 
     // Live plan preview (same math as the Projects page)
@@ -6530,7 +7216,7 @@ const SETUP_RENDER = {
       const remaining = Math.max(0, budget - paid);
       let eta = '—';
       if (remaining < 1 && budget > 0) eta = 'DONE';
-      else if (pj.saving && surplus > 0) { cum += remaining / surplus; eta = fmtShortDate(new Date(Date.now() + cum * PAYCHECK_MS)); }
+      else if (pj.saving && surplus > 0) { cum += remaining / surplus; eta = fmtShortDate(new Date(Date.now() + cum * payMs(setupPayFreq()))); }
       return { name: pj.name, budget, paid, remaining, eta, saving: pj.saving };
     });
     const preview = prev.length ? `<div class="ctbl" style="--cols:minmax(0,1fr) 78px 74px 62px;margin-bottom:10px;">
@@ -6640,24 +7326,6 @@ const SETUP_RENDER = {
       <button class="add-btn" onclick="setupAdd('accel', {name:'',date:'',amt:'',notes:''})">+ Add an accelerator</button>
       <div class="setup-help" style="margin-top:12px;">Possible one-time money — bonuses, extra paychecks, refunds. Optional.</div>`;
   },
-  goals() {
-    const tierOpts = [[1,'Tier 1'], [2,'Tier 2'], [3,'Tier 3']];
-    const catOpts = [['blue','Short-Term Safety'], ['green','Long-Term'], ['yellow','Mid-Range'], ['peach','Post-Core']];
-    return `<div class="field-lbl" style="margin:0 2px 6px;">Starter goals · ✓ keep</div>
-      <div class="setup-card" style="padding:0;">${DEFAULT_GOALS.map(g => {
-        const on = SETUP.goals.keep.includes(g.id);
-        return `<div class="setup-check" onclick="setupToggleGoal('${g.id}')"><div class="setup-box${on ? ' on' : ''}">${on ? '✓' : ''}</div>
-          <div style="flex:1;min-width:0;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;${on ? '' : 'color:var(--sub);'}">${esc(g.text)}</div>
-          <span style="font-family:var(--mono);font-size:9px;color:var(--sub2);">T${g.tier}</span></div>`;
-      }).join('')}</div>
-      ${SETUP.goals.custom.map((g, i) => sCard(`Your goal ${i + 1}`, `setupRemove('goals.custom', ${i})`, `<div class="setup-grid">
-          ${sField(`goals.custom.${i}.text`, 'Goal', { ph:'e.g. Pay off car early', full:true })}
-          ${sField(`goals.custom.${i}.details`, 'Details', { ph:'Optional — amounts, accounts, how you\'ll know it\'s done', full:true })}
-          ${sChips(`goals.custom.${i}.tier`, tierOpts, 'Tier', true)}
-          ${sChips(`goals.custom.${i}.cat`, catOpts, 'Category', true)}
-        </div>`)).join('')}
-      <button class="add-btn" onclick="setupAdd('goals.custom', {text:'',details:'',tier:1,cat:'blue'})">+ Add your own goal</button>`;
-  },
   review() {
     const n = v => parseFloat(v) || 0;
     const bills = setupValidBills();
@@ -6666,33 +7334,44 @@ const SETUP_RENDER = {
     const savB = SETUP.budget.saving.reduce((t, i) => t + n(i.val), 0);
     const debts = SETUP.debts.filter(d => d.name.trim());
     const projs = SETUP.projects.list.filter(p => p.name.trim());
-    const goalsN = SETUP.goals.keep.length + SETUP.goals.custom.filter(g => g.text.trim()).length;
+    const goalsN = setupPickedGoals().filter(x => x.g.text.trim()), fresh = setupIsFresh();
     const skipped = SETUP.bills.length - bills.length;
-    const line = (a, b) => `<div class="setup-sum"><span>${a}</span><span>${b}</span></div>`;
-    return `<div class="setup-card">
-        ${line('Paycheck', n(SETUP.pay.amount) ? fmtD(n(SETUP.pay.amount)) + ' every 2 weeks' : '—')}
-        ${SETUP.household.on ? line('Household income', SETUP.household.sources.filter(x => n(x.amt)).length + ' sources · ≈ ' + fmt(hhMonthly(SETUP.household.sources)) + '/mo') : ''}
-        ${(SETUP.pay.p1 !== '' || SETUP.pay.p2 !== '' || SETUP.pay.p3 !== '') ? line('Paycheck 1 / 2 / 3', ['p1','p2','p3'].map(k => SETUP.pay[k] !== '' ? fmt(n(SETUP.pay[k])) : '—').join(' / ')) : ''}
-        ${line('Most recent payday', SETUP.pay.lastPayday ? fmtShortDate(parseYmd(SETUP.pay.lastPayday)) : '— (keeps current schedule)')}
-        ${line('Payment methods', SETUP.methods.filter(m => (m.label || '').trim()).length + ' · ' + SETUP.methods.filter(m => m.kind === 'card' && (m.label || '').trim()).length + ' card' + (SETUP.methods.filter(m => m.kind === 'card' && (m.label || '').trim()).length === 1 ? '' : 's'))}
-        ${line('Bills', bills.length + ' · ' + fmtD(bills.reduce((t, b) => t + n(b.amt), 0)) + '/mo')}
-        ${line('One-time / irregular costs', String(setupValidIrregular().length))}
-        ${line('Budget income', fmt(n(SETUP.budget.income)) + '/mo')}
-        ${line('Budget planned', fmt(essB) + ' ess · ' + fmt(discB) + ' disc · ' + fmt(savB) + ' save')}
-        ${line('Savings funds', SETUP.funds.filter(f => f.name.trim()).length)}
-        ${line('Emergency fund', fmtD(n(SETUP.ef.balance)))}
-        ${line('Debts', debts.length + ' · ' + fmt(debts.reduce((t, d) => t + n(d.current), 0)) + ' owed')}
-        ${line('Investments', SETUP.invest.funds.filter(f => f.name.trim()).length + ' accounts · ' + fmt(SETUP.invest.funds.reduce((t, f) => t + n(f.balance), 0)))}
-        ${line('Projects', projs.length + (n(SETUP.projects.surplus) ? ' · ' + fmt(n(SETUP.projects.surplus)) + '/paycheck' : ''))}
-        ${line('Payments (Pay History)', SETUP.projects.payments.filter(x => x.date && n(x.amt) > 0 && x.to).length)}
-        ${line('Accelerators', SETUP.accel.filter(a => a.name.trim()).length)}
-        ${line('Goals', goalsN)}
+    const line = (a, b, key) => `<div class="setup-sum tap" onclick="setupJump('${key}')"><span>${a}</span><span>${b}</span></div>`;
+    const head = k => `<div class="rv-h" style="--for:${SETUP_AREA[k][1]};">${SETUP_AREA[k][0]}</div>`;
+    const pl = setupPlanPick();
+    return `<div class="setup-help">Tap any line to go back and change it.</div><div class="setup-card">
+        ${head('plan')}
+        ${line('Paycheck', n(SETUP.pay.amount) ? fmtD(n(SETUP.pay.amount)) + ' · ' + myPayText(setupPaySrc()) : '—', 'pay')}
+        ${SETUP.household.on ? line('Household income', SETUP.household.sources.filter(x => n(x.amt)).length + ' other · ≈ ' + fmt(hhMonthly(SETUP.household.sources)) + '/mo', 'household') : ''}
+        ${hhSlotLabels(setupPaySrc()).length && (SETUP.pay.p1 !== '' || SETUP.pay.p2 !== '' || SETUP.pay.p3 !== '') ? line(setupPayFreq() === 'biweekly' ? 'Paycheck 1 / 2 / 3' : 'Paycheck 1 / 2', hhSlotLabels(setupPaySrc()).map(([k]) => SETUP.pay[k] !== '' ? fmt(n(SETUP.pay[k])) : '—').join(' / '), 'pay') : ''}
+        ${/weekly/.test(setupPayFreq()) ? line('Most recent payday', SETUP.pay.lastPayday ? fmtShortDate(parseYmd(SETUP.pay.lastPayday)) : '— (keeps current schedule)', 'pay') : ''}
+        ${line('One-time income', String(setupValidIrrIncome().length), 'irrIncome')}
+        ${line('Planning by', esc(planName(pl.basis, setupPlanSources().find(x => x.id === pl.src))), 'basis')}
+        ${line('Payment methods', SETUP.methods.filter(m => (m.label || '').trim()).length + ' · ' + SETUP.methods.filter(m => m.kind === 'card' && (m.label || '').trim()).length + ' card' + (SETUP.methods.filter(m => m.kind === 'card' && (m.label || '').trim()).length === 1 ? '' : 's'), 'methods')}
+        ${line('Bills', bills.length + ' · ' + fmtD(bills.reduce((t, b) => t + n(b.amt), 0)) + '/mo', 'billsAmt')}
+        ${line('One-time / irregular costs', String(setupValidIrregular().length), 'irregular')}
+        ${head('budget')}
+        ${line('Budget income', fmt(n(SETUP.budget.income)) + '/mo', 'income')}
+        ${line('Budget planned', fmt(essB) + ' ess · ' + fmt(discB) + ' disc · ' + fmt(savB) + ' save', 'ess0')}
+        ${line('Savings funds', SETUP.funds.filter(f => f.name.trim()).length, 'funds')}
+        ${head('ef')}
+        ${line('Emergency fund', fmtD(n(SETUP.ef.balance)), 'ef')}
+        ${head('debt')}
+        ${line('Debts', debts.length + ' · ' + fmt(debts.reduce((t, d) => t + n(d.current), 0)) + ' owed', 'debts')}
+        ${head('inv')}
+        ${line('Investments', SETUP.invest.funds.filter(f => f.name.trim()).length + ' accounts · ' + fmt(SETUP.invest.funds.reduce((t, f) => t + n(f.balance), 0)), 'invFunds')}
+        ${head('proj')}
+        ${line('Projects', projs.length + (n(SETUP.projects.surplus) ? ' · ' + fmt(n(SETUP.projects.surplus)) + '/paycheck' : ''), 'projList')}
+        ${line('Payments (Pay History)', SETUP.projects.payments.filter(x => x.date && n(x.amt) > 0 && x.to).length, 'projPay')}
+        ${line('Accelerators', SETUP.accel.filter(a => a.name.trim()).length, 'accel')}
+        ${head('goals')}
+        ${line('Goals', goalsN.length + (goalsN.length ? ' · ' + goalsN.filter(x => x.g.status === 'green').length + ' on track' : ''), 'goalPick')}
       </div>
       ${skipped ? `<div class="setup-help" style="color:var(--yellow);">${skipped} bill${skipped > 1 ? 's are' : ' is'} missing a name, amount or due day (1–28) and will be skipped.</div>` : ''}
-      <div class="setup-card" style="border-color:rgba(240,95,95,0.35);">
-        <div style="font-size:13px;line-height:1.6;color:var(--text2);margin-bottom:12px;"><b style="color:var(--red);">Apply replaces all data on this device</b> — bills, checkmarks, budget, projects, pay history, debt, investments and goals. Theme and text size are kept${SETUP.useCur ? ', and so are your paycheck date rules and the history of investment accounts filled from the app' : ''}.</div>
+      ${fresh ? `<button class="save-btn sg" onclick="applySetup()" style="width:100%;margin:6px 0 0;">Finish & fill in my budget</button>` : `<div class="setup-card" style="border-color:rgba(240,95,95,0.35);">
+        <div style="font-size:13px;line-height:1.6;color:var(--text2);margin-bottom:12px;"><b style="color:var(--red);">Apply replaces everything in this budget</b>: bills, checkmarks, income, projects, pay history, debt, investments and goals. Theme and text size are kept${SETUP.useCur ? ', and so are your paycheck date rules and the history of investment accounts filled from the app' : ''}.</div>
         <button class="save-btn sr" onclick="applySetup()" style="width:100%;margin:0;">Apply & Replace My Data</button>
-      </div>`;
+      </div>`}`;
   },
 };
 
@@ -6701,6 +7380,9 @@ const setupRows = (list, base) => list.map((it, ii) => `<div class="setup-brow">
 
 function setupValidIrregular() {
   return (SETUP.irregular || []).filter(b => (b.name || '').trim() && parseFloat(b.amt) > 0 && /^\d{4}-\d{2}-\d{2}$/.test(b.date || ''));
+}
+function setupValidIrrIncome() {
+  return SETUP.irrIncome.filter(b => (b.name || '').trim() && parseFloat(b.amt) > 0 && /^\d{4}-\d{2}-\d{2}$/.test(b.date || ''));
 }
 function setupValidBills() {
   return SETUP.bills.filter(b => b.name.trim() && parseFloat(b.amt) > 0 && parseInt(b.dueDay) >= 1 && parseInt(b.dueDay) <= 28);
@@ -6714,12 +7396,17 @@ function renderSetup() {
   const secSteps = steps.filter(x => x.sec === step.sec);
   const within = secSteps.length > 1 ? ' · ' + (secSteps.indexOf(step) + 1) + ' of ' + secSteps.length : '';
   const [areaName, areaColor] = SETUP_AREA[step.area] || SETUP_AREA.setup;
-  document.getElementById('setupStepLbl').textContent = ((step.area === 'plan' || step.area === 'budget') && areaName !== step.sec ? areaName + ' · ' : '') + step.sec + within + '  ·  step ' + (i + 1) + ' of ' + steps.length;
-  document.getElementById('setupProg').style.width = ((i + 1) / steps.length * 100) + '%';
+  document.getElementById('setupStepLbl').textContent = step.sec + within + '  ·  step ' + (i + 1) + ' of ' + steps.length;
+  // progress: one colored piece per part of the app
+  const segs = [];
+  steps.forEach((s, k) => { const g = segs[segs.length - 1]; if (g && g.a === s.area) g.n++; else segs.push({ a: s.area, n: 1, from: k }); });
+  document.getElementById('setupSegs').innerHTML = segs.map(g => `<div style="flex:${g.n};--for:${(SETUP_AREA[g.a] || SETUP_AREA.setup)[1]};"><i style="width:${Math.min(1, Math.max(0, (i + 1 - g.from) / g.n)) * 100}%"></i></div>`).join('');
+  document.getElementById('setupCurToggle').style.display = setupIsFresh() ? 'none' : '';
   document.getElementById('setupCurToggle').classList.toggle('on', !!SETUP.useCur);
   const last = i === steps.length - 1;
   document.getElementById('setupBody').innerHTML = `
-    <div class="setup-q"><span class="setup-for" style="--for:${areaColor};">${step.area === 'setup' ? 'Setup' : 'For ' + esc(areaName)}</span><br>${esc(step.q)}</div>
+    <div class="setup-q"><span class="setup-for" style="--for:${areaColor};">${step.area === 'setup' ? 'Setup' : esc(areaName)}</span><br>${esc(step.q)}</div>
+    ${setupDestHtml(step.key).replace('class="dest"', `class="dest" style="--for:${areaColor};"`)}
     ${step.r()}
     <div class="setup-nav">
       ${i > 0 ? `<button class="save-btn ghost" onclick="setupGo(-1)">‹ Back</button>` : ''}
@@ -6776,27 +7463,37 @@ function setupBuildInvest(today) {
 }
 
 function applySetup() {
-  if (!confirm('Replace ALL data on this device with your questionnaire answers?\n\nThis can’t be undone unless you exported a backup.')) return;
+  if (!setupIsFresh() && !confirm('Replace everything in this budget with your questionnaire answers?\n\nThis can’t be undone from the app.')) return;
   const n = v => parseFloat(v) || 0;
   const today = ymd(new Date());
   const KEEP = ['mww_theme', 'mww_zoom', 'mww_last_backup', 'mww_collapsed', 'mww_setup_showcur', 'mww_hide_nums'];
-  if (SETUP.useCur) KEEP.push('mww_pay_rules'); // date rules aren't asked in the questionnaire — keep yours when filling from current
+  if (SETUP.useCur && setupPayFreq() === MY_PAY.freq) KEEP.push('mww_pay_rules'); // date rules aren't asked in the questionnaire — keep yours when filling from current
 
   // Pay schedule
+  const PS = setupPaySrc(), payErr = payDaysError(PS), byDate = PS.freq === 'weekly' || PS.freq === 'biweekly';
+  if (payErr) { showToast(payErr); setupJump('pay'); return; }
   let anchor = null;
-  if (SETUP.pay.lastPayday) {
+  if (!byDate) { const now = new Date(); anchor = setupPayDates().filter(d => ymd(d) <= ymd(now)).pop(); }
+  else if (SETUP.pay.lastPayday) {
     anchor = parseYmd(SETUP.pay.lastPayday);
     const now = new Date();
-    while (anchor > now) anchor = new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate() - 14, 12);
+    while (anchor > now) anchor = new Date(anchor.getFullYear(), anchor.getMonth(), anchor.getDate() - (PS.freq === 'weekly' ? 7 : 14), 12);
   }
   const out = {};
+  out.mww_pay_freq = JSON.stringify({ freq: PS.freq, d1: byDate ? '' : parseInt(PS.d1) || 1, d2: PS.freq === 'semimonthly' ? parseInt(PS.d2) || 15 : '' });
   if (n(SETUP.pay.amount)) { out.mww_paycheck = String(n(SETUP.pay.amount)); out.mww_default_pay = String(n(SETUP.pay.amount)); }
   if (anchor) out.mww_pay_anchor = ymd(anchor);
-  const p1 = numOrNull(SETUP.pay.p1), p2 = numOrNull(SETUP.pay.p2), p3 = numOrNull(SETUP.pay.p3);
+  const sl = hhSlotLabels(PS).map(([k]) => k), [p1, p2, p3] = ['p1', 'p2', 'p3'].map(k => sl.includes(k) ? numOrNull(SETUP.pay[k]) : null);
   if (p1 !== null || p2 !== null || p3 !== null) out.mww_pay_slots = JSON.stringify({ p1, p2, p3 });
-  const HS = SETUP.household;
+  const HS = SETUP.household, hhSrc = HS.sources.filter(x => n(x.amt) > 0);
+  // One-time / irregular income, and how Expense Planning is split up
+  out.mww_irr_income = JSON.stringify(setupValidIrrIncome().map((b, i) => ({ id: 'n' + (i + 1), name: b.name.trim(), amt: n(b.amt), date: b.date, cadence: b.cadence || '',
+    endDate: b.cadence && b.endDate && b.endDate >= b.date ? b.endDate : '' })));
+  const pick = setupPlanPick(), pickSrc = pick.basis === 'household' ? hhSrc.findIndex(x => x.key === pick.src) : -1;
+  const plan = pickSrc > -1 && planHasSchedule(hhSrc[pickSrc]) ? { basis: 'household', src: 'i' + (pickSrc + 1) } : { basis: pick.basis === 'household' ? 'paycheck' : pick.basis, src: '' };
+  out.mww_plan_basis = JSON.stringify(plan);
   out.mww_household = JSON.stringify({ on: !!HS.on, me: (HS.me || '').trim(),
-    sources: HS.sources.filter(x => n(x.amt) > 0).map((x, i) => hhClean({ id: 'i' + (i + 1), name: x.name, amt: n(x.amt), freq: x.freq || 'biweekly',
+    sources: hhSrc.map((x, i) => hhClean({ id: 'i' + (i + 1), name: x.name, amt: n(x.amt), freq: x.freq || 'biweekly',
       anchor: x.anchor || '', d1: x.d1 ? parseInt(x.d1) : '', d2: x.d2 ? parseInt(x.d2) : '', active: true,
       p1: x.p1, p2: x.p2, p3: x.p3, rules: x.rules || [], ovs: x.ovs || [] })) });
 
@@ -6863,24 +7560,35 @@ function applySetup() {
   });
 
   // Goals
-  const goals = DEFAULT_GOALS.filter(g => SETUP.goals.keep.includes(g.id)).map(g => ({ ...g, status: '' }));
-  SETUP.goals.custom.filter(g => g.text.trim()).forEach((g, i) => goals.push({ id: 'gc' + Date.now() + i, text: g.text.trim(), details: (g.details || '').trim(), cat: g.cat || 'blue', tier: parseInt(g.tier) || 1, status: '' }));
-  out.mww_goals_v2 = JSON.stringify(goals);
+  const GC = cleanGoalCfg(SETUP.goals);
+  out.mww_goal_cfg = JSON.stringify(GC);
+  out.mww_goals_v2 = JSON.stringify(setupPickedGoals().filter(x => x.g.text.trim()).map(({ g }, i) => {
+    const d = DEFAULT_GOALS.find(x => x.id === g.id), details = (g.details || '').trim();
+    return { id: d && d.text !== g.text && !details ? 'gc' + Date.now() + i : g.id,   // a reworded starter goal shouldn't keep the starter's description
+      text: g.text.trim(), details, cat: goalCatOf(g.cat, GC).id, tier: g.tier, status: g.status || '' };
+  }));
 
   // Investments — accounts filled from the app keep their history; new ones start with today's balance
   out.mww_invest = JSON.stringify(setupBuildInvest(today));
 
   // Current pay period: starting checking balance
   if (anchor || SETUP.pay.balance !== '') {
-    let start = anchor || PAY_DATES[currentPeriodIdx];
-    const now = new Date();
-    while (new Date(start.getFullYear(), start.getMonth(), start.getDate() + 14, 12) <= now)
-      start = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 14, 12);
+    // the period today falls in, counted the way they chose to plan
+    const pays = payDatesOf({ ...PS, anchor: anchor ? ymd(anchor) : MY_PAY.anchor });
+    const hs = plan.basis === 'household' ? { ...hhSrc[pickSrc], id: plan.src } : null, ds = planDatesFor(plan.basis, pays, hs);
+    const start = ds[idxIn(ds)];
+    // With a balance, bills due earlier this period have already left it: start them checked off
+    const paid = {}, nx = ds[idxIn(ds) + 1];
+    if (SETUP.pay.balance !== '' && nx) {
+      const end = dayBefore(nx), t0 = parseYmd(today);
+      JSON.parse(out.mww_bills).forEach(b => { const d = billDate(b, start); if (d < t0 && d <= end) paid[b.id] = true; });
+      JSON.parse(out.mww_irregular).forEach(b => irrDates(b, start, end).forEach(d => { if (d < t0) paid[b.id + '@' + ymd(d)] = true; }));
+    }
     const pz = { upi:0, oth:0 }, ps = { upi:1, oth:1 };
     methods.filter(m => m.kind === 'card').forEach(m => { pz[m.id.toLowerCase()] = 0; ps[m.id.toLowerCase()] = -1; });
-    out['mww_period_' + ymd(start)] = JSON.stringify({
-      billsPaid: {}, extraItems: [], presets: pz, presetSigns: ps,
-      bankBalance: SETUP.pay.balance !== '' ? n(SETUP.pay.balance) : null, shortAdjs: [], longAdjs: [],
+    out[PLAN_PREFIX[plan.basis] + (hs ? hs.id + '_' : '') + ymd(start)] = JSON.stringify({
+      billsPaid: paid, extraItems: [], presets: pz, presetSigns: ps,
+      bankBalance: SETUP.pay.balance !== '' ? n(SETUP.pay.balance) : null, balanceDate: SETUP.pay.balance !== '' ? today : null, incomeGot: {}, shortAdjs: [], longAdjs: [],
     });
     out.mww_last_period = ymd(start);
   }
@@ -6901,8 +7609,8 @@ function applySetup() {
 // ══════════════════════════════════════
 const HOWTO = [
   { key:'daily', title:'Daily', color:'var(--green)', items: [
-    { id:'d1', t:'Edit your standings in Plan', s:'Set today\'s bank balance (tap Current) and log CC payments, income or one-offs under Adjustments.', go:"navTo('expense')", lbl:'Plan' },
-    { id:'d2', t:'Check off bills paid', s:'Tick each bill in This Paycheck as it clears — Current updates as you go.', go:"navTo('expense')", lbl:'Plan' },
+    { id:'d1', t:'Edit your standings in Plan', s:'Set today\'s bank balance (tap Current) and log CC payments or one-offs under Adjustments. Pay that hasn\'t landed yet is added for you; tap it under Income if it\'s already in your balance.', go:"navTo('expense')", lbl:'Plan' },
+    { id:'d2', t:'Check off bills paid', s:'Tick each bill under This Paycheck, This Month or This Period as it clears. Current updates as you go.', go:"navTo('expense')", lbl:'Plan' },
   ]},
   { key:'weekly', title:'Weekly', color:'var(--blue)', items: [
     { id:'w1', t:'Project planning', s:'Log transfers in Pay History, check your surplus per paycheck, re-order priorities and watch each ETA. Add any bonuses or refunds as accelerators.', go:"navTo('projects')", lbl:'Projects' },
@@ -6919,7 +7627,11 @@ let howtoOpen = null;
 function toggleHowtoTip(id) { howtoOpen = howtoOpen === id ? null : id; renderHowTo(); }
 function renderHowTo() {
   const sec = (title, color, right, inner) => `<div class="section"><div class="sec-head"><div class="sec-head-left"><div class="sec-dot" style="background:${color}"></div><span class="sec-label">${title}</span></div><span class="sec-right">${right}</span></div><div class="sec-body">${inner}</div></div>`;
-  let html = HOWTO.map(g => {
+  let html = sec('How it all fits together', 'var(--peach)', '', `<div class="pe-h" style="font-size:11.5px;margin:0 2px 10px;">Three phases, in order. Tap a box to open its page. Each page keeps its own numbers, so changing one doesn't quietly change another.</div>${flowHtml(true)}
+    <div class="pe-sec">What carries over on its own</div>
+    <div class="setup-card" style="padding:2px 12px;margin:0;">${[['Paycheck Schedule', 'Expense Planning'], ['Fixed Costs', 'Expense Planning'], ['Essential bills', 'Emergency Fund targets'], ['A debt’s balance', 'The project linked to it'], ['Most pages', 'Report Card grades']].map(([a, b]) => `<div class="setup-sum"><span>${a}</span><span style="font-family:var(--sans);">→ ${b}</span></div>`).join('')}</div>
+    <div class="pe-h" style="font-size:11px;margin:8px 2px 0;">Everything else is yours to enter: the Budget’s numbers, your surplus, and balances on Debt, Emergency Fund and Investments.</div>`);
+  html += HOWTO.map(g => {
     const rows = g.items.map(it => {
       const open = howtoOpen === it.id;
       return `<div class="todo-row${open ? ' open' : ''}" onclick="toggleHowtoTip('${it.id}')">
@@ -6935,8 +7647,10 @@ function renderHowTo() {
     ${card(MWW_ICON('costs'), 'Fixed Costs = exact', 'The real amount that leaves your account on its due day. Plan uses these to figure out each paycheck\'s standings.')}
     <div class="setup-note" style="margin:0;">They can differ on purpose — e.g. the budget's mortgage line may include extra principal, or utilities may be a year-round average while this month's bill is lower.</div>`);
   html += sec('Getting Started', 'var(--sub)', '', `
-    ${card(MWW_ICON('setup'), 'New here?', 'Run the Setup Questionnaire (More › Setup Questionnaire). It walks through paychecks, fixed costs, budget, debt, investments, projects and goals, then fills every page at once.')}
-    ${card(MWW_ICON('calendar'), 'Paychecks that differ', 'On Paycheck Schedule, tap the Pay Plan to set Paycheck 1, 2 and 3 (the extra one, twice a year) and add date rules for a raise or a stretch of different pay — all in one screen. Plan uses these automatically.')}
+    ${card(MWW_ICON('setup'), 'New here?', 'Run the Setup Questionnaire (More › Setup Questionnaire). It walks through paychecks, fixed costs, budget, debt, investments, projects and goals, tells you where each answer goes, then fills every page at once.')}
+    ${card(MWW_ICON('plan'), 'Plan your way', 'Tap "Planning by" on Expense Planning to plan by month, by half month, or from payday to payday (yours or a second income\'s). Paychecks land in whichever period they fall in.')}
+    ${card(MWW_ICON('calendar'), 'Income that isn\'t a paycheck', 'Bonuses, refunds and quarterly payouts go in One-time & irregular income on Paycheck Schedule. They count in Expense Planning for the period they land in and never change your Budget.')}
+    ${card(MWW_ICON('calendar'), 'Paychecks that differ', 'On Paycheck Schedule, tap the Pay Plan to set how often you\'re paid, give each paycheck its own amount, and add date rules for a raise or a stretch of different pay — all in one screen. Plan uses these automatically.')}
     ${card(MWW_ICON('cloud'), 'Saving', 'Changes save automatically a few seconds after you stop editing. The top of the screen shows when everything is saved. Your budget is stored online, so it is the same on any device you sign in on.')}`);
   document.getElementById('howtoBody').innerHTML = html;
   initCollapsibles();
@@ -6960,13 +7674,16 @@ function renderHome() {
   document.getElementById('homeHello').textContent = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
   document.getElementById('homeDate').textContent = now.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' });
 
-  const p0 = PAY_DATES[currentPeriodIdx], p1 = PAY_DATES[currentPeriodIdx + 1];
+  const p0 = PLAN.dates[currentPeriodIdx], p1 = PLAN.dates[currentPeriodIdx + 1];
   const noon = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12);   // pay dates are stored at noon — count whole days
   const day = Math.max(1, Math.round((noon - p0) / 86400000) + 1);
-  const toPay = Math.max(0, Math.round((p1 - noon) / 86400000));
+  const len = Math.round((p1 - p0) / 86400000);
+  const nextPay = PAY_DATES.find(d => d > noon) || p1;
+  const toPay = Math.max(0, Math.round((nextPay - noon) / 86400000));
+  const pName = PLAN.basis === 'monthly' ? p0.toLocaleDateString('en-US', { month:'long' }) : PLAN.basis === 'paycheck' ? 'Pay period' : periodRange(p0, p1);
   document.getElementById('homeStrip').outerHTML = `<div class="home-strip" id="homeStrip" style="display:block;">
-      <div style="display:flex;justify-content:space-between;"><span>Pay period · <b>day ${day} of 14</b></span><span>payday in <b>${toPay} day${toPay === 1 ? '' : 's'}</b></span></div>
-      <div class="home-prog"><div style="width:${Math.min(100, (day - 1) / 14 * 100)}%;"></div></div>
+      <div style="display:flex;justify-content:space-between;"><span>${pName} · <b>day ${Math.min(day, len)} of ${len}</b></span><span>payday in <b>${toPay} day${toPay === 1 ? '' : 's'}</b></span></div>
+      <div class="home-prog"><div style="width:${Math.min(100, (day - 1) / len * 100)}%;"></div></div>
     </div>`;
 
   if (!PROJ) loadProjects();
@@ -6977,7 +7694,7 @@ function renderHome() {
   const end = new Date(wkStart.getFullYear(), wkStart.getMonth(), wkStart.getDate() + 6, 12);
   const curIds = new Set(getBillsForPeriod(p0, p1).map(b => b.id));
   const prevPaid = (readPeriod(currentPeriodIdx - 1) || {}).billsPaid || {};
-  const isPaid = (b, d) => d < p0 ? !!prevPaid[b.id] : curIds.has(b.id) && !!billsPaid[b.id];   // days before payday belong to last period
+  const isPaid = (b, d) => d < p0 ? !!prevPaid[b.id] : d < p1 && curIds.has(b.id) && !!billsPaid[b.id];   // days before payday belong to last period
   const monthly = [];
   [wkStart, end].forEach((ref, k) => {
     if (k === 1 && ref.getMonth() === wkStart.getMonth()) return;     // week inside one month — check it once
@@ -7013,11 +7730,11 @@ function renderHome() {
   const tiles = [
     [MWW_ICON('budget'),   'Budget',         'Monthly plan',                                            "navTo('budget')",   'var(--yellow)'],
     [MWW_ICON('costs'),    'Fixed Costs',    ALL_BILLS.length + ' monthly' + (IRR_COSTS.length ? ' · ' + IRR_COSTS.length + ' irregular' : ''),                        "navTo('monthly')",  'var(--blue)'],
-    [MWW_ICON('plan'),     'Plan',           'This pay period',                                          "navTo('expense')",  'var(--green)'],
+    [MWW_ICON('plan'),     'Plan',           'By ' + planName(PLAN.basis, PLAN.src),                     "navTo('expense')",  'var(--green)'],
     [MWW_ICON('projects'), 'Projects',       PROJ.projects.length + ' project' + (PROJ.projects.length === 1 ? '' : 's'), "navTo('projects')", 'var(--blue)'],
     [MWW_ICON('invest'),   'Investments',    getInv().funds.length ? fmt(invNow.current || 0) + ' total' : 'Add an account', 'goToInvest()', '#b48cf5'],
     [MWW_ICON('shield'),   'Emergency Fund', 'Milestones',                                               'goToEF()',          'var(--green)'],
-    [MWW_ICON('calendar'), 'Paychecks',      'Next ' + p1.toLocaleDateString('en-US', { month:'short', day:'numeric' }), 'goToSchedule()', 'var(--yellow)'],
+    [MWW_ICON('calendar'), 'Paychecks',      'Next ' + nextPay.toLocaleDateString('en-US', { month:'short', day:'numeric' }), 'goToSchedule()', 'var(--yellow)'],
     [MWW_ICON('debt'),     'Debt',           getDebts().debts.length + ' loan' + (getDebts().debts.length === 1 ? '' : 's'), 'goToDebt()', 'var(--red)'],
     [MWW_ICON('goals'),    'Goals',          goalsOn + ' of ' + (goalsList || []).length + ' on track',  'goToGoals()',       'var(--green)'],
     [MWW_ICON('report'),   'Report Card',    'Levels & grades',                                          'goToReport()',      'var(--teal)'],
@@ -7052,19 +7769,6 @@ function aTarget(pts) {
   return null;
 }
 
-// Same standing math as the Plan page
-function planStandings() {
-  const idx = currentPeriodIdx, p0 = PAY_DATES[idx], p1 = PAY_DATES[idx + 1], p2 = PAY_DATES[idx + 2], p3 = PAY_DATES[idx + 3];
-  const cur = getBillsForPeriod(p0, p1);
-  const shortExp = p2 ? totalBills(getBillsForPeriod(p1, p2)) : 0;
-  const longExp  = p3 ? totalBills(getBillsForPeriod(p2, p3)) : 0;
-  const base = bankBalance !== null ? bankBalance : payFor(p0);
-  const current = base + adjTotal() - cur.filter(b => !billsPaid[b.id]).reduce((t, b) => t + b.amt, 0);
-  const short = current + payFor(p1) - shortExp + shortAdjTotal();
-  const long  = short + payFor(p2) - longExp + longAdjTotal();
-  return { current, short, long, p0, cur };
-}
-
 // Value of x where a curve reaches score y (for grade cutoffs)
 function invAt(pts, y) {
   for (let i = 1; i < pts.length; i++) {
@@ -7083,15 +7787,15 @@ function bandsFor(pts, f, down) {
 // Each level has a gate (its tier of goals all green) and its own weighted letter grade.
 const RC_LEVELS = [
   { n:1, name:'Foundation', tier:1, color:'var(--green)',
-    clear:'All Tier 1 goals on track', gateTxt:'clears when all are green',
+    gateTxt:'clears when all are green',
     desc:'The non-negotiables are handled — no credit-card debt, mid-range debt paid on time, emergency fund started or at target, Roth on pace.',
     w:{ ef:25, cash:25, t1:20, debtLoad:15, mix:15 } },
   { n:2, name:'Momentum', tier:2, color:'var(--blue)',
-    clear:'Level 1 + all Tier 2 goals on track', gateTxt:'clears after Level 1 + all green',
+    gateTxt:'clears after Level 1 + all green',
     desc:"You're consistently executing — short-term debt cleaned up, extra mortgage payments happening, HSA contributions flowing.",
     w:{ projects:25, debtAccel:25, t2:20, t1:10, cash:10, ef:10 } },
   { n:3, name:'Optimization', tier:3, color:'#b48cf5',
-    clear:'Reached once Level 2 is cleared', gateTxt:'opens once Level 2 is cleared',
+    gateTxt:'opens once Level 2 is cleared',
     desc:'The core plan is solid — now the nice-to-have layer: brokerage, extra 401k, vacation fund, future expenses.',
     w:{ goalsAll:25, savings:25, t3:25, projects:15, ef:10 } },
 ];
@@ -7135,18 +7839,18 @@ function computeMetrics() {
   }
   // Cash flow — can each standing on Plan cover its bills with something left over?
   {
-    const st = planStandings();
-    const parts = [['Current', st.current], ['Short', st.short], ['Long', st.long]];
+    const st = planCalc();
+    const parts = [['Current', st.current], ['Next', st.next], ['Two Out', st.two]];
     const met = parts.filter(([, v]) => v > 0).length;
     const SC = { 3: 96, 2: 85, 1: 65, 0: 40 };
     const short = parts.filter(([, v]) => v <= 0);
     M.cash = { name:'Cash Flow', score: SC[met], go:"navTo('expense')",
       measure: met + ' of 3 standings covered · ' + parts.map(([n, v]) => n + ' ' + fmt(v)).join(' · '),
-      about: 'Looks at the Current, Short and Long standings on the Plan page. A standing is covered when it stays above $0 after its bills and adjustments (like logging a transfer to your money market). The grade is simply how many of the three are covered.',
+      about: 'Looks at the Current, Next and Two Out standings on the Plan page. A standing is covered when it stays above $0 after its bills and adjustments (like logging a transfer to your money market). The grade is simply how many of the three are covered.',
       bands: [['A', '3 of 3'], ['B', '2 of 3'], ['D', '1 of 3'], ['F', '0 of 3']],
       inputs: parts.map(([n, v]) => [n + ' standing', fmt(v) + (v > 0 ? '  ✓' : '  ✕')]).concat(bankBalance === null ? [['Bank balance', 'not set']] : []),
       tip: met === 3 ? 'Every period covered' : met === 0 ? 'No period is covered yet' : short.map(([n]) => n).join(' & ') + ' not covered',
-      act: short.length ? 'Make sure ' + ({ Current:'this pay period', Short:'next pay period', Long:'the pay period after next' })[short[0][0]] + ' ends above $0'
+      act: short.length ? 'Make sure ' + (PLAN.basis === 'monthly' ? { Current:'this month', Next:'next month', 'Two Out':'the month after next' } : { Current:'this period', Next:'next period', 'Two Out':'the period after next' })[short[0][0]] + ' ends above $0'
                         + (short[0][1] < 0 ? ' (' + fmt(Math.abs(short[0][1])) + ' short)' : '') : null };
   }
   // Projects — share of planned project budgets funded (+ plan length)
@@ -7155,7 +7859,7 @@ function computeMetrics() {
     const sp = projectStats();
     const rows = sp.rows.filter(r => r.p.saving && r.p.budget > 0);
     const pts = [[0,10],[25,55],[50,75],[75,88],[90,95],[100,100]];
-    const about = 'How much of your planned (Saving) projects is already funded, from Pay History plus money saved elsewhere. Capped at 50 with no surplus set, and −10 if the plan runs past a year (26 paychecks).';
+    const about = 'How much of your planned (Saving) projects is already funded, from Pay History plus money saved elsewhere. Capped at 50 with no surplus set, and −10 if the plan runs past a year (' + payPerYear() + ' paychecks).';
     const bands = bandsFor(pts, x => pctF(x) + ' funded');
     const base = { name:'Projects', about, bands, go:"navTo('projects')" };
     if (rows.length) {
@@ -7163,7 +7867,7 @@ function computeMetrics() {
       const got = rows.reduce((t, r) => t + Math.min(r.attributed, r.p.budget), 0);
       const pct = got / bud * 100;
       let sc = interp(pct, pts);
-      const longPlan = sp.planned.pc !== null && sp.planned.pc > 26;
+      const longPlan = sp.planned.pc !== null && sp.planned.pc > payPerYear();
       if (!sp.surplus) sc = Math.min(sc, 50);
       if (longPlan) sc -= 10;
       const need = bud * (invAt(pts, 93) || 86) / 100 - got;
@@ -7273,9 +7977,9 @@ function computeMetrics() {
         tip: next ? 'Next up: ' + goalShort(next.text) : 'All on track' };
     };
     const how = ' Green = full credit, yellow = 60%, red = none. Goals without a status are skipped for the grade (but still count against clearing the level).';
-    goalCat('t1', 'Tier 1 Goals', gl.filter(g => (g.tier || 1) === 1), 'Your Must-Do, non-negotiable goals.' + how, 'Set a status on your Tier 1 goals');
-    goalCat('t2', 'Tier 2 Goals', gl.filter(g => (g.tier || 1) === 2), 'Your Good-to-Have goals — the steady execution layer.' + how, 'Set a status on your Tier 2 goals');
-    goalCat('t3', 'Long-Term Goals', gl.filter(g => (g.tier || 1) === 3), 'Your Tier 3, nice-to-have goals — brokerage, extra 401k, vacation and future-expense funds.' + how, 'Set a status on your Tier 3 goals');
+    goalCat('t1', tierName(1) + ' Goals', gl.filter(g => (g.tier || 1) === 1), 'Your Must-Do, non-negotiable goals.' + how, 'Set a status on your ' + tierName(1) + ' goals');
+    goalCat('t2', tierName(2) + ' Goals', gl.filter(g => (g.tier || 1) === 2), 'Your Good-to-Have goals — the steady execution layer.' + how, 'Set a status on your ' + tierName(2) + ' goals');
+    goalCat('t3', 'Long-Term Goals', gl.filter(g => (g.tier || 1) === 3), 'Your Tier 3, nice-to-have goals — brokerage, extra 401k, vacation and future-expense funds.' + how, 'Set a status on your ' + tierName(3) + ' goals');
     goalCat('goalsAll', 'Goal Completion', gl, 'Every goal across all three tiers.' + how, 'Set a status on your goals');
   }
   return M;
@@ -7320,7 +8024,7 @@ function levelActions(lv, M) {
   const goalItem = (g, letter) => {
     const tp = goalTopic(g), r = tp && M[tp];
     if (r && r.act) return { text: r.act, cat: r.name, letter, goal: goalShort(g.text), go: r.go, topic: tp };
-    return { text: goalAct(g), cat: 'Tier ' + (g.tier || 1) + ' goal', letter, go:'goToGoals()', topic: tp || 'goal:' + g.id };
+    return { text: goalAct(g), cat: tierName(g.tier || 1) + ' goal', letter, go:'goToGoals()', topic: tp || 'goal:' + g.id };
   };
   const wsum = lv.graded.reduce((t, r) => t + r.w, 0) || 1;
   if (!lv.gate.done && lv.gate.blockers[0]) push(goalItem(lv.gate.blockers[0], 'to clear'));
@@ -7337,8 +8041,8 @@ function levelActions(lv, M) {
 
 function lvProgressTxt(lv) {
   const g = lv.gate;
-  if (!g.total) return 'No Tier ' + lv.tier + ' goals';
-  return g.green + ' of ' + g.total + ' Tier ' + lv.tier + ' goals on track';
+  if (!g.total) return 'No ' + tierName(lv.tier) + ' goals';
+  return g.green + ' of ' + g.total + ' ' + tierName(lv.tier) + ' goals on track';
 }
 function lvGradeTxt(lv) { return lv.overall !== null ? toLetter(lv.overall) : '—'; }
 function lvGradeColor(lv) { return lv.overall !== null ? letterColor(toLetter(lv.overall)) : 'var(--sub)'; }
@@ -7353,8 +8057,8 @@ function goLabel(go) {
 }
 function lvShortProgress(lv) {
   if (lv.status === 'cleared') return lv.n === 3 ? 'Optimized' : 'Cleared';
-  if (!lv.gate.total) return 'No Tier ' + lv.tier + ' goals';
-  return lv.gate.green + ' of ' + lv.gate.total + ' Tier ' + lv.tier + ' goals';
+  if (!lv.gate.total) return 'No ' + tierName(lv.tier) + ' goals';
+  return lv.gate.green + ' of ' + lv.gate.total + ' ' + tierName(lv.tier) + ' goals';
 }
 
 // three thin segments — one per level
@@ -7425,7 +8129,7 @@ function renderReport() {
         <span class="rc-info" onclick="toggleRcDetail(this.closest('.rc-block').querySelector('.lv-about'))">About ${view.name}</span></div>
       <div class="lv-about"><div class="in">
         <div>${esc(view.desc)}</div>
-        <div class="row"><span>Clears when</span><span>${esc(view.clear)}</span></div>
+        <div class="row"><span>Clears when</span><span>${esc(view.n === 1 ? 'All ' + tierName(1) + ' goals on track' : view.n === 2 ? 'Level 1 + all ' + tierName(2) + ' goals on track' : 'Reached once Level 2 is cleared')}</span></div>
         <div class="row"><span>Progress</span><span>${esc(lvProgressTxt(view))}</span></div>
       </div></div>
       ${view.actions.map((a, i) => `<div class="rc-fi" onclick="toggleRcDetail(this)">
@@ -7445,7 +8149,7 @@ function renderReport() {
     const c = l ? letterColor(l) : 'var(--sub2)';
     return `<div class="rc-gr${l ? '' : ' ng'}" onclick="toggleRcDetail(this)" style="--g:${c};">
         <div class="hd">
-          <span class="nm">${r.name}</span>
+          <span class="nm">${esc(r.name)}</span>
           <span class="w">${r.w}%</span>
           <span class="lt">${l || '—'}</span>
         </div>
@@ -7992,7 +8696,7 @@ function applyHideNums() {
 function setHousehold(on) {
   const h = getHousehold();
   h.on = on; saveHousehold(h);
-  applySettingsUI(); renderExpensePage();
+  rebuildPlan(); applySettingsUI(); renderPlanAll();
   if (on && !h.sources.length) { showToast('Opening Pay Plan to add income'); setTimeout(() => { goToSchedule(); openPayEditor(); }, 400); }
   else showToast(on ? 'Household on' : 'Just me');
 }
