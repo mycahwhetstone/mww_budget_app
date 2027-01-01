@@ -1038,12 +1038,12 @@ html.light { --inc: #4f7a00; }
 /* income lines on Plan */
 .ctbl-row.in-bal .ctbl-name { text-decoration: none; }
 .ctbl-row.in-bal > *:not(.ctbl-chk), html.light .ctbl-row.in-bal > *:not(.ctbl-chk) { opacity: 0.62; }
-.inc-line { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 10px; padding: 10px 18px 0; font-family: var(--mono); font-size: 10.5px; color: var(--sub); }
-.inc-line .il-t { color: var(--green); font-weight: 500; font-size: 11.5px; }
-.section.collapsed > .inc-line { display: none; }
 .inc-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; padding: 9px 12px; }
 .ir-t { font-size: 12.5px; font-weight: 500; }
 .ir-s { font-family: var(--mono); font-size: 10px; color: var(--sub); margin-top: 2px; }
+.bi-how { margin-left: 8px; font-family: var(--mono); font-size: 10px; font-weight: 400; color: var(--sub); }
+.bi-tab { display: inline-block; padding: 5px 9px; margin: -4px 2px -4px 0; border-radius: 7px; color: var(--sub); cursor: pointer; }
+.bi-tab.on { color: var(--green); background: var(--gdim); }
 .bi-note { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 2px 0; font-size: 12.5px; color: var(--text2); }
 .bi-note button { flex: none; font-family: var(--mono); font-size: 11px; padding: 6px 11px; border-radius: 8px; border: 1px solid color-mix(in srgb, var(--green) 35%, transparent); background: var(--gdim); color: var(--green); cursor: pointer; }
 /* plan-period choices */
@@ -1425,7 +1425,6 @@ html.mwwg-open #mwwBar { display: block; }
         <span class="sec-action" onclick="openPeriodAdj('short', null)">+ Add</span>
       </div>
     </div>
-    <div class="inc-line" id="incomeShortLine"></div>
     <div class="sec-body" id="billsShortBody"></div>
     <div class="sec-body" style="padding-top:0;" id="shortAdjBody"></div>
   </div>
@@ -1439,7 +1438,6 @@ html.mwwg-open #mwwBar { display: block; }
         <span class="sec-action" onclick="openPeriodAdj('long', null)">+ Add</span>
       </div>
     </div>
-    <div class="inc-line" id="incomeLongLine"></div>
     <div class="sec-body" id="billsLongBody"></div>
     <div class="sec-body" style="padding-top:0;" id="longAdjBody"></div>
   </div>
@@ -3255,12 +3253,6 @@ function renderPlanIncome(c) {
     tableFoot(tbl, bal ? 'Still to come, added to Current' : 'Counted in Current', (left ? '+' : '') + fmtD(left), bal ? 3 : 2);
     body.appendChild(tbl);
   }
-  const line = (id, inc) => {
-    document.getElementById(id).innerHTML = inc.items.length
-      ? `<span class="il-t">+${fmt(inc.total)} in</span>${inc.items.map(x => `<span class="il-i">${fmtMD(x.d)} ${esc(x.kind === 'me' ? (getHousehold().on && getHousehold().me ? x.name : x.sub) : x.name)}${inc.items.length > 1 ? ' ' + fmt(x.amt) : ''}</span>`).join('')}`
-      : '<span class="il-i">No income lands in this period</span>';
-  };
-  line('incomeShortLine', c.inc1); line('incomeLongLine', c.inc2);
 }
 function toggleIncomeGot(key, got) {
   incomeGot[key] = !got;
@@ -4806,18 +4798,12 @@ function renderBudgetIncome() {
   const m = budgetIncomeMode, tot = L[m], diff = Math.round((budgetIncome - tot) * 100) / 100;
   document.getElementById('total-income').textContent = fmtD(budgetIncome);
   if (!L.rows.length) { body.innerHTML = '<div class="ctbl-empty">No pay entered yet</div><button class="add-btn" onclick="goToSchedule()">Add your pay on Paycheck Schedule</button>'; return; }
-  const same = L.typical === L.avg, btn = (k, t) => `<button class="sign-btn${m === k ? ' sp' : ''}" onclick="setIncomeMode('${k}')">${t}</button>`;
-  body.innerHTML = `
-    ${same ? '' : `<div style="display:flex;gap:8px;margin-bottom:10px;">${btn('typical', 'Typical month')}${btn('avg', 'Yearly average')}</div>`}
-    <div class="ctbl" style="--cols:minmax(0,1fr) 96px;">
-      <div class="ctbl-head"><div>Income</div><div class="r">Monthly</div></div>
-      <div class="ctbl-rows">${L.rows.map(r => `<div class="ctbl-row" style="--cat:var(--green);" onclick="goToSchedule()"><div style="min-width:0;"><div class="ctbl-name">${esc(r.name)}</div><div class="ctbl-co">${r.how[m === 'avg' ? 1 : 0]}</div></div><div class="r ctbl-amt">${fmtD(r[m])}</div></div>`).join('')}</div>
-      <div class="ctbl-foot"><div style="color:var(--sub);">Adds up to</div><div class="r" style="color:var(--text);font-weight:500;font-size:13px;">${fmtD(tot)}</div></div>
-      <div class="ctbl-foot"><div style="color:var(--sub);">Your Budget uses</div><div class="r" style="color:var(--green);font-weight:500;font-size:13px;">${fmtD(budgetIncome)}</div></div>
+  const same = L.typical === L.avg, tab = (k, t) => `<span class="bi-tab${m === k ? ' on' : ''}" onclick="setIncomeMode('${k}')">${t}</span>`;
+  body.innerHTML = `<div class="ctbl" style="--cols:minmax(0,1fr) auto;">
+      <div class="ctbl-rows">${L.rows.map(r => `<div class="ctbl-row" style="--cat:var(--green);" onclick="goToSchedule()"><div class="ctbl-name">${esc(r.name)}<span class="bi-how">${r.how[m === 'avg' ? 1 : 0]}</span></div><div class="r ctbl-amt">${fmtD(r[m])}</div></div>`).join('')}</div>
+      <div class="ctbl-foot"><div>${same ? '<span style="color:var(--sub);">Total</span>' : tab('typical', 'Typical') + tab('avg', 'Average')}</div><div class="r" style="color:var(--text);font-weight:500;font-size:13px;">${fmtD(tot)}</div></div>
     </div>
-    <div class="bi-note">${Math.abs(diff) < 1 ? '<span style="color:var(--green);">✓ Your Budget matches your paychecks.</span>'
-      : `<span>${budgetIncome ? 'You’re budgeting ' + fmt(Math.abs(diff)) + (diff < 0 ? ' less' : ' more') + ' than this.' : 'No Monthly Income set yet.'}</span><button onclick="useIncomeTotal(${tot})">Use ${fmt(tot)}</button>`}</div>
-    <div class="pe-h" style="margin:6px 2px 0;">${same ? '' : m === 'typical' ? 'Typical month leaves the extra paychecks out, so they’re a bonus when they come. ' : 'Yearly average spreads every paycheck in the year across 12 months. '}${IRR_INCOME.length ? 'One-time income isn’t counted here; it’s in Expense Planning.' : 'Change pay on Paycheck Schedule.'}</div>`;
+    ${Math.abs(diff) < 1 ? '' : `<div class="bi-note"><span>${budgetIncome ? 'Budget uses ' + fmtD(budgetIncome) : 'No monthly income set'}</span><button onclick="useIncomeTotal(${tot})">Use ${fmt(tot)}</button></div>`}`;
 }
 function setIncomeMode(m) { budgetIncomeMode = m; saveBudget(); renderBudgetIncome(); }
 function useIncomeTotal(v) { budgetIncome = v; saveBudget(); updateBudgetOutlook(); showToast('Monthly income set to ' + fmt(v)); }
@@ -5250,7 +5236,7 @@ function movePayMethod(i, dir) {
 // BACKUP & TRANSFER
 // ══════════════════════════════════════
 const BACKUP_APP = 'mww-budget';
-const APP_VERSION = 'v68'; // stored in backups only — not shown in the app
+const APP_VERSION = 'v69'; // stored in backups only — not shown in the app
 const BACKUP_SKIP = ['mww_last_backup', 'mww_import_toast', 'mww_setup_showcur', 'mww_hide_nums'];
 
 function mwwKeys() {
