@@ -1031,6 +1031,8 @@ html.light .page .section > .sec-head { box-shadow: 0 3px 12px rgba(15,20,35,0.1
 .inv-tbl .dcell { font-size: 12px; }
 </style>
 <style id="mwwV65Css">
+:root { --inc: #a5d65a; }
+html.light { --inc: #4f7a00; }
 .plan-by { cursor: pointer; }
 .plan-by b { color: var(--blue); font-weight: 500; }
 /* income lines on Plan */
@@ -1068,7 +1070,48 @@ html.light .page .section > .sec-head { box-shadow: 0 3px 12px rgba(15,20,35,0.1
 .setup-segs { display: flex; gap: 3px; height: 5px; margin-top: 12px; }
 .setup-segs > div { background: var(--s3); border-radius: 99px; overflow: hidden; }
 .setup-segs > div > i { display: block; height: 100%; background: var(--for); border-radius: 99px; }
-.dest { border: 1px solid color-mix(in srgb, var(--for) 35%, transparent); border-left-width: 3px; border-radius: 4px 12px 12px 4px; background: color-mix(in srgb, var(--for) 8%, transparent); padding: 10px 12px; margin: 8px 0 16px; }
+.dest { border: 1px solid color-mix(in srgb, var(--for) 30%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--for) 7%, transparent); margin: 8px 0 16px; }
+.dest-h { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 12px; cursor: pointer; font-size: 12.5px; color: var(--text2); }
+.dest-m { flex: none; font-size: 12px; color: var(--for); }
+.dest-m::after { content: 'More ▾'; }
+.dest.open .dest-m::after { content: 'Less ▴'; }
+.dest-b { display: none; padding: 2px 12px 10px; }
+.dest.open .dest-b { display: block; }
+.dest-b .setup-help { font-family: var(--sans); font-size: 12.5px; line-height: 1.5; color: var(--text); margin: 0 0 8px !important; }
+.setup-tools { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 11px; min-height: 28px; }
+.dg-btn { font-family: var(--mono); font-size: 11px; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border2); background: var(--s2); color: var(--text2); cursor: pointer; }
+.dg-btn.on { color: var(--blue); border-color: color-mix(in srgb, var(--blue) 45%, transparent); }
+.dg-panel { display: none; position: relative; max-height: 58vh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; margin-top: 10px; }
+.fl-node.here, .fl-mini.here { box-shadow: 0 0 0 2px var(--fc); }
+.fl-node.here .fl-q { color: var(--fc); font-size: 0; }
+.fl-node.here .fl-q::after { content: 'you are here'; font-size: 11.5px; font-weight: 500; }
+.dg-panel .flow { padding: 2px; }
+/* budget lines */
+.own-lbl { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.own-lbl .inp { flex: 1; min-width: 0; font-family: var(--sans) !important; text-align: left !important; }
+.own-lbl .setup-x { flex: none; }
+.setup-fx b { flex: none; font-weight: 500; color: var(--green); }
+.setup-fx button { padding: 5px 10px; font-size: 11px; color: var(--green); border-color: color-mix(in srgb, var(--green) 35%, transparent); background: var(--gdim); }
+.use-bills { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 2px 10px; font-size: 12.5px; line-height: 1.4; color: var(--text2); }
+.use-bills button { flex: none; font-family: var(--mono); font-size: 11px; padding: 8px 11px; border-radius: 9px; border: 1px solid color-mix(in srgb, var(--green) 35%, transparent); background: var(--gdim); color: var(--green); cursor: pointer; }
+#setupBody select.inp { padding-right: 26px; text-overflow: ellipsis; background-image: linear-gradient(45deg, transparent 50%, var(--sub) 50%), linear-gradient(135deg, var(--sub) 50%, transparent 50%); background-size: 5px 5px; background-position: calc(100% - 15px) 52%, calc(100% - 10px) 52%; background-repeat: no-repeat; }
+/* goals: five parts */
+.gsteps { display: flex; gap: 5px; margin: 8px 0 10px; overflow-x: auto; scrollbar-width: none; }
+.gsteps::-webkit-scrollbar { display: none; }
+.gsteps > div { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 6px 5px; border: 1px solid var(--border2); border-radius: 8px; font-size: 11px; white-space: nowrap; color: var(--sub); cursor: pointer; }
+.gsteps b { font-weight: 600; }
+.gsteps .on { color: var(--peach); border-color: color-mix(in srgb, var(--peach) 55%, transparent); background: color-mix(in srgb, var(--peach) 12%, transparent); }
+.gc-top { display: flex; align-items: center; gap: 9px; }
+.gc-top .inp { flex: 1; min-width: 0; font-weight: 600; }
+.gc-top .gdot { flex: none; width: 15px; height: 15px; margin: 0; }
+.gcfg .inp { padding: 10px 11px; }
+.gc-n { flex: none; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; color: var(--fc); border: 1.5px solid var(--fc); }
+.gl-row { padding: 7px 0; border-bottom: 1px solid var(--border); }
+.gl-row:last-child { border-bottom: none; }
+.gl-row .inp { padding: 9px 10px; font-size: 13px; }
+.gl-plus { width: 18px; text-align: center; color: var(--green); font-size: 16px; line-height: 1; flex: none; }
+.gs-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: -2px 0 9px; }
+.gs-tags span { font-size: 10.5px; padding: 2px 7px; border-radius: 6px; color: var(--fc); background: color-mix(in srgb, var(--fc) 12%, transparent); }
 .dest-r { display: grid; grid-template-columns: 88px minmax(0,1fr); gap: 8px; font-size: 12.5px; line-height: 1.5; color: var(--text2); padding: 2px 0; }
 .dest-r > span:first-child { color: var(--for); font-weight: 500; }
 .dest-r.no > span:first-child { color: var(--sub); }
@@ -1337,6 +1380,18 @@ html.mwwg-open #mwwBar { display: block; }
 
   </div><!-- end expense-sticky -->
 
+  <!-- INCOME THIS PERIOD -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-head-left"><div class="sec-dot" style="background:var(--green)"></div><span class="sec-label">Income</span></div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="sec-right" id="incomeCurrentTotal">$0</span>
+        <span class="sec-action" onclick="openIncomeEdit(null)">+ Add</span>
+      </div>
+    </div>
+    <div class="sec-body" id="incomeCurrentBody"></div>
+  </div>
+
   <!-- ADJUSTMENTS (credit-card rows come from Settings › Payment Methods) -->
   <div class="section">
     <div class="sec-head">
@@ -1350,18 +1405,6 @@ html.mwwg-open #mwwBar { display: block; }
         <div class="ctbl-foot"><div style="grid-column:1 / 3;color:var(--sub);">Net adjustments</div><div class="r" id="adjNet" style="font-size:13px;font-weight:500;">$0.00</div></div>
       </div>
     </div>
-  </div>
-
-  <!-- INCOME THIS PERIOD -->
-  <div class="section">
-    <div class="sec-head">
-      <div class="sec-head-left"><div class="sec-dot" style="background:var(--green)"></div><span class="sec-label">Income</span></div>
-      <div style="display:flex;align-items:center;gap:12px;">
-        <span class="sec-right" id="incomeCurrentTotal">$0</span>
-        <span class="sec-action" onclick="openIncomeEdit(null)">+ Add</span>
-      </div>
-    </div>
-    <div class="sec-body" id="incomeCurrentBody"></div>
   </div>
 
   <!-- THIS PAYCHECK -->
@@ -1906,9 +1949,11 @@ html.mwwg-open #mwwBar { display: block; }
         <div style="font-size:22px;cursor:pointer;padding-top:4px;" onclick="navTo(prevPage||'expense')">←</div>
       </div>
       <div class="setup-segs" id="setupSegs"></div>
-      <div style="display:flex;justify-content:flex-end;margin-top:10px;">
+      <div class="setup-tools">
+        <button class="dg-btn" id="setupDiagBtn" onclick="toggleSetupDiagram()">Diagram</button>
         <div class="setup-curtoggle" id="setupCurToggle" onclick="toggleSetupCur()"><span class="sw"><span></span></span><span>Fill with my current values</span></div>
       </div>
+      <div class="dg-panel" id="setupDiagram"></div>
     </div>
     <div style="height:2px;background:var(--gap);"></div>
   </div>
@@ -2280,6 +2325,7 @@ html.mwwg-open #mwwBar { display: block; }
     <button class="sign-btn sp" id="pSignPos" onclick="setPSign(1)">+ Adds to standing</button>
     <button class="sign-btn"    id="pSignNeg" onclick="setPSign(-1)">− Reduces standing</button>
   </div>
+  <div id="presetHint" class="pe-h" style="font-size:11px;padding:0 18px;margin:0 0 14px;"></div>
   <input class="amt-inp" id="presetAmt" type="number" inputmode="decimal" placeholder="0.00" min="0" step="0.01">
   <button class="save-btn sr" id="presetSaveBtn" onclick="savePreset()">Save</button>
 </div>
@@ -2384,9 +2430,9 @@ html.mwwg-open #mwwBar { display: block; }
 <div class="more-tray" id="moreTray">
   <div class="more-handle"></div>
   <div style="max-height:72vh;overflow-y:auto;">
-  <div class="more-item" onclick="goToInvest()">
-    <span class="more-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 17 5.5-5.5 4 4 7.5-7.5"/><path d="M15 8h5.5v5.5"/></svg></span>
-    <div class="more-info"><div class="more-label">Investments</div><div class="more-sub">Account balances, contributions, growth</div></div>
+  <div class="more-item" onclick="goToSchedule()">
+    <span class="more-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span>
+    <div class="more-info"><div class="more-label">Paycheck Schedule</div><div class="more-sub">Pay dates, Paycheck 1 / 2, date overrides</div></div>
     <span class="more-arrow">›</span>
   </div>
   <div class="more-item" onclick="goToEF()">
@@ -2394,14 +2440,14 @@ html.mwwg-open #mwwBar { display: block; }
     <div class="more-info"><div class="more-label">Essential & Emergency Fund</div><div class="more-sub">EF balance, milestones, category breakdown</div></div>
     <span class="more-arrow">›</span>
   </div>
-  <div class="more-item" onclick="goToSchedule()">
-    <span class="more-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span>
-    <div class="more-info"><div class="more-label">Paycheck Schedule</div><div class="more-sub">Pay dates, Paycheck 1 / 2, date overrides</div></div>
-    <span class="more-arrow">›</span>
-  </div>
   <div class="more-item" onclick="goToDebt()">
     <span class="more-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/><path d="M7 14.5h3"/></svg></span>
     <div class="more-info"><div class="more-label">Debt</div><div class="more-sub">Loans, balances, monthly payments</div></div>
+    <span class="more-arrow">›</span>
+  </div>
+  <div class="more-item" onclick="goToInvest()">
+    <span class="more-icon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 17 5.5-5.5 4 4 7.5-7.5"/><path d="M15 8h5.5v5.5"/></svg></span>
+    <div class="more-info"><div class="more-label">Investments</div><div class="more-sub">Account balances, contributions, growth</div></div>
     <span class="more-arrow">›</span>
   </div>
   <div class="more-item" onclick="goToGoals()">
@@ -2441,7 +2487,7 @@ html.mwwg-open #mwwBar { display: block; }
   </div>
   <div style="padding:0 18px;margin-bottom:14px;">
     <div style="font-family:var(--mono);font-size:11px;color:var(--sub);line-height:1.6;">
-      Enter your real bank balance. Current standing will be calculated from this number, and Next and Two Out follow from it. Pay that is still to come this period is added on top.
+      Enter your real bank balance. Current standing will be calculated from this number, and Next and Two Out follow from it. Pay that is still to come this period is added on top, from the Income box.
     </div>
   </div>
   <input class="amt-inp" id="balanceAmt" type="number" inputmode="decimal" placeholder="0.00" min="0" step="0.01">
@@ -2920,7 +2966,7 @@ function buildPresetCfg() {
   getPayMethods().filter(m => m.kind === 'card').forEach(m => {
     cfg[m.id.toLowerCase()] = { label: m.label, fixedSign:true, defaultSign:-1, card:true };
   });
-  cfg.upi = { label:'Upcoming Income', fixedSign:false, defaultSign: 1 };
+  cfg.upi = { label:'Addtl/Upcoming Income', fixedSign:false, defaultSign: 1 };
   cfg.oth = { label:'Other',           fixedSign:false, defaultSign: 1 };
   presetCfg = cfg;
   Object.keys(cfg).forEach(k => {
@@ -2977,9 +3023,9 @@ function loadState() {
     balanceDate = d.balanceDate || null;
     incomeGot   = d.incomeGot   || {};
     if (bankBalance !== null && !balanceDate) {
-      // Saved before the balance kept its date: the balance stays the whole story for this period
+      // A balance saved without its date: by paycheck, it stays the whole story for this period
       balanceDate = ymd(new Date());
-      planIncome(PLAN.dates[idx], PLAN.dates[idx + 1]).items.forEach(x => { if (x.kind !== 'once' && ymd(x.d) > balanceDate) incomeGot[x.key] = true; });
+      if (PLAN.basis === 'paycheck') planIncome(PLAN.dates[idx], PLAN.dates[idx + 1]).items.forEach(x => { if (x.kind !== 'once' && ymd(x.d) > balanceDate) incomeGot[x.key] = true; });
       saveAfterLoad = true;
     }
     Object.assign(presets,     d.presets     || {});
@@ -3032,7 +3078,7 @@ function billDate(b, start) {
   return d < start ? new Date(start.getFullYear(), start.getMonth() + 1, b.dueDay, 12) : d;
 }
 // Rebuild the periods after the basis (or the income it follows) changes. What you already did comes along:
-// checkmarks by due date, the bank balance, adjustments and received income.
+// checkmarks by due date, the bank balance and adjustments.
 function rebuildPlan() {
   const old = PLAN, oldKey = LOADED_PERIOD !== null ? periodKey(LOADED_PERIOD) : null;
   if (LOADED_PERIOD !== null) saveState();
@@ -3055,6 +3101,7 @@ function rebuildPlan() {
       getBillsForPeriod(fresh.dates[i], fresh.dates[i + 1]).forEach(b => {
         const w = wasPaid(b, billDate(b, fresh.dates[i]));
         if (w !== null) { any = true; if (w) paid[b.id] = true; else delete paid[b.id]; }
+        else if (i === idx && !had && bankBalance !== null && ymd(billDate(b, fresh.dates[i])) < ymd(new Date())) paid[b.id] = true;   // due before this budget kept track: already out of the balance
       });
       if (i < idx) { if (any) localStorage.setItem(k, JSON.stringify({ ...(had || {}), billsPaid: paid })); }
       else localStorage.setItem(k, JSON.stringify({ billsPaid: paid, extraItems, presets, presetSigns, bankBalance, balanceDate, incomeGot, shortAdjs, longAdjs }));
@@ -3397,6 +3444,7 @@ function openPreset(key) {
   const btn = document.getElementById('presetSaveBtn');
   btn.className = 'save-btn ' + (cfg.card ? 'sr' : key==='upi' ? 'sg' : 'sy');
   document.getElementById('presetClearBtn').style.display = presets[key] ? 'block' : 'none';
+  document.getElementById('presetHint').textContent = key === 'upi' ? 'Extra money that isn’t in the Income box above. Paychecks and scheduled one-time income are already counted there.' : '';
   openSheetEl('sheetPreset');
   setTimeout(() => document.getElementById('presetAmt').focus(), 340);
 }
@@ -5202,7 +5250,7 @@ function movePayMethod(i, dir) {
 // BACKUP & TRANSFER
 // ══════════════════════════════════════
 const BACKUP_APP = 'mww-budget';
-const APP_VERSION = 'v66'; // stored in backups only — not shown in the app
+const APP_VERSION = 'v68'; // stored in backups only — not shown in the app
 const BACKUP_SKIP = ['mww_last_backup', 'mww_import_toast', 'mww_setup_showcur', 'mww_hide_nums'];
 
 function mwwKeys() {
@@ -5621,14 +5669,13 @@ function saveGoal() {
 // The same fields show in the questionnaire; io says where a value is stored.
 function goalCatsHtml(cats, io) {
   return cats.map((c, i) => `<div class="setup-card gcfg" style="--fc:${c.color};">
-      <div class="setup-card-hdr"><span><i class="gdot" onclick="${io.color(i)}" title="Change color"></i>Category ${i + 1}</span>${cats.length > 1 ? `<span class="setup-x" onclick="${io.remove(i)}">Remove</span>` : ''}</div>
-      ${io.field(`cats.${i}.name`, 'Name', 'e.g. Short-Term Safety')}<div style="height:8px;"></div>
-      ${io.field(`cats.${i}.hint`, 'What belongs here', 'e.g. Emergency fund, no card debt')}</div>`).join('')
+      <div class="gc-top"><i class="gdot" onclick="${io.color(i)}" title="Change color"></i>${io.inp(`cats.${i}.name`, 'Category name')}${cats.length > 1 ? `<span class="setup-x" onclick="${io.remove(i)}">✕</span>` : ''}</div>
+      <div class="field-lbl" style="margin:10px 0 5px;">Description</div>${io.inp(`cats.${i}.hint`, 'Optional, in your own words')}</div>`).join('')
     + (cats.length < 8 ? `<button class="add-btn" onclick="${io.add}">+ Add a category</button>` : '');
 }
 function goalTiersHtml(io) {
-  return [1, 2, 3].map(n => `<div class="setup-card gcfg" style="--fc:${TIER_COLOR[n]};"><div class="setup-card-hdr"><span><i class="gdot"></i>${['First priority', 'Second priority', 'Third priority'][n - 1]}</span></div>
-      ${io.field(`tiers.${n - 1}.name`, 'Name', 'Tier ' + n)}<div style="height:8px;"></div>${io.field(`tiers.${n - 1}.desc`, 'What it means', 'e.g. Good to have')}</div>`).join('');
+  return [1, 2, 3].map(n => `<div class="setup-card gcfg" style="--fc:${TIER_COLOR[n]};"><div class="gc-top"><span class="gc-n">${n}</span>${io.inp(`tiers.${n - 1}.name`, 'Tier ' + n)}</div>
+      <div class="field-lbl" style="margin:10px 0 5px;">Description</div>${io.inp(`tiers.${n - 1}.desc`, 'Optional, in your own words')}</div>`).join('');
 }
 function recolorGoalCat(c) { c.color = GOAL_PALETTE[(GOAL_PALETTE.indexOf(c.color) + 1) % GOAL_PALETTE.length]; }
 let GCED = null;
@@ -5636,7 +5683,7 @@ function openGoalCfg() { GCED = getGoalCfg(); renderGoalCfg(); openSheetEl('shee
 function renderGoalCfg() {
   const acc = p => 'GCED.' + p.replace(/\.(\d+)/g, '[$1]');
   const io = {
-    field: (p, l, ph) => `<div class="setup-f"><div class="field-lbl" style="font-size:9px;margin-bottom:4px;">${l}</div><input class="inp" type="text" placeholder="${ph}" value="${esc(getPath(GCED, p))}" oninput="${acc(p)}=this.value"></div>`,
+    inp: (p, ph) => `<input class="inp" type="text" placeholder="${ph}" value="${esc(getPath(GCED, p))}" oninput="${acc(p)}=this.value">`,
     remove: i => `GCED.cats.splice(${i},1);renderGoalCfg();`,
     color: i => `recolorGoalCat(GCED.cats[${i}]);renderGoalCfg();`,
     add: "GCED.cats.push({id:'c'+Date.now(),name:'',hint:'',color:nextGoalColor(GCED.cats)});renderGoalCfg();",
@@ -6436,6 +6483,14 @@ function setupFill() {
   SETUP.budget.essential.forEach((g, gi) => g.items.forEach((it, ii) => { const c = findBudgetItem(it.id); if (c) put(`budget.essential.${gi}.items.${ii}.val`, c.val ? r2(c.val) : ''); }));
   SETUP.budget.disc.forEach((it, ii)   => { const c = findBudgetItem(it.id); if (c) put(`budget.disc.${ii}.val`,   c.val ? r2(c.val) : ''); });
   SETUP.budget.saving.forEach((it, ii) => { const c = findBudgetItem(it.id); if (c) put(`budget.saving.${ii}.val`, c.val ? r2(c.val) : ''); });
+  const B = SETUP.budget, mine = it => ({ id: it.id, lbl: it.lbl, val: it.val ? r2(it.val) : '', own: true, cur: it.lbl + '|' + (it.val ? r2(it.val) : '') });
+  const have = new Set(setupAllLines().map(i => i.id)), extra = (list, to) => list.filter(i => !have.has(i.id)).forEach(i => to.push(mine(i)));
+  BUDGET_ESSENTIAL.forEach(g => {
+    let t = B.essential.find(x => x.items.some(i => !i.own && g.items.some(y => y.id === i.id))) || B.essential.find(x => sameName(x.group, g.group));
+    if (!t) B.essential.push(t = { group: g.group, items: [], cur: true });
+    extra(g.items, t.items);
+  });
+  extra(BUDGET_DISC, B.disc); extra(BUDGET_SAVING, B.saving);
   put('ef.balance', efBalance ? r2(efBalance) : '');
   if (PROJ) put('projects.surplus', PROJ.surplus ? r2(PROJ.surplus) : '');
 
@@ -6515,6 +6570,9 @@ function setupUnfill() {
       if (i < orig.length && JSON.stringify(list[i]) === JSON.stringify(orig[i])) list.splice(i, 1);
     }
   });
+  const keepLine = i => !i.cur || i.cur !== i.lbl + '|' + i.val, B = SETUP.budget;   // drop added lines you haven't changed
+  B.essential.forEach(g => { g.items = g.items.filter(keepLine); });
+  B.essential = B.essential.filter(g => !g.cur || g.items.length); B.disc = B.disc.filter(keepLine); B.saving = B.saving.filter(keepLine);
   if (F['@household.on'] && !SETUP.household.sources.length) SETUP.household.on = false;
   if (F['@funds:prev'] && !SETUP.funds.length) SETUP.funds = JSON.parse(F['@funds:prev']);
   if (F['@methods'] && JSON.stringify(SETUP.methods) === F['@methods']) SETUP.methods = JSON.parse(F['@methods:prev']);
@@ -6532,6 +6590,7 @@ function setupUnfill() {
 // Tier 1 goals start picked; the rest are offered
 function blankSetupGoals() {
   return { ...JSON.parse(JSON.stringify(DEFAULT_GOAL_CFG)),
+    cats: DEFAULT_GOAL_CFG.cats.map(c => ({ ...c, hint: '' })),   // descriptions are theirs to write
     list: DEFAULT_GOALS.map(g => ({ id: g.id, on: g.tier === 1, text: g.text, cat: g.cat, tier: g.tier, status: '', details: '' })) };
 }
 function blankSetup() {
@@ -6660,6 +6719,13 @@ function setupAddGoal() {
   SETUP.goals.list.push({ id: 'gc' + Date.now(), on: true, own: true, text, cat: SETUP.goals.cats[0].id, tier: 1, status: '', details: '' });
   saveSetup(); renderSetup();
 }
+// A starter goal goes back to the ideas list; one they wrote is removed
+function setupDropGoal(i) { const g = SETUP.goals.list[i]; if (g.own) SETUP.goals.list.splice(i, 1); else g.on = false; saveSetup(); renderSetup(); }
+const goalInp = (p, ph) => `<input class="inp" data-path="goals.${p}" type="text" placeholder="${ph}" value="${esc(getPath(SETUP.goals, p))}" autocomplete="off">`;
+function goalStepsHtml(key) {
+  return `<div class="gsteps">${[['goalCats', 'Categories'], ['goalTiers', 'Tiers'], ['goalPick', 'Goals'], ['goalSort', 'Fit'], ['goalStat', 'Progress']].map(([k, t], n) =>
+    `<div class="${k === key ? 'on' : ''}" onclick="setupJump('${k}')"><b>${n + 1}</b>${t}</div>`).join('')}</div>`;
+}
 function setupRemoveGoalCat(i) {
   const G = SETUP.goals, c = G.cats[i], n = G.list.filter(g => g.on && g.cat === c.id).length, to = G.cats.find((x, k) => k !== i);
   if (n && !confirm('Remove "' + (c.name || 'this category') + '"? Its ' + n + ' goal' + (n > 1 ? 's' : '') + ' will move to "' + (to.name || 'the first category') + '".')) return;
@@ -6725,17 +6791,54 @@ const BUDGET_BILL_MATCH = {
   dogfood:    b => /pet|dog|pup|pp food/i.test(b.name + ' ' + b.category),
   retirement: b => /roth|\bira\b|401|retire/i.test(b.name),
 };
-function setupBillHint(id, path) {
-  const m = BUDGET_BILL_MATCH[id];
-  if (!m) return '';
-  const bills = SETUP.bills.filter(b => b.name.trim() && parseFloat(b.amt) > 0 && m(b));
-  if (!bills.length) return '';
-  const exact = bills.reduce((t, b) => t + (parseFloat(b.amt) || 0), 0);
-  const budg  = bills.reduce((t, b) => t + (parseFloat(b.budgeted) || parseFloat(b.amt) || 0), 0);
-  const hasB  = bills.some(b => parseFloat(b.budgeted) > 0);
-  const use   = hasB ? budg : exact;
-  return `<div class="setup-fx"><span class="xs" style="white-space:nowrap;">Fixed: ${bills.map(b => esc(b.name)).join(', ')} · ${fmtD(exact)} exact${hasB ? ' · ' + fmtD(budg) + ' budgeted' : ''}</span>
-    <button onclick="setupSet('${path}', '${use.toFixed(2)}')">Use ${fmt(use)}</button></div>`;
+// Bills the Budget can borrow from: the questionnaire's, or the app's own if none are entered there.
+// Repeating irregular costs count as their monthly share.
+function setupBudgetBills() {
+  const n = v => parseFloat(v) || 0, ok = b => (b.name || '').trim() && n(b.amt) > 0;
+  let bills = SETUP.bills.filter(ok), irr = (SETUP.irregular || []).filter(ok);
+  if (!bills.length && !irr.length) { bills = ALL_BILLS.filter(ok); irr = IRR_COSTS.filter(ok); }
+  const r2 = v => Math.round(v * 100) / 100;
+  return bills.map(b => ({ name: b.name.trim(), category: b.category || '', use: r2(n(b.budgeted) || n(b.amt)) }))
+    .concat(irr.filter(b => IRR_PER_YEAR[b.cadence]).map(b => ({ name: b.name.trim(), category: b.category || '', use: r2((n(b.budgeted) || n(b.amt)) * IRR_PER_YEAR[b.cadence] / 12), irr: true })));
+}
+const sameName = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
+function setupLineBills(it, bills) {
+  const named = bills.filter(b => it.lbl && sameName(b.name, it.lbl)), m = BUDGET_BILL_MATCH[it.id];
+  return named.length ? named : m ? bills.filter(m) : [];
+}
+function setupAllLines() { const B = SETUP.budget; return [...B.essential.flatMap(g => g.items), ...B.disc, ...B.saving]; }
+const lineUse = list => Math.round(list.reduce((t, b) => t + b.use, 0) * 100) / 100;
+function setupUseBills(base) {   // fill every blank line here that has a matching bill
+  const bills = setupBudgetBills();
+  getPath(SETUP, base).forEach(it => { const m = setupLineBills(it, bills); if (m.length && !(parseFloat(it.val) > 0)) it.val = lineUse(m).toFixed(2); });
+  saveSetup(); renderSetup();
+}
+function setupAddBillLine(base, i) {
+  const b = setupSpareBills()[i];
+  if (b) setupAdd(base, { id: 'bx' + Date.now(), lbl: b.name, val: b.use.toFixed(2), own: true });
+}
+function setupSpareBills() {   // bills no Budget line covers yet
+  const bills = setupBudgetBills(), used = new Set();
+  setupAllLines().forEach(it => setupLineBills(it, bills).forEach(b => used.add(b)));
+  return bills.filter(b => !used.has(b));
+}
+// One Budget section: use-my-bills bar, its lines, add a line, and bills that don't have a home yet
+function setupSection(base) {
+  const list = getPath(SETUP, base), bills = setupBudgetBills();
+  const blank = list.filter(it => setupLineBills(it, bills).length && !(parseFloat(it.val) > 0)), any = list.some(it => setupLineBills(it, bills).length);
+  const spare = setupSpareBills();
+  const rows = list.map((it, ii) => {
+    const p = `${base}.${ii}`, m = setupLineBills(it, bills), use = lineUse(m), on = Math.abs((parseFloat(it.val) || 0) - use) < 0.01;
+    return `<div class="setup-brow">${it.own
+        ? `<div class="own-lbl"><input class="inp" data-path="${p}.lbl" type="text" placeholder="What is it?" value="${esc(it.lbl)}" autocomplete="off"><span class="setup-x" onclick="setupRemove('${base}', ${ii})">✕</span></div>`
+        : `<div class="xs" style="min-width:0;font-size:13px;white-space:nowrap;">${esc(it.lbl)}</div>`}
+      <input class="inp${isCurVal(p + '.val') ? ' is-cur' : ''}" data-path="${p}.val" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0" value="${esc(it.val)}">
+      ${m.length ? `<div class="setup-fx"><span class="xs" style="white-space:nowrap;">${m.map(b => esc(b.name) + (b.irr ? ' (per month)' : '')).join(' + ')}</span>${on ? '<b>✓ matches your bills</b>' : `<button onclick="setupSet('${p}.val', '${use.toFixed(2)}')">Use ${fmtD(use)}</button>`}</div>` : ''}</div>`;
+  }).join('');
+  return `${any ? `<div class="use-bills"><span>${blank.length ? 'You already entered some of these as bills.' : '✓ Lines with a matching bill are filled in.'}</span>${blank.length ? `<button onclick="setupUseBills('${base}')">Use my bill amounts (${blank.length})</button>` : ''}</div>` : ''}
+    <div class="setup-card">${rows}</div>
+    <button class="add-btn" style="margin-bottom:12px;" onclick="setupAdd('${base}', {id:'bx'+Date.now(),lbl:'',val:'',own:true})">+ Add a line</button>
+    ${spare.length ? `<div class="field-lbl" style="margin:0 2px 6px;">Bills without a Budget line · tap to add here</div><div class="setup-chips" style="margin-bottom:14px;">${spare.map((b, k) => `<button class="sign-btn" onclick="setupAddBillLine('${base}', ${k})">+ ${esc(b.name)} ${fmt(b.use)}</button>`).join('')}</div>` : ''}`;
 }
 
 // ── step screens ──
@@ -6754,7 +6857,7 @@ const SR = {
         <div class="setup-chips">${SETUP.bills.map((b, i) => `<button class="sign-btn sp" onclick="setupRemove('bills', ${i})">${esc(b.name || 'Bill ' + (i + 1))} ✕</button>`).join('')}</div>` : ''}`;
   },
   billsAmt() {
-    if (!SETUP.bills.length) return '<div class="setup-help">No bills yet — go back and pick some.</div>';
+    if (!SETUP.bills.length) return '<div class="setup-help keep">No bills yet — go back and pick some.</div>';
     const total = SETUP.bills.reduce((t, b) => t + (parseFloat(b.amt) || 0), 0);
     const budTot = SETUP.bills.reduce((t, b) => t + (parseFloat(b.budgeted) || parseFloat(b.amt) || 0), 0);
     return `<div class="setup-card" style="padding:4px 12px;">
@@ -6766,7 +6869,8 @@ const SR = {
           <input class="inp${isCurVal('bills.' + i + '.dueDay') ? ' is-cur' : ''}" data-path="bills.${i}.dueDay" type="number" inputmode="numeric" min="1" max="28" placeholder="1–28" value="${esc(b.dueDay)}">
         </div>`).join('')}
       </div>
-      <div class="setup-help">Exact = what the bill really is. Budgeted is optional — the amount you'd rather plan around (leave blank if it's the same). Due day is the day of the month (1–28).<br>Exact total ${fmtD(total)} / month · budgeted ${fmtD(budTot)}.</div>`;
+      <div class="setup-help">Exact = what the bill really is. Budgeted is optional — the amount you'd rather plan around (leave blank if it's the same). Due day is the day of the month (1–28).</div>
+      <div class="setup-help keep">Exact total ${fmtD(total)} / month · budgeted ${fmtD(budTot)}.</div>`;
   },
   methods() {
     const M = SETUP.methods;
@@ -6784,7 +6888,7 @@ const SR = {
       <div class="setup-help" style="margin-top:12px;">Nameless methods are skipped. You can change these any time in Settings › Payment Methods.</div>`;
   },
   billsHow() {
-    if (!SETUP.bills.length) return '<div class="setup-help">No bills yet — go back and pick some.</div>';
+    if (!SETUP.bills.length) return '<div class="setup-help keep">No bills yet — go back and pick some.</div>';
     return `<div class="setup-help">Where each one is paid from (your payment methods from the last step), and whether it's automatic and essential.</div>
       ${SETUP.bills.map((b, i) => `<div class="setup-hb">
         <div class="setup-hb-top"><span>${esc(b.name)}</span><span style="font-family:var(--mono);color:var(--sub);">${b.amt ? fmtD(parseFloat(b.amt) || 0) : ''}</span></div>
@@ -6805,7 +6909,7 @@ const SR = {
     const L = incomeLines(setupPaySrc(), H.on && H.me ? H.me : 'Your paychecks', H.on ? H.sources : []);
     const opt = (k, t, s) => `<div class="plan-opt${Math.abs((parseFloat(SETUP.budget.income) || 0) - L[k]) < 0.01 ? ' on' : ''}" onclick="setupSet('budget.income', '${L[k].toFixed(2)}')"><div class="po-dot"></div><div>
         <div class="po-t">${t} · ${fmt(L[k])}</div><div class="po-s">${s}</div><div class="po-n">${L.rows.map(r => esc(r.name) + ' ' + fmt(r[k])).join(' + ')}</div></div></div>`;
-    return `${L.rows.length ? `<div class="setup-help">From the paychecks you entered:</div>
+    return `${L.rows.length ? `<div class="setup-help keep">From the paychecks you entered:</div>
         ${opt('typical', L.typical === L.avg ? 'Your month' : 'Typical month', L.typical === L.avg ? 'What your paychecks add up to in a month.' : 'Two paychecks if paid every 2 weeks, four if weekly. The extra paychecks become a bonus when they come.')}
         ${L.typical === L.avg ? '' : opt('avg', 'Yearly average', 'Every paycheck in the year, spread across 12 months.')}` : ''}
       <div class="setup-card"><div class="setup-grid">${sField('budget.income', L.rows.length ? 'Or type your own number' : H.on ? 'Household monthly take-home' : 'Monthly take-home income', { type:'number', ph:'0.00', full:true })}</div></div>`;
@@ -6813,17 +6917,17 @@ const SR = {
   essGroup(gi) {
     const g = SETUP.budget.essential[gi];
     const tot = g.items.reduce((t, i) => t + (parseFloat(i.val) || 0), 0);
-    return `<div class="setup-help">Budget · Essential · ${gi + 1} of ${SETUP.budget.essential.length}. Monthly planning amounts — leave blank what doesn't apply. Lines that overlap a fixed cost show it underneath; tap Use to copy it.</div>
-      <div class="setup-card">${setupRows(g.items, `budget.essential.${gi}.items`)}</div>
-      <div class="setup-help">${esc(g.group)} so far: ${fmtD(tot)} / month</div>`;
+    return `<div class="setup-help">Budget · Essential · ${gi + 1} of ${SETUP.budget.essential.length}. Monthly planning amounts — leave blank what doesn't apply. If a line matches one of your bills, it shows underneath and you can use that amount. Missing something? Add a line.</div>
+      ${setupSection(`budget.essential.${gi}.items`)}
+      <div class="setup-help keep">${esc(g.group)} so far: ${fmtD(tot)} / month</div>`;
   },
   disc() {
     return `<div class="setup-help">Budget · Discretionary / Variable — what a normal month looks like. Planning amounts, not exact bills.</div>
-      <div class="setup-card">${setupRows(SETUP.budget.disc, 'budget.disc')}</div>`;
+      ${setupSection('budget.disc')}`;
   },
   saving() {
-    return `<div class="setup-help">Budget · Saving & Investing each month. If a contribution is also a fixed cost (like a Roth transfer) it's shown underneath.</div>
-      <div class="setup-card">${setupRows(SETUP.budget.saving, 'budget.saving')}</div>`;
+    return `<div class="setup-help">Budget · Saving & Investing each month. If a contribution is also a bill (like a Roth transfer) it's shown underneath.</div>
+      ${setupSection('budget.saving')}`;
   },
   funds() {
     return `<div class="setup-help">Upcoming or savings funds shown at the bottom of the Budget page (up to 6) — just the planned amount. What you've saved toward each one is tracked on Projects.</div>
@@ -6836,47 +6940,42 @@ const SR = {
       ${SETUP.funds.length < 6 ? `<button class="add-btn" onclick="setupAdd('funds', {name:'',planned:''})">+ Add a fund</button>` : ''}`;
   },
   goalCats() {
-    return `<div class="setup-help">Categories group goals that do the same job. These four are a good start: rename them, change what belongs in them, or add your own. Tap a dot to change its color.</div>
-      ${goalCatsHtml(SETUP.goals.cats, { field: (p, l, ph) => sField('goals.' + p, l, { ph }), remove: i => `setupRemoveGoalCat(${i})`, color: i => `recolorGoalCat(SETUP.goals.cats[${i}]);saveSetup();renderSetup();`,
+    return `<div class="setup-help">A category is a group of goals that do the same kind of job. These four are a starting point. Rename them, describe them, remove them or add your own. Tap a dot to change its color.</div>
+      ${goalCatsHtml(SETUP.goals.cats, { inp: goalInp, remove: i => `setupRemoveGoalCat(${i})`, color: i => `recolorGoalCat(SETUP.goals.cats[${i}]);saveSetup();renderSetup();`,
         add: "setupAdd('goals.cats', {id:'c'+Date.now(),name:'',hint:'',color:nextGoalColor(SETUP.goals.cats)})" })}`;
   },
   goalTiers() {
-    return `<div class="setup-help">Tiers are the order you tackle things in. Name them however you like. There are always three, because the Report Card has three levels: finish every goal in the first tier to clear Level 1, and so on.</div>
-      ${goalTiersHtml({ field: (p, l, ph) => sField('goals.' + p, l, { ph }) })}`;
+    return `<div class="setup-help">A tier is how important a goal is: 1 comes first, then 2, then 3. There are always three, because each one is a level on the Report Card.</div>
+      ${goalTiersHtml({ inp: goalInp })}`;
   },
   goalPick() {
-    const G = SETUP.goals, n = setupPickedGoals().length;
-    return `<div class="setup-help">Tap the ones you want to work on. You'll choose how important each one is next.</div>
-      ${G.cats.map(c => { const rows = G.list.map((g, i) => ({ g, i })).filter(x => goalCatOf(x.g.cat, G).id === c.id);
-        return rows.length ? `<div class="gs-h" style="--fc:${c.color};">${esc(c.name || 'Unnamed category')}</div><div class="setup-card" style="padding:0;">${rows.map(({ g, i }) => `<div class="setup-check" onclick="setupToggleGoal(${i})"><div class="setup-box${g.on ? ' on' : ''}">${g.on ? '✓' : ''}</div>
-          <div style="flex:1;min-width:0;font-size:13px;line-height:1.4;${g.on ? '' : 'color:var(--text2);'}">${esc(g.text || 'Unnamed goal')}</div>${g.own ? `<span class="setup-x" onclick="event.stopPropagation();setupRemove('goals.list', ${i})">✕</span>` : ''}</div>`).join('')}</div>` : ''; }).join('')}
-      <div class="gs-h" style="--fc:var(--text);">Something else?</div>
-      <div style="display:flex;gap:8px;">
-        <input class="inp" id="setupNewGoal" placeholder="e.g. Pay off the car early" autocomplete="off" style="flex:1;padding:10px 11px;" onkeydown="if(event.key==='Enter')setupAddGoal()">
+    const L = setupPickedGoals(), off = SETUP.goals.list.map((g, i) => ({ g, i })).filter(x => !x.g.on);
+    return `<div class="setup-help">Write down what you're working toward. Edit the wording, remove what doesn't fit, and add your own. Categories and tiers come on the next step.</div>
+      <div class="field-lbl" style="margin:0 2px 6px;">Your goals · ${L.length}</div>
+      ${L.length ? `<div class="setup-card" style="padding:4px 12px;">${L.map(({ g, i }) => `<div class="own-lbl gl-row">${goalInp(`list.${i}.text`, 'Goal')}<span class="setup-x" onclick="setupDropGoal(${i})">✕</span></div>`).join('')}</div>` : '<div class="setup-help keep">None yet. Add one, or pick from the ideas below.</div>'}
+      <div style="display:flex;gap:8px;margin-bottom:18px;">
+        <input class="inp" id="setupNewGoal" placeholder="Add a goal…" autocomplete="off" style="flex:1;padding:10px 11px;" onkeydown="if(event.key==='Enter')setupAddGoal()">
         <button class="sign-btn sp" style="flex:0 0 auto;padding:0 14px;" onclick="setupAddGoal()">+ Add</button>
       </div>
-      <div class="setup-help" style="margin-top:12px;">${n} picked.</div>`;
+      ${off.length ? `<div class="field-lbl" style="margin:0 2px 6px;">Ideas · tap to add</div><div class="setup-card" style="padding:0;">${off.map(({ g, i }) => `<div class="setup-check" onclick="setupToggleGoal(${i})"><span class="gl-plus">+</span><div style="flex:1;min-width:0;font-size:13px;line-height:1.4;color:var(--text2);">${esc(g.text)}</div></div>`).join('')}</div>` : ''}`;
   },
   goalSort() {
-    const G = SETUP.goals, L = setupPickedGoals();
-    if (!L.length) return '<div class="setup-help">No goals picked yet. Go back to choose some, or tap Next to skip.</div>';
-    return `<div class="setup-help">Reword a goal if you like, then pick its category and tier. ${G.tiers.map(t => esc(t.name) + ' = ' + esc(t.desc)).join('. ')}.</div>
-      ${L.map(({ g, i }) => `<div class="setup-hb gcfg" style="--fc:${goalCatOf(g.cat, G).color};">
-        <input class="inp" data-path="goals.list.${i}.text" value="${esc(g.text)}" placeholder="Goal" autocomplete="off" style="margin-bottom:8px;">
-        <select class="inp" data-path="goals.list.${i}.cat" data-live="1" style="margin-bottom:8px;">${G.cats.map(c => `<option value="${esc(c.id)}"${goalCatOf(g.cat, G).id === c.id ? ' selected' : ''}>${esc(c.name || 'Unnamed category')}</option>`).join('')}</select>
-        <div class="gs-tiers">${G.tiers.map(t => `<button class="sign-btn${g.tier === t.id ? ' pickd' : ''}" style="--fc:${TIER_COLOR[t.id]};" onclick="setupSet('goals.list.${i}.tier', ${t.id})">${esc(t.name)}</button>`).join('')}</div>
-      </div>`).join('')}`;
+    const G = SETUP.goals, L = setupPickedGoals().filter(x => x.g.text.trim());
+    if (!L.length) return '<div class="setup-help keep">No goals yet. Go back to add some, or tap Next to skip.</div>';
+    const sel = (i, k, opts, cur) => `<select class="inp" onchange="setupSet('goals.list.${i}.${k}', ${k === 'tier' ? '+this.value' : 'this.value'})">${opts.map(([v, t]) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select>`;
+    return `<div class="setup-help">Give each goal one category (what kind it is) and one tier (how important it is).</div>
+      ${L.map(({ g, i }) => `<div class="setup-hb gcfg" style="--fc:${goalCatOf(g.cat, G).color};"><div class="gs-name">${esc(g.text)}</div>
+        <div class="setup-grid"><div><div class="field-lbl">Category</div>${sel(i, 'cat', G.cats.map(c => [c.id, c.name || 'Unnamed category']), goalCatOf(g.cat, G).id)}</div>
+        <div><div class="field-lbl">Tier</div>${sel(i, 'tier', G.tiers.map(t => [t.id, t.name || 'Tier ' + t.id]), g.tier)}</div></div></div>`).join('')}`;
   },
   goalStat() {
-    const G = SETUP.goals, L = setupPickedGoals();
-    if (!L.length) return '<div class="setup-help">No goals picked. Tap Next to skip.</div>';
+    const G = SETUP.goals, L = setupPickedGoals().filter(x => x.g.text.trim()).sort((a, b) => a.g.tier - b.g.tier);
+    if (!L.length) return '<div class="setup-help keep">No goals yet. Tap Next to skip.</div>';
     const ST = [['green', 'On track', 'var(--green)'], ['yellow', 'Partly', 'var(--yellow)'], ['red', 'Not yet', 'var(--red)'], ['', 'Not sure', 'var(--sub)']];
-    const c = s => L.filter(x => x.g.status === s).length;
-    return `<div class="setup-help">An honest first read is all you need. You can change these any time by tapping a goal's dot on the Goals page.</div>
-      ${G.tiers.map(t => { const rows = L.filter(x => x.g.tier === t.id);
-        return rows.length ? `<div class="gs-h" style="--fc:${TIER_COLOR[t.id]};">${esc(t.name)} <span>${esc(t.desc)}</span></div>${rows.map(({ g, i }) => `<div class="setup-hb"><div class="gs-name">${esc(g.text)}</div>
-          <div class="gs-stat">${ST.map(([v, lbl, col]) => `<button class="sign-btn${g.status === v ? ' pickd' : ''}" style="--fc:${col};" onclick="setupSet('goals.list.${i}.status', '${v}')">${lbl}</button>`).join('')}</div></div>`).join('')}` : ''; }).join('')}
-      <div class="setup-help" style="margin-top:12px;">${c('green')} on track · ${c('yellow')} partly · ${c('red')} not yet · ${c('')} not sure</div>`;
+    return `<div class="setup-help">A rough answer is fine. You can change it any time by tapping the goal's dot on the Goals page.</div>
+      ${L.map(({ g, i }) => { const c = goalCatOf(g.cat, G); return `<div class="setup-hb"><div class="gs-name">${esc(g.text)}</div>
+          <div class="gs-tags"><span style="--fc:${TIER_COLOR[g.tier]};">${esc(G.tiers[g.tier - 1].name || 'Tier ' + g.tier)}</span><span style="--fc:${c.color};">${esc(c.name || 'Unnamed category')}</span></div>
+          <div class="gs-stat">${ST.map(([v, lbl, col]) => `<button class="sign-btn${g.status === v ? ' pickd' : ''}" style="--fc:${col};" onclick="setupSet('goals.list.${i}.status', '${v}')">${lbl}</button>`).join('')}</div></div>`; }).join('')}`;
   },
   irrIncome() {
     const L = SETUP.irrIncome;
@@ -6889,7 +6988,7 @@ const SR = {
           ${b.cadence ? sField(`irrIncome.${i}.endDate`, 'Ends (optional)', { type:'date' }) : ''}
         </div>`)).join('')}
       <button class="add-btn" onclick="setupAdd('irrIncome', {name:'',amt:'',cadence:'',date:'',endDate:''})">+ Add income</button>
-      <div class="setup-help" style="margin-top:12px;">${L.length ? setupValidIrrIncome().length + ' of ' + L.length + ' ready. Anything without a name, amount or date is skipped.' : 'None? Just tap Next.'}</div>`;
+      <div class="setup-help keep" style="margin-top:12px;">${L.length ? setupValidIrrIncome().length + ' of ' + L.length + ' ready. Anything without a name, amount or date is skipped.' : 'None? Just tap Next.'}</div>`;
   },
   basis() {
     return `<div class="setup-help">Expense Planning shows one period at a time, plus the next two. This sets how long a period is. Your paychecks show up on their real dates either way, and you can switch any time.</div>
@@ -6918,6 +7017,7 @@ function setupAddCustomBill() {
 
 // Which part of the app each step fills — shown in every step's title
 const SETUP_AREA = {
+  income: ['Income',           'var(--inc)'],
   plan:   ['Expense Planning', 'var(--green)'],
   budget: ['Budget',           'var(--yellow)'],
   ef:     ['Emergency Fund',   'var(--teal)'],
@@ -6931,9 +7031,9 @@ const SETUP_AREA = {
 const D_BILLS = ['Fixed Costs, and the bill list on Expense Planning', 'Subtracting each bill from the period its due day falls in. Bills marked Essential also set your Emergency Fund targets.', 'The Budget. It has its own numbers, so the two can differ.'];
 const D_BUDGET = ['The Budget page', 'Checking that a normal month of income covers a normal month of spending. Ballparks are fine.', 'Expense Planning. Nothing here adds or changes a bill.'];
 const SETUP_DEST = {
-  pay:       ['Paycheck Schedule and Expense Planning', 'Adding your pay to the period each payday falls in. The balance is your starting point.', 'The Budget’s monthly income. You set that in its own step, and we’ll suggest a number from these.'],
-  household: ['Paycheck Schedule and Expense Planning', 'Adding each paycheck to the period its payday falls in.', 'The Budget’s monthly income, which has its own step.'],
-  irrIncome: ['Paycheck Schedule and Expense Planning', 'Adding the money to the one period it lands in.', 'The Budget. One-time money shouldn’t make a normal month look bigger.'],
+  pay:       ['Paycheck Schedule', 'Knowing what comes in and when. Your balance is the starting point for planning expenses.', 'The Budget’s monthly income. You set that in its own step, and we’ll suggest a number from these.'],
+  household: ['Paycheck Schedule', 'Counting each paycheck when its payday comes.', 'The Budget’s monthly income, which has its own step.'],
+  irrIncome: ['Paycheck Schedule', 'Counting the money once, when it lands.', 'The Budget. One-time money shouldn’t make a normal month look bigger.'],
   basis:     ['Expense Planning and Home', 'Deciding where one period ends and the next begins.', 'Your paychecks, bills or Budget. Only how they’re grouped.'],
   billsPick: D_BILLS, billsAmt: D_BILLS,
   methods:   ['Fixed Costs and Expense Planning', 'Showing what each bill is paid from. Each credit card gets a line under Adjustments for what you owe on it.', 'Any totals.'],
@@ -6952,23 +7052,36 @@ const SETUP_DEST = {
   projPay:   ['Pay History on the Projects page', 'Lowering what’s left on each project.', 'Expense Planning, Debt and Investments.'],
   projPlan:  ['The Projects page', 'A preview of what you’ll see there.', ''],
   accel:     ['The bottom of the Projects page', 'A list of maybes that could speed up your plan.', 'Expense Planning. Money you’re sure of goes in one-time income instead.'],
-  goalCats:  ['The Goals page', 'Color-coding your goals.', 'Any numbers.'],
-  goalTiers: ['Goals and Report Card', 'The order your goals are tackled in. Each tier is one Report Card level.', 'Any numbers.'],
-  goalPick:  ['The Goals page', 'Your goal list.', 'Any numbers.'],
-  goalSort:  ['Goals and Report Card', 'Where each goal shows up, and which level it counts toward.', 'Any numbers.'],
-  goalStat:  ['Goals and Report Card', 'Your starting level and grades, and what to focus on first.', 'Any numbers.'],
+  goalCats:  ['The Goals page', 'Grouping and color-coding your goals.', '', 'What kinds of goals you have'],
+  goalTiers: ['Goals and Report Card', 'The order you tackle goals in. Each tier is one Report Card level.', '', 'What matters most, second and third'],
+  goalPick:  ['The Goals page', 'Your goal list.', '', 'What you’re working toward'],
+  goalSort:  ['Goals and Report Card', 'Where a goal shows up, and which level it counts toward.', '', 'One category and one tier each'],
+  goalStat:  ['Goals and Report Card', 'Your starting level, and what to focus on first.', 'Any dollar amounts.', 'Where each goal stands today'],
 };
+let setupHelpOpen = false, setupDiagOpen = false;   // both stay how you left them while you move through the steps
 function setupDestHtml(key) {
   const d = SETUP_DEST[key.replace(/^ess\d+$/, 'ess')];
-  return d ? `<div class="dest"><div class="dest-r"><span>Goes to</span><span>${d[0]}</span></div><div class="dest-r"><span>Used for</span><span>${d[1]}</span></div>${d[2] ? `<div class="dest-r no"><span>Doesn’t touch</span><span>${d[2]}</span></div>` : ''}</div>` : '';
+  return d ? `<div class="dest${setupHelpOpen ? ' open' : ''}" id="setupDest"><div class="dest-h" onclick="toggleSetupHelp()"><span class="dest-s">${d[3] || 'Goes to ' + d[0].replace(/^The /, 'the ')}</span><span class="dest-m"></span></div>
+    <div class="dest-b"><div id="setupHelpSlot"></div><div class="dest-r"><span>Goes to</span><span>${d[0]}</span></div><div class="dest-r"><span>Used for</span><span>${d[1]}</span></div>${d[2] ? `<div class="dest-r no"><span>Doesn’t touch</span><span>${d[2]}</span></div>` : ''}</div></div>` : '';
+}
+function toggleSetupHelp() { setupHelpOpen = !setupHelpOpen; document.getElementById('setupDest').classList.toggle('open', setupHelpOpen); }
+function toggleSetupDiagram() { setupDiagOpen = !setupDiagOpen; renderSetupDiagram(); }
+function renderSetupDiagram() {
+  const step = setupSteps()[SETUP.step], box = document.getElementById('setupDiagram'), btn = document.getElementById('setupDiagBtn'), on = setupDiagOpen && step.key !== 'map';
+  btn.style.display = step.key === 'map' ? 'none' : '';   // that step is the diagram
+  btn.textContent = on ? 'Hide diagram' : 'Show diagram'; btn.classList.toggle('on', on);
+  box.style.display = on ? 'block' : 'none';
+  box.innerHTML = on ? flowHtml(false) : '';
+  const here = on && box.querySelector(`[data-a="${step.area === 'income' ? 'plan' : step.area}"]`);
+  if (here) { here.classList.add('here'); box.scrollTop = Math.max(0, here.offsetTop - box.offsetTop - 40); }
 }
 
 // How the pages fit together. Used at the start of the questionnaire and on How To Use This (where each box opens its page).
 function flowHtml(links) {
   const go = js => links ? ` onclick="${js}"` : '';
-  const node = (n, c, t, q, d, ins, js) => `<div class="fl-node" style="--fc:${c};"${go(js)}><div class="fl-top"><span class="fl-n">${n}</span><span class="fl-t">${t}</span><span class="fl-q">${q}</span></div>
+  const node = (n, c, t, q, d, ins, js) => `<div class="fl-node" data-a="${['', 'budget', 'plan', 'proj'][n]}" style="--fc:${c};"${go(js)}><div class="fl-top"><span class="fl-n">${n}</span><span class="fl-t">${t}</span><span class="fl-q">${q}</span></div>
       <div class="fl-d">${d}</div><div class="fl-in">${ins}</div></div>`;
-  const mini = (c, t, d, js) => `<div class="fl-mini" style="--fc:${c};"${go(js)}><div class="fl-t">${t}</div><div class="fl-d">${d}</div></div>`;
+  const mini = (c, t, d, js) => `<div class="fl-mini" data-a="${t === 'Debt' ? 'debt' : /^Em/.test(t) ? 'ef' : 'inv'}" style="--fc:${c};"${go(js)}><div class="fl-t">${t}</div><div class="fl-d">${d}</div></div>`;
   const arrow = t => `<div class="fl-c"><i></i><span>${t}</span></div>`;
   return `<div class="flow${links ? ' links' : ''}">
     ${node(1, 'var(--yellow)', 'Budget', 'a normal month', 'The big picture. Does your income cover your life, with room to save?', '<b>Monthly income</b> minus <b>rough spending by category</b>', "navTo('budget')")}
@@ -6983,7 +7096,7 @@ function flowHtml(links) {
       ${mini('#b48cf5', 'Invest&shy;ments', 'Balances and growth.', 'goToInvest()')}
     </div>
     ${arrow('Most of it feeds one check on how you’re doing.')}
-    <div class="fl-node" style="--fc:var(--peach);"${go('goToGoals()')}><div class="fl-top"><span class="fl-t">Goals & Report Card</span><span class="fl-q">how it’s going</span></div>
+    <div class="fl-node" data-a="goals" style="--fc:var(--peach);"${go('goToGoals()')}><div class="fl-top"><span class="fl-t">Goals & Report Card</span><span class="fl-q">how it’s going</span></div>
       <div class="fl-d">What matters to you, in order, with a grade and the next thing to work on.</div></div>
   </div>`;
 }
@@ -6992,10 +7105,10 @@ function setupSteps() {
   const st = [
     ['welcome', 'Welcome',        'setup',  'Let’s set up your budget',              () => SETUP_RENDER.welcome()],
     ['map',     'Welcome',        'setup',  'How it all fits together',               () => SETUP_RENDER.map()],
-    ['pay',     'Paychecks',      'plan',   'How do you get paid?',                   () => SETUP_RENDER.pay()],
-    ...(SETUP.household.on ? [['household', 'Paychecks', 'plan', 'Who else brings in income?', () => SETUP_RENDER.household()]] : []),
-    ['irrIncome','Paychecks',     'plan',   'Any income that isn’t a regular paycheck?', SR.irrIncome],
-    ['basis',   'Paychecks',      'plan',   'How do you like to plan?',               SR.basis],
+    ['pay',     'Income',      'income',   'How do you get paid?',                   () => SETUP_RENDER.pay()],
+    ...(SETUP.household.on ? [['household', 'Income', 'income', 'Who else brings in income?', () => SETUP_RENDER.household()]] : []),
+    ['irrIncome','Income',     'income',   'Any income that isn’t a regular paycheck?', SR.irrIncome],
+    ['basis',   'Your Periods',      'plan',   'How do you like to plan?',               SR.basis],
     ['billsPick','Fixed Costs',   'plan',   'Which bills do you have?',               SR.billsPick],
     ['billsAmt','Fixed Costs',    'plan',   'Exactly how much is each, and when?',    SR.billsAmt],
     ['methods', 'Fixed Costs',    'plan',   'How many ways do you pay bills?',        SR.methods],
@@ -7015,11 +7128,11 @@ function setupSteps() {
     ['projPay', 'Projects',       'proj',   'Already put money toward any?',          SR.projPay],
     ['projPlan','Projects',       'proj',   'Here’s your plan',                       SR.projPlan],
     ['accel',   'Accelerators',   'proj',   'Any extra money on the horizon?',        () => SETUP_RENDER.accel()],
-    ['goalCats','Goals',          'goals',  'What kinds of goals do you have?',       SR.goalCats],
-    ['goalTiers','Goals',         'goals',  'What comes first, second and third?',    SR.goalTiers],
-    ['goalPick','Goals',          'goals',  'Which goals are yours?',                 SR.goalPick],
-    ['goalSort','Goals',          'goals',  'Where does each goal belong?',           SR.goalSort],
-    ['goalStat','Goals',          'goals',  'Where do you stand today?',              SR.goalStat],
+    ['goalCats','Goals',          'goals',  'Define your categories',       SR.goalCats],
+    ['goalTiers','Goals',         'goals',  'Define your tiers',    SR.goalTiers],
+    ['goalPick','Goals',          'goals',  'List your goals',                 SR.goalPick],
+    ['goalSort','Goals',          'goals',  'Show where each goal fits',           SR.goalSort],
+    ['goalStat','Goals',          'goals',  'Mark your progress',              SR.goalStat],
     ['review',  'Review',         'setup',  'Review & apply',                         () => SETUP_RENDER.review()],
   ];
   return st.map(([key, sec, area, q, r]) => ({ key, sec, area, q, r }));
@@ -7033,7 +7146,7 @@ const SETUP_RENDER = {
       <div class="setup-card" style="line-height:1.65;font-size:13.5px;color:var(--text2);">
         One question at a time, and we'll fill in every page for you. Skip anything you don't know yet; you can add it later.
         <br><br>Every step tells you <b style="color:var(--text);">where your answer goes</b>, what it's used for, and what it doesn't touch. Each part of the app has its own color:
-        <div style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 2px;">${['plan', 'budget', 'ef', 'debt', 'inv', 'proj', 'goals'].map(chip).join('')}</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 2px;">${['income', 'plan', 'budget', 'ef', 'debt', 'inv', 'proj', 'goals'].map(chip).join('')}</div>
       </div>
       <div class="setup-card" style="line-height:1.65;font-size:13.5px;color:var(--text2);">
         <b style="color:var(--text);">Handy to have nearby:</b> a recent pay stub, your bills with due dates, and balances for any loans or accounts you want to track.
@@ -7098,7 +7211,7 @@ const SETUP_RENDER = {
         })()}`);
       }).join('')}
       <button class="add-btn" onclick="setupAdd('household.sources', {key:'k'+Date.now(),name:'',amt:'',freq:'biweekly',anchor:'',d1:'',d2:'',p1:'',p2:'',p3:'',rules:[],ovs:[]})">+ Add an income source</button>
-      <div class="setup-help" style="margin-top:12px;">${S.length ? 'About ' + fmt(hhMonthly(S)) + ' / month from ' + S.length + ' source' + (S.length > 1 ? 's' : '') + '. ' : ''}You can change them any time in Paycheck Schedule › Edit pay.</div>`;
+      <div class="setup-help keep" style="margin-top:12px;">${S.length ? 'About ' + fmt(hhMonthly(S)) + ' / month from ' + S.length + ' source' + (S.length > 1 ? 's' : '') + '. ' : ''}You can change them any time in Paycheck Schedule › Edit pay.</div>`;
   },
   bills() {
     const total = SETUP.bills.reduce((t, b) => t + (parseFloat(b.amt) || 0), 0);
@@ -7136,7 +7249,7 @@ const SETUP_RENDER = {
           <div class="full" style="display:flex;gap:8px;">${sToggle(`irregular.${i}.autopay`, 'AutoPay')}${sToggle(`irregular.${i}.essential`, 'Essential')}</div>
         </div>`)).join('')}
       <button class="add-btn" onclick="setupAdd('irregular', {name:'',company:'',category:'',amt:'',budgeted:'',date:'',endDate:'',cadence:'',method:defaultMethodId(SETUP.methods),autopay:false,essential:false})">+ Add a cost</button>
-      <div class="setup-help" style="margin-top:12px;">${setupValidIrregular().length} of ${L.length} ready. Costs without a name, amount or date are skipped. None? Just tap Next.</div>`;
+      <div class="setup-help keep" style="margin-top:12px;">${setupValidIrregular().length} of ${L.length} ready. Costs without a name, amount or date are skipped. None? Just tap Next.</div>`;
   },
   budget() {
     const rows = (list, base) => list.map((it, ii) => `<div class="setup-brow"><div style="min-width:0;"><div style="font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(it.lbl)}</div></div>
@@ -7203,7 +7316,7 @@ const SETUP_RENDER = {
         ${calcLine('Suggested surplus', fmtD(sugg), 'color:var(--green);font-weight:600;')}
         <button class="sign-btn sp" style="width:100%;margin:8px 0 6px;" onclick="setupSet('projects.surplus', '${sugg.toFixed(2)}')">Use ${fmt(sugg)} per paycheck</button>
       </div>
-      <div class="setup-help">${setupPayFreq() === 'monthly' ? '' : 'Monthly amounts are split across your paychecks (÷ ' + payPerMo(setupPayFreq()).toFixed(2).replace(/\.?0+$/, '') + ' a month). '}${pay ? '' : 'Add your take-home pay on the Paychecks step for a real number.'}</div>`;
+      <div class="setup-help">${setupPayFreq() === 'monthly' ? '' : 'Monthly amounts are split across your paychecks (÷ ' + payPerMo(setupPayFreq()).toFixed(2).replace(/\.?0+$/, '') + ' a month). '}${pay ? '' : 'Add your take-home pay on the Income step for a real number.'}</div>`;
     const suggPh = sugg ? sugg.toFixed(2) : '0.00';
 
     // Live plan preview (same math as the Projects page)
@@ -7281,7 +7394,7 @@ const SETUP_RENDER = {
         </div>`; }).join('')}</div>` : ''}
       <button class="add-btn" onclick="setupAdd('projects.payments', {date:'',amt:'',to:'',source:''})">+ Add a payment</button>
 
-`, plan: `${preview || '<div class="setup-help">Add a project to see its remaining amount and ETA.</div>'}` };
+`, plan: `${preview || '<div class="setup-help keep">Add a project to see its remaining amount and ETA.</div>'}` };
   },
   invFunds() {
     const F = SETUP.invest.funds;
@@ -7297,7 +7410,7 @@ const SETUP_RENDER = {
   },
   invContrib() {
     const named = SETUP.invest.funds.filter(f => f.name.trim());
-    if (!named.length) return '<div class="setup-help">No accounts yet — go back to add one, or skip this step.</div>';
+    if (!named.length) return '<div class="setup-help keep">No accounts yet — go back to add one, or skip this step.</div>';
     const C = SETUP.invest.contribs;
     return `<div class="setup-help">Optional, and the most legwork — skip it if the totals on the last screen are enough. Each deposit (or withdrawal, as a negative) with its date; if you log any for an account, they replace that account's "total you've put in".</div>
       ${C.length ? `<div class="setup-card" style="padding:4px 12px;">${C.map((x, i) => {
@@ -7314,7 +7427,7 @@ const SETUP_RENDER = {
           <input class="inp${cur('notes')}" data-path="invest.contribs.${i}.notes" type="text" placeholder="Notes" value="${v('notes')}" autocomplete="off">
         </div>`; }).join('')}</div>` : ''}
       <button class="add-btn" onclick="setupAdd('invest.contribs', {fund:'${named[0].key}',date:'',amt:'',notes:''})">+ Add a contribution</button>
-      <div class="setup-help" style="margin-top:12px;">${C.length} logged · ${fmtD(C.reduce((t, x) => t + (parseFloat(x.amt) || 0), 0))} total.</div>`;
+      <div class="setup-help keep" style="margin-top:12px;">${C.length} logged · ${fmtD(C.reduce((t, x) => t + (parseFloat(x.amt) || 0), 0))} total.</div>`;
   },
   accel() {
     return `${SETUP.accel.map((a, i) => sCard(`Accelerator ${i + 1}`, `setupRemove('accel', ${i})`, `<div class="setup-grid">
@@ -7339,13 +7452,14 @@ const SETUP_RENDER = {
     const line = (a, b, key) => `<div class="setup-sum tap" onclick="setupJump('${key}')"><span>${a}</span><span>${b}</span></div>`;
     const head = k => `<div class="rv-h" style="--for:${SETUP_AREA[k][1]};">${SETUP_AREA[k][0]}</div>`;
     const pl = setupPlanPick();
-    return `<div class="setup-help">Tap any line to go back and change it.</div><div class="setup-card">
-        ${head('plan')}
+    return `<div class="setup-help keep">Tap any line to go back and change it.</div><div class="setup-card">
+        ${head('income')}
         ${line('Paycheck', n(SETUP.pay.amount) ? fmtD(n(SETUP.pay.amount)) + ' · ' + myPayText(setupPaySrc()) : '—', 'pay')}
         ${SETUP.household.on ? line('Household income', SETUP.household.sources.filter(x => n(x.amt)).length + ' other · ≈ ' + fmt(hhMonthly(SETUP.household.sources)) + '/mo', 'household') : ''}
         ${hhSlotLabels(setupPaySrc()).length && (SETUP.pay.p1 !== '' || SETUP.pay.p2 !== '' || SETUP.pay.p3 !== '') ? line(setupPayFreq() === 'biweekly' ? 'Paycheck 1 / 2 / 3' : 'Paycheck 1 / 2', hhSlotLabels(setupPaySrc()).map(([k]) => SETUP.pay[k] !== '' ? fmt(n(SETUP.pay[k])) : '—').join(' / '), 'pay') : ''}
         ${/weekly/.test(setupPayFreq()) ? line('Most recent payday', SETUP.pay.lastPayday ? fmtShortDate(parseYmd(SETUP.pay.lastPayday)) : '— (keeps current schedule)', 'pay') : ''}
         ${line('One-time income', String(setupValidIrrIncome().length), 'irrIncome')}
+        ${head('plan')}
         ${line('Planning by', esc(planName(pl.basis, setupPlanSources().find(x => x.id === pl.src))), 'basis')}
         ${line('Payment methods', SETUP.methods.filter(m => (m.label || '').trim()).length + ' · ' + SETUP.methods.filter(m => m.kind === 'card' && (m.label || '').trim()).length + ' card' + (SETUP.methods.filter(m => m.kind === 'card' && (m.label || '').trim()).length === 1 ? '' : 's'), 'methods')}
         ${line('Bills', bills.length + ' · ' + fmtD(bills.reduce((t, b) => t + n(b.amt), 0)) + '/mo', 'billsAmt')}
@@ -7367,16 +7481,13 @@ const SETUP_RENDER = {
         ${head('goals')}
         ${line('Goals', goalsN.length + (goalsN.length ? ' · ' + goalsN.filter(x => x.g.status === 'green').length + ' on track' : ''), 'goalPick')}
       </div>
-      ${skipped ? `<div class="setup-help" style="color:var(--yellow);">${skipped} bill${skipped > 1 ? 's are' : ' is'} missing a name, amount or due day (1–28) and will be skipped.</div>` : ''}
+      ${skipped ? `<div class="setup-help keep" style="color:var(--yellow);">${skipped} bill${skipped > 1 ? 's are' : ' is'} missing a name, amount or due day (1–28) and will be skipped.</div>` : ''}
       ${fresh ? `<button class="save-btn sg" onclick="applySetup()" style="width:100%;margin:6px 0 0;">Finish & fill in my budget</button>` : `<div class="setup-card" style="border-color:rgba(240,95,95,0.35);">
         <div style="font-size:13px;line-height:1.6;color:var(--text2);margin-bottom:12px;"><b style="color:var(--red);">Apply replaces everything in this budget</b>: bills, checkmarks, income, projects, pay history, debt, investments and goals. Theme and text size are kept${SETUP.useCur ? ', and so are your paycheck date rules and the history of investment accounts filled from the app' : ''}.</div>
         <button class="save-btn sr" onclick="applySetup()" style="width:100%;margin:0;">Apply & Replace My Data</button>
       </div>`}`;
   },
 };
-
-const setupRows = (list, base) => list.map((it, ii) => `<div class="setup-brow"><div style="min-width:0;"><div class="xs" style="font-size:13px;white-space:nowrap;">${esc(it.lbl)}</div></div>
-      <input class="inp${isCurVal(base + '.' + ii + '.val') ? ' is-cur' : ''}" data-path="${base}.${ii}.val" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0" value="${esc(it.val)}">${setupBillHint(it.id, base + '.' + ii + '.val')}</div>`).join('');
 
 function setupValidIrregular() {
   return (SETUP.irregular || []).filter(b => (b.name || '').trim() && parseFloat(b.amt) > 0 && /^\d{4}-\d{2}-\d{2}$/.test(b.date || ''));
@@ -7406,12 +7517,17 @@ function renderSetup() {
   const last = i === steps.length - 1;
   document.getElementById('setupBody').innerHTML = `
     <div class="setup-q"><span class="setup-for" style="--for:${areaColor};">${step.area === 'setup' ? 'Setup' : esc(areaName)}</span><br>${esc(step.q)}</div>
-    ${setupDestHtml(step.key).replace('class="dest"', `class="dest" style="--for:${areaColor};"`)}
+    ${step.area === 'goals' ? goalStepsHtml(step.key) : ''}
+    ${setupDestHtml(step.key).replace('id="setupDest"', `id="setupDest" style="--for:${areaColor};"`)}
     ${step.r()}
     <div class="setup-nav">
       ${i > 0 ? `<button class="save-btn ghost" onclick="setupGo(-1)">‹ Back</button>` : ''}
       ${!last ? `<button class="save-btn sg" onclick="setupGo(1)">${i === 0 ? 'Start ›' : 'Next ›'}</button>` : ''}
     </div>`;
+  // Longer explanations live in the expandable bar; anything marked keep (totals, what's missing) stays on screen
+  const slot = document.getElementById('setupHelpSlot');
+  if (slot) document.querySelectorAll('#setupBody > .setup-help:not(.keep)').forEach(el => slot.appendChild(el));
+  renderSetupDiagram();
 }
 
 // Fields marked live refresh the screen's math once you leave them
@@ -7519,14 +7635,14 @@ function applySetup() {
     method: methodIds.has(b.method) ? b.method : defMethod, autopay: !!b.autopay, essential: !!b.essential,
   })));
 
-  // Budget + funds
+  // Budget + funds (an added line with neither a name nor an amount is dropped)
+  const budgetLines = L => L.filter(i => !i.own || (i.lbl || '').trim() || n(i.val)).map(i => ({ id: i.id, lbl: (i.lbl || '').trim() || 'Other', val: n(i.val) }));
   const funds = SETUP.funds.map(f => ({ name: f.name.trim(), planned: n(f.planned) }));
   while (funds.length < 6) funds.push({ name:'', planned:0 });
   out.mww_budget_v2 = JSON.stringify({
     income: n(SETUP.budget.income), funds,
-    essential: SETUP.budget.essential.map(g => ({ group: g.group, items: g.items.map(i => ({ id: i.id, lbl: i.lbl, val: n(i.val) })) })),
-    disc:   SETUP.budget.disc.map(i => ({ id: i.id, lbl: i.lbl, val: n(i.val) })),
-    saving: SETUP.budget.saving.map(i => ({ id: i.id, lbl: i.lbl, val: n(i.val) })),
+    essential: SETUP.budget.essential.map(g => ({ group: g.group, items: budgetLines(g.items) })),
+    disc: budgetLines(SETUP.budget.disc), saving: budgetLines(SETUP.budget.saving),
   });
 
   // Emergency fund
@@ -7732,10 +7848,10 @@ function renderHome() {
     [MWW_ICON('costs'),    'Fixed Costs',    ALL_BILLS.length + ' monthly' + (IRR_COSTS.length ? ' · ' + IRR_COSTS.length + ' irregular' : ''),                        "navTo('monthly')",  'var(--blue)'],
     [MWW_ICON('plan'),     'Plan',           'By ' + planName(PLAN.basis, PLAN.src),                     "navTo('expense')",  'var(--green)'],
     [MWW_ICON('projects'), 'Projects',       PROJ.projects.length + ' project' + (PROJ.projects.length === 1 ? '' : 's'), "navTo('projects')", 'var(--blue)'],
-    [MWW_ICON('invest'),   'Investments',    getInv().funds.length ? fmt(invNow.current || 0) + ' total' : 'Add an account', 'goToInvest()', '#b48cf5'],
-    [MWW_ICON('shield'),   'Emergency Fund', 'Milestones',                                               'goToEF()',          'var(--green)'],
     [MWW_ICON('calendar'), 'Paychecks',      'Next ' + nextPay.toLocaleDateString('en-US', { month:'short', day:'numeric' }), 'goToSchedule()', 'var(--yellow)'],
+    [MWW_ICON('shield'),   'Emergency Fund', 'Milestones',                                               'goToEF()',          'var(--green)'],
     [MWW_ICON('debt'),     'Debt',           getDebts().debts.length + ' loan' + (getDebts().debts.length === 1 ? '' : 's'), 'goToDebt()', 'var(--red)'],
+    [MWW_ICON('invest'),   'Investments',    getInv().funds.length ? fmt(invNow.current || 0) + ' total' : 'Add an account', 'goToInvest()', '#b48cf5'],
     [MWW_ICON('goals'),    'Goals',          goalsOn + ' of ' + (goalsList || []).length + ' on track',  'goToGoals()',       'var(--green)'],
     [MWW_ICON('report'),   'Report Card',    'Levels & grades',                                          'goToReport()',      'var(--teal)'],
     [MWW_ICON('setup'),    'Setup',          'Questionnaire',                                            'goToSetup()',       'var(--sub)'],
